@@ -1,0 +1,94 @@
+# GuinéeSign1
+
+GuinéeSign1 est une version modifiée de [Documenso](https://github.com/documenso/documenso) v2.23.1, © Documenso, Inc. et ses contributeurs. Elle n'est ni affiliée à Documenso, Inc. ni approuvée par cette société.
+
+## Licence
+
+- Le programme et ses modifications sont sous [AGPL-3.0](../LICENSE).
+- Le dossier `packages/ee` de Documenso, sous licence commerciale, **a été retiré**. Ses fonctions ne sont pas incluses : facturation Stripe, connexion unique par organisation, domaines d'e-mail, règles d'administration et signature par prestataire de confiance (CSC). Les limites d'utilisation, encore nécessaires, ont été réécrites dans `packages/lib/limits`. Les autres fonctions Enterprise restent verrouillées par le contrôle de licence d'origine.
+- Toute personne qui utilise le service doit pouvoir obtenir le code source exact de la version en ligne. La page `/source-code`, accessible depuis la connexion, la signature et le menu du compte, remplit ce rôle.
+
+## Modifications apportées (décembre 2026)
+
+| Domaine | Changement |
+| --- | --- |
+| Marque | Nom, logo, favicons et images de partage. Sources dans `packages/assets/guineesign1`, images régénérées par `node scripts/generate-brand-assets.mjs` |
+| Couleurs | Vert `#00704B` et or `#F2B90C`, thèmes clair et sombre |
+| Connexion | Logo au-dessus du formulaire ; panneau promotionnel retiré de l'inscription |
+| Langue | Français par défaut, 843 textes traduits, pluriels corrigés. Modifiable avec `NEXT_PUBLIC_DEFAULT_LANGUAGE` |
+| E-mails | Marque et couleurs, attribution à Documenso, adresse postale de Documenso retirée |
+| Conformité | Page « Code source et licence » |
+
+Le détail complet : `git diff v2.23.1`.
+
+## Développement local
+
+Prérequis : Docker et Node 24 (`nvm install 24`).
+
+```bash
+nvm use 24
+docker compose -f guineesign1/local/compose.yaml up -d --wait
+npm ci
+npm run prisma:migrate-deploy
+npm run dev
+```
+
+Le fichier `.env` se crée à partir de `.env.example`. Sur le poste d'origine, l'application écoute sur le port 3100.
+
+| Service | Adresse |
+| --- | --- |
+| Application | http://localhost:3100 |
+| E-mails de test | http://localhost:9000 |
+| PostgreSQL | `127.0.0.1:54320` |
+
+Tests :
+
+```bash
+# Parcours français : deux signataires, e-mails, PDF signé
+guineesign1/local/test-parcours.sh
+
+# Tests Documenso, écrits en anglais : le serveur et les tests doivent être en anglais
+NEXT_PUBLIC_DEFAULT_LANGUAGE=en npm run dev
+NEXT_PUBLIC_DEFAULT_LANGUAGE=en CI=true npm run test:dev -w @documenso/app-tests -- e2e/user/auth-flow.spec.ts
+```
+
+## Déploiement sur un VPS
+
+Prévoir Ubuntu LTS, Docker, 4 vCPU, 8 Go de RAM au minimum pour construire l'image (ajouter 8 Go de swap) et 60 Go de disque. Le domaine doit pointer vers le serveur, avec les ports 80 et 443 ouverts.
+
+1. Publier le code dans un dépôt public **sans l'historique git**, car les anciens commits contiennent `packages/ee` : `git checkout --orphan publication && git commit`, puis pousser uniquement cette branche.
+2. Sur le serveur, cloner ce dépôt, puis `cd guineesign1/vps`.
+3. Lancer `./init.sh` : il crée `.env` avec des secrets aléatoires et un certificat.
+4. Compléter `.env` : domaine, SMTP, support, URL du code source.
+5. Lancer `./deploy.sh`. Il refuse de continuer si la configuration est incomplète, si le code en service n'est pas public ou si `packages/ee` est présent dans le code ou dans l'historique.
+6. Créer son compte sur le site, puis lui donner les droits d'administration :
+
+   ```bash
+   GS1_VERSION=x GS1_COMMIT=x docker compose exec database \
+     psql -U guineesign1 -c "UPDATE \"User\" SET roles='{USER,ADMIN}' WHERE email='adresse@exemple.org'"
+   ```
+
+7. Programmer la sauvegarde quotidienne (`crontab -e`) : `0 2 * * * /chemin/guineesign1/vps/backup.sh`
+
+Ne pas exécuter `prisma:seed` en production : il crée des comptes de démonstration dont le mot de passe est public.
+
+### Avant l'ouverture au public
+
+- [ ] Relecture juridique du retrait de `packages/ee`
+- [ ] Certificat de signature adapté : le certificat auto-signé est affiché comme « émetteur inconnu » par les lecteurs PDF
+- [ ] Avis juridique sur la valeur des signatures en Guinée
+- [ ] Page `/articles/signature-disclosure` relue : elle cite encore la loi américaine E-Sign Act
+- [ ] Conditions d'utilisation, confidentialité et mentions légales
+- [ ] `security.txt` : remplacer le contact de Documenso
+- [ ] SPF, DKIM et DMARC du domaine d'envoi
+- [ ] Restauration d'une sauvegarde testée, copies hors du serveur (`backups/`, `.env`, `secrets/`)
+
+## Mettre à jour Documenso
+
+```bash
+git fetch upstream --tags
+git merge v2.X.Y          # refuser le retour de packages/ee : git rm -r packages/ee
+npm ci && npm run translate:extract && npm run typecheck -w @documenso/remix
+```
+
+Relancer ensuite les tests. `translate:extract` signale les nouveaux textes à traduire.
