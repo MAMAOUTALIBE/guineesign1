@@ -9,9 +9,21 @@ value() { sed -n "s/^$1=//p" .env | tail -1; }
 [ -f .env ] || { echo "BLOQUANT : .env absent, lancez init.sh" >&2; exit 1; }
 [ -f secrets/cert.p12 ] || problem "certificat absent, lancez init.sh"
 
-for key in DOMAIN ACME_EMAIL POSTGRES_PASSWORD NEXTAUTH_SECRET NEXT_PRIVATE_ENCRYPTION_KEY \
-  NEXT_PRIVATE_ENCRYPTION_SECONDARY_KEY NEXT_PRIVATE_SIGNING_PASSPHRASE NEXT_PRIVATE_SMTP_HOST \
-  NEXT_PRIVATE_SMTP_FROM_ADDRESS NEXT_PUBLIC_SUPPORT_EMAIL NEXT_PUBLIC_SOURCE_CODE_URL; do
+required="DOMAIN POSTGRES_PASSWORD NEXTAUTH_SECRET NEXT_PRIVATE_ENCRYPTION_KEY
+  NEXT_PRIVATE_ENCRYPTION_SECONDARY_KEY NEXT_PRIVATE_SIGNING_PASSPHRASE NEXT_PUBLIC_SOURCE_CODE_URL"
+case "$(value COMPOSE_FILE)" in
+  *compose.nginx.yaml*) ;;
+  *) required="$required ACME_EMAIL" ;;
+esac
+if [ "$(value GS1_INSTALLATION_PARTIELLE)" = true ]; then
+  echo "ATTENTION : installation partielle, les e-mails ne partiront pas." >&2
+  [ "$(value NEXT_PUBLIC_DISABLE_SIGNUP)" = true ] ||
+    problem "une installation partielle exige NEXT_PUBLIC_DISABLE_SIGNUP=true"
+else
+  required="$required NEXT_PRIVATE_SMTP_HOST NEXT_PRIVATE_SMTP_FROM_ADDRESS NEXT_PUBLIC_SUPPORT_EMAIL"
+fi
+
+for key in $required; do
   case "$(value "$key")" in
     '' | *example.com | __GENERER__) problem "$key n'est pas renseigné dans .env" ;;
   esac

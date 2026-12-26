@@ -92,3 +92,12 @@ npm ci && npm run translate:extract && npm run typecheck -w @documenso/remix
 ```
 
 Relancer ensuite les tests. `translate:extract` signale les nouveaux textes à traduire.
+
+## Serveur où nginx tourne déjà
+
+Dans `.env`, décommenter `COMPOSE_FILE` et `APP_PORT` : Caddy n'est pas lancé et l'application
+n'écoute que sur `127.0.0.1`. Installer ensuite `vps/nginx-site.conf` dans le nginx du serveur, avec
+un certificat Certbot pour le domaine.
+
+`GS1_INSTALLATION_PARTIELLE=true` permet d'installer avant que l'envoi d'e-mails soit réglé, avec les
+inscriptions fermées. À retirer avant d'ouvrir la plateforme.

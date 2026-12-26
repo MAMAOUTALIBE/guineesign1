@@ -1,0 +1,7 @@
+# Serveur partagé : le nginx de l'hôte gère déjà les ports 80 et 443, Caddy n'est pas lancé.
+# Activé par COMPOSE_FILE dans .env. Voir nginx-site.conf.
+services:
+  app:
+    ports:
+      - '127.0.0.1:${APP_PORT:-18400}:3000'
+  proxy: !reset null
