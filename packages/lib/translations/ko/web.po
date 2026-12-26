@@ -1823,6 +1823,11 @@ msgstr "필드에 텍스트 추가"
 msgid "Add the people who will sign the document."
 msgstr "문서에 서명할 사람들을 추가하세요."
 
+#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
+#: apps/remix/app/components/dialogs/template-use-dialog.tsx
+msgid "Add the recipient's email address"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Add the recipients to create the document with"
 msgstr "문서를 생성할 때 사용할 수신자를 추가하세요."
@@ -3457,6 +3462,10 @@ msgstr "클라이언트 시크릿은 필수입니다."
 #: packages/ui/primitives/sheet.tsx
 msgid "Close"
 msgstr "닫기"
+
+#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
+msgid "Close this window and add it to the recipient, or choose \"None\" to get signing links you can share yourself."
+msgstr ""
 
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
 msgid "Code from the sender"
@@ -10650,6 +10659,7 @@ msgstr "수신자"
 #. placeholder {0}: signerIndex + 1
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
+#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-recipient-selector.tsx
 #: apps/remix/app/components/general/envelope-editor/recipient-row.tsx
@@ -14196,6 +14206,10 @@ msgstr "이 설정은 다음 단계에서 각 수신자별로 인증 요구 사�
 
 #: apps/remix/app/components/general/admin-rules/admin-rule-definition-fields.tsx
 msgid "these conditions are met"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
+msgid "These recipients have no email address and can't receive this document:"
 msgstr ""
 
 #: packages/ui/components/recipient/recipient-action-auth-select.tsx

@@ -1818,6 +1818,11 @@ msgstr "Add text to the field"
 msgid "Add the people who will sign the document."
 msgstr "Add the people who will sign the document."
 
+#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
+#: apps/remix/app/components/dialogs/template-use-dialog.tsx
+msgid "Add the recipient's email address"
+msgstr "Add the recipient's email address"
+
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Add the recipients to create the document with"
 msgstr "Add the recipients to create the document with"
@@ -3452,6 +3457,10 @@ msgstr "Client secret is required"
 #: packages/ui/primitives/sheet.tsx
 msgid "Close"
 msgstr "Close"
+
+#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
+msgid "Close this window and add it to the recipient, or choose \"None\" to get signing links you can share yourself."
+msgstr "Close this window and add it to the recipient, or choose \"None\" to get signing links you can share yourself."
 
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
 msgid "Code from the sender"
@@ -10645,6 +10654,7 @@ msgstr "Recipient"
 #. placeholder {0}: signerIndex + 1
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
+#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-recipient-selector.tsx
 #: apps/remix/app/components/general/envelope-editor/recipient-row.tsx
@@ -14192,6 +14202,10 @@ msgstr "These can be overriden by setting the authentication requirements direct
 #: apps/remix/app/components/general/admin-rules/admin-rule-definition-fields.tsx
 msgid "these conditions are met"
 msgstr "these conditions are met"
+
+#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
+msgid "These recipients have no email address and can't receive this document:"
+msgstr "These recipients have no email address and can't receive this document:"
 
 #: packages/ui/components/recipient/recipient-action-auth-select.tsx
 msgid "These will override any global settings. Multiple methods can be selected."

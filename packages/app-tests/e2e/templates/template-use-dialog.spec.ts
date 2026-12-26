@@ -52,6 +52,8 @@ test('[TEMPLATE_USE]: shows missing signature fields error when sending a templa
   await page.getByRole('button', { name: 'Use Template' }).click();
   await expect(page.getByRole('heading', { name: 'Create document from template' })).toBeVisible();
 
+  await page.getByRole('textbox', { name: 'Email' }).first().fill('signer@documenso.com');
+
   // Enable distribution so the document is sent on creation.
   await page.locator('#distributeDocument').click();
   await page.getByRole('button', { name: 'Create and send' }).click();
@@ -86,6 +88,7 @@ test('[TEMPLATE_USE]: creates and sends a document when signers have signature f
   await page.getByRole('button', { name: 'Use Template' }).click();
   await expect(page.getByRole('heading', { name: 'Create document from template' })).toBeVisible();
 
+  await page.getByRole('textbox', { name: 'Email' }).first().fill('signer@documenso.com');
   await page.locator('#distributeDocument').click();
   await page.getByRole('button', { name: 'Create and send' }).click();
 
@@ -98,4 +101,42 @@ test('[TEMPLATE_USE]: creates and sends a document when signers have signature f
   });
 
   expect(envelope.status).toBe(DocumentStatus.PENDING);
+});
+
+test('[TEMPLATE_USE]: asks for the email address before sending to a recipient without one', async ({ page }) => {
+  const { user, team } = await seedUser();
+
+  const template = await seedTemplate({
+    title: 'Template sent without an email',
+    userId: user.id,
+    teamId: team.id,
+  });
+
+  await seedSignatureFieldForRecipient({
+    envelopeId: template.id,
+    recipientId: template.recipients[0].id,
+  });
+
+  await apiSignin({
+    page,
+    email: user.email,
+    redirectPath: `/t/${team.url}/templates`,
+  });
+
+  await page.getByRole('button', { name: 'Use Template' }).click();
+  await expect(page.getByRole('heading', { name: 'Create document from template' })).toBeVisible();
+
+  const emailInput = page.getByRole('textbox', { name: 'Email' }).first();
+
+  await emailInput.fill('');
+  await page.locator('#distributeDocument').click();
+  await page.getByRole('button', { name: 'Create and send' }).click();
+
+  await expect(page.getByText("Add the recipient's email address")).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`/t/${team.url}/templates`));
+
+  // The error must not stick once the address is there.
+  await emailInput.fill('signer@documenso.com');
+  await page.getByRole('button', { name: 'Create and send' }).click();
+  await page.waitForURL(new RegExp(`/t/${team.url}/documents/envelope_.*`));
 });

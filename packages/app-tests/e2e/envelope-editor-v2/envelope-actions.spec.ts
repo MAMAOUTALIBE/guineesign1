@@ -229,6 +229,36 @@ test.describe('document editor', () => {
     await expect(page.getByText('The following signers are missing signature fields')).not.toBeVisible();
   });
 
+  test('send document by email is blocked while a recipient has no email', async ({ page }) => {
+    const surface = await openDocumentEnvelopeEditor(page);
+
+    await clickAddMyselfButton(surface.root);
+    await expect(getRecipientEmailInputs(surface.root).first()).toHaveValue(surface.userEmail);
+
+    await clickEnvelopeEditorStep(surface.root, 'addFields');
+    await expect(surface.root.locator('.konva-container canvas').first()).toBeVisible();
+    await placeFieldOnPdf(surface.root, 'Signature', { x: 120, y: 140 });
+    await expect(surface.root.getByText('1 Field')).toBeVisible();
+
+    await clickEnvelopeEditorStep(surface.root, 'upload');
+    await getRecipientEmailInputs(surface.root).first().fill('');
+
+    await expect
+      .poll(async () => (await prisma.recipient.findFirstOrThrow({ where: { envelopeId: surface.envelopeId } })).email)
+      .toBe('');
+
+    await page.locator('button[title="Send Envelope"]').click();
+
+    await expect(page.getByText("Add the recipient's email address")).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Send', exact: true })).toBeDisabled();
+
+    // Sharing the signing links does not need an email.
+    await page.getByRole('tab', { name: 'None' }).click();
+    await expect(page.getByText("Add the recipient's email address")).not.toBeVisible();
+    await page.getByRole('button', { name: 'Generate Links' }).click();
+    await expectToastTextToBeVisible(page, 'Envelope distributed');
+  });
+
   test('resend document sends reminder', async ({ page }) => {
     const { user, team, envelopeId, recipientEmail } = await createPendingEnvelopeViaApi();
 

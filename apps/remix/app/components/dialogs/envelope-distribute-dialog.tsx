@@ -6,7 +6,7 @@ import { AppError } from '@documenso/lib/errors/app-error';
 import { extractDocumentAuthMethods } from '@documenso/lib/utils/document-auth';
 import { getContentsMissingImages, resolveEnvelopeContentLimits } from '@documenso/lib/utils/envelope-content';
 import { hasOverlappingFields } from '@documenso/lib/utils/fields-overlap';
-import { getRecipientsWithMissingFields } from '@documenso/lib/utils/recipients';
+import { getRecipientsWithMissingFields, isRecipientEmailValidForSending } from '@documenso/lib/utils/recipients';
 import { zEmail } from '@documenso/lib/utils/zod';
 import { trpc, trpc as trpcReact } from '@documenso/trpc/react';
 import { DocumentSendEmailMessageHelper } from '@documenso/ui/components/document/document-send-email-message-helper';
@@ -141,6 +141,18 @@ export const EnvelopeDistributeDialog = ({
       return (auth.recipientAccessAuthRequired || auth.recipientActionAuthRequired) && !recipient.email;
     });
   }, [recipientsWithIndex, envelope.authOptions]);
+
+  /**
+   * Recipients nobody could notify by email. Sending through the API without an
+   * email stays possible, since it returns the signing links.
+   */
+  const recipientsWithoutEmail = useMemo(
+    () => recipientsWithIndex.filter((recipient) => !isRecipientEmailValidForSending(recipient)),
+    [recipientsWithIndex],
+  );
+
+  const isEmailDeliveryBlocked =
+    distributionMethod === DocumentDistributionMethod.EMAIL && recipientsWithoutEmail.length > 0;
 
   /**
    * Whether any fields significantly overlap each other. This is surfaced as a
@@ -353,6 +365,33 @@ export const EnvelopeDistributeDialog = ({
                       >
                         <SpinnerBox spinnerProps={{ size: 'sm' }} className="h-72" />
                       </motion.div>
+                    ) : isEmailDeliveryBlocked ? (
+                      <motion.div
+                        key={'MissingEmails'}
+                        initial={{ opacity: 0, y: 5 }}
+                        animate={{ opacity: 1, y: 0, transition: { duration: 0.3 } }}
+                        exit={{ opacity: 0, transition: { duration: 0.15 } }}
+                      >
+                        <Alert variant="warning" className="mt-2">
+                          <AlertTitle>
+                            <Trans>Add the recipient's email address</Trans>
+                          </AlertTitle>
+                          <AlertDescription>
+                            <Trans>These recipients have no email address and can't receive this document:</Trans>
+
+                            <ul className="my-2 ml-2 list-inside list-disc">
+                              {recipientsWithoutEmail.map((recipient) => (
+                                <li key={recipient.id}>{recipient.name || t`Recipient ${recipient.index + 1}`}</li>
+                              ))}
+                            </ul>
+
+                            <Trans>
+                              Close this window and add it to the recipient, or choose "None" to get signing links you
+                              can share yourself.
+                            </Trans>
+                          </AlertDescription>
+                        </Alert>
+                      </motion.div>
                     ) : distributionMethod === DocumentDistributionMethod.EMAIL ? (
                       <motion.div
                         key={'Emails'}
@@ -506,7 +545,7 @@ export const EnvelopeDistributeDialog = ({
                     </Button>
                   </DialogClose>
 
-                  <Button loading={isSubmitting} disabled={isSyncing} type="submit">
+                  <Button loading={isSubmitting} disabled={isSyncing || isEmailDeliveryBlocked} type="submit">
                     {distributionMethod === DocumentDistributionMethod.EMAIL ? (
                       <Trans>Send</Trans>
                     ) : (

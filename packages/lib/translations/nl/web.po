@@ -1823,6 +1823,11 @@ msgstr "Tekst aan het veld toevoegen"
 msgid "Add the people who will sign the document."
 msgstr "Voeg de personen toe die het document zullen ondertekenen."
 
+#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
+#: apps/remix/app/components/dialogs/template-use-dialog.tsx
+msgid "Add the recipient's email address"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Add the recipients to create the document with"
 msgstr "Voeg de ontvangers toe met wie je het document wilt aanmaken"
@@ -3457,6 +3462,10 @@ msgstr "Clientgeheim is verplicht"
 #: packages/ui/primitives/sheet.tsx
 msgid "Close"
 msgstr "Sluiten"
+
+#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
+msgid "Close this window and add it to the recipient, or choose \"None\" to get signing links you can share yourself."
+msgstr ""
 
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
 msgid "Code from the sender"
@@ -10650,6 +10659,7 @@ msgstr "Ontvanger"
 #. placeholder {0}: signerIndex + 1
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
+#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-recipient-selector.tsx
 #: apps/remix/app/components/general/envelope-editor/recipient-row.tsx
@@ -14196,6 +14206,10 @@ msgstr "Deze kunnen worden overschreven door de authenticatievereisten direct pe
 
 #: apps/remix/app/components/general/admin-rules/admin-rule-definition-fields.tsx
 msgid "these conditions are met"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
+msgid "These recipients have no email address and can't receive this document:"
 msgstr ""
 
 #: packages/ui/components/recipient/recipient-action-auth-select.tsx

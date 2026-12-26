@@ -210,6 +210,21 @@ export function TemplateUseDialog({
   };
 
   const onSubmit = async (data: TAddRecipientsForNewDocumentSchema) => {
+    // Nobody could be notified, so ask for the address instead of sending into the void.
+    if (data.distributeDocument && documentDistributionMethod === DocumentDistributionMethod.EMAIL) {
+      const recipientIndexesWithoutEmail = data.recipients.flatMap((recipient, index) =>
+        recipient.email ? [] : [index],
+      );
+
+      if (recipientIndexesWithoutEmail.length > 0) {
+        for (const index of recipientIndexesWithoutEmail) {
+          form.setError(`recipients.${index}.email`, { message: msg`Add the recipient's email address`.id });
+        }
+
+        return;
+      }
+    }
+
     try {
       const documentTitle = getDocumentTitle(data);
 
