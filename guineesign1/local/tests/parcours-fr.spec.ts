@@ -121,7 +121,7 @@ test('le français est la langue par défaut, même avec un navigateur en anglai
     await page.goto(`/${name}`);
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     await expect(page).toHaveTitle(/GuinéeSign1$/);
-    await expect(page.getByRole('link', { name: 'Code source et licence' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Licence et code source' })).toBeVisible();
     await page.screenshot({ path: path.join(OUT, `${name}.png`), fullPage: true });
   }
 
@@ -142,6 +142,8 @@ test('un compte connecté voit la marque et le lien vers le code source', async 
     await page.screenshot({ path: path.join(OUT, `documents-${theme}.png`) });
   }
 
+  // Le lien est discret, en bas de page, mais la licence impose de le garder.
+  await expect(page.getByRole('link', { name: 'Licence et code source' })).toBeVisible();
   await page.getByTestId('menu-switcher').click();
-  await expect(page.getByRole('menuitem', { name: 'Code source et licence' })).toBeVisible();
+  await expect(page.getByRole('menuitem', { name: 'Licence et code source' })).toHaveCount(0);
 });

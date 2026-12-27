@@ -338,12 +338,6 @@ export const OrgMenuSwitcher = () => {
                 </DropdownMenuItem>
               )}
 
-              <DropdownMenuItem className="px-4 py-2 text-muted-foreground" asChild>
-                <Link to="/source-code">
-                  <Trans>Source code and license</Trans>
-                </Link>
-              </DropdownMenuItem>
-
               <DropdownMenuItem
                 className="hover:!text-muted-foreground px-4 py-2 text-muted-foreground"
                 onSelect={async () => authClient.signOut()}
