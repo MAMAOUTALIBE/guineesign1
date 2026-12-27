@@ -69,6 +69,7 @@ Prévoir Ubuntu LTS, Docker, 4 vCPU, 8 Go de RAM au minimum pour construire l'im
    ```
 
 7. Programmer la sauvegarde quotidienne (`crontab -e`) : `0 2 * * * /chemin/guineesign1/vps/backup.sh`
+   puis, sur un **autre ordinateur** au disque chiffré, la copie quotidienne : `guineesign1/vps/copie-locale.sh <serveur ssh> <dossier>`
 
 Ne pas exécuter `prisma:seed` en production : il crée des comptes de démonstration dont le mot de passe est public.
 
