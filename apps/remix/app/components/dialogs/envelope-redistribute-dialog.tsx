@@ -4,6 +4,7 @@ import { AppError } from '@documenso/lib/errors/app-error';
 import type { TEnvelope } from '@documenso/lib/types/envelope';
 import type { TEnvelopeRecipientLite } from '@documenso/lib/types/recipient';
 import { recipientAbbreviation } from '@documenso/lib/utils/recipient-formatter';
+import { isRecipientEmailValidForSending } from '@documenso/lib/utils/recipients';
 import { trpc as trpcReact } from '@documenso/trpc/react';
 import { cn } from '@documenso/ui/lib/utils';
 import { Button } from '@documenso/ui/primitives/button';
@@ -148,7 +149,11 @@ export const EnvelopeRedistributeDialog = ({ envelope, envelopeType, trigger }: 
                 render={({ field: { value, onChange } }) => (
                   <>
                     {recipients
-                      .filter((recipient) => recipient.signingStatus === SigningStatus.NOT_SIGNED)
+                      .filter(
+                        (recipient) =>
+                          recipient.signingStatus === SigningStatus.NOT_SIGNED &&
+                          isRecipientEmailValidForSending(recipient),
+                      )
                       .map((recipient) => (
                         <FormItem
                           key={recipient.id}

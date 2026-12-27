@@ -84,6 +84,7 @@ export const duplicateEnvelope = async ({
         select: {
           email: true,
           name: true,
+          phone: true,
           role: true,
           signingOrder: true,
           fields: true,
@@ -232,6 +233,7 @@ export const duplicateEnvelope = async ({
             envelopeId: duplicatedEnvelope.id,
             email: recipient.email.toLowerCase(),
             name: recipient.name,
+            phone: recipient.phone,
             role: recipient.role,
             signingOrder: recipient.signingOrder,
             token: nanoid(),

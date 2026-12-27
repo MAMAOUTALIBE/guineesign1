@@ -16,6 +16,7 @@ import {
 import { ZEnvelopeAttachmentTypeSchema } from '@documenso/lib/types/envelope-attachment';
 import { ZFieldMetaPrefillFieldsSchema } from '@documenso/lib/types/field-meta';
 import { ZRecipientEmailSchema, ZRecipientSigningOrderSchema } from '@documenso/lib/types/recipient';
+import { ZRecipientPhoneSchema } from '@documenso/lib/utils/phone';
 import { z } from 'zod';
 import { zfd } from 'zod-form-data';
 
@@ -44,6 +45,9 @@ export const ZUseEnvelopePayloadSchema = z.object({
         id: z.number().describe('The ID of the recipient in the template.'),
         email: ZRecipientEmailSchema,
         name: z.string().max(255).optional(),
+        phone: ZRecipientPhoneSchema.optional().describe(
+          'The phone number of the recipient, with its country code. Omit to keep the number of the template.',
+        ),
         signingOrder: ZRecipientSigningOrderSchema.optional(),
       }),
     )

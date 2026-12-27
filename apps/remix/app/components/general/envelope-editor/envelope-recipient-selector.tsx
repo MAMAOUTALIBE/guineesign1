@@ -1,5 +1,6 @@
 import { RECIPIENT_ROLES_DESCRIPTION } from '@documenso/lib/constants/recipient-roles';
 import type { TEnvelopeRecipientLite } from '@documenso/lib/types/recipient';
+import { getRecipientContact } from '@documenso/lib/utils/phone';
 import { canRecipientFieldsBeModified } from '@documenso/lib/utils/recipients';
 import { getRecipientColorStyles } from '@documenso/ui/lib/recipient-colors';
 import { cn } from '@documenso/ui/lib/utils';
@@ -223,7 +224,7 @@ export const EnvelopeRecipientSelectorCommand = ({
 
 const extractRecipientLabel = (recipient: TEnvelopeRecipientLite, recipients: TEnvelopeRecipientLite[], i18n: I18n) => {
   if (recipient.name && recipient.email) {
-    return `${recipient.name} (${recipient.email})`;
+    return `${recipient.name} (${getRecipientContact(recipient)})`;
   }
 
   if (recipient.name) {

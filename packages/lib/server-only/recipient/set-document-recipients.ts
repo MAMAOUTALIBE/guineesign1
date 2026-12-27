@@ -199,6 +199,7 @@ export const setDocumentRecipients = async ({
           update: {
             name: recipient.name,
             email: recipient.email,
+            phone: recipient.phone === undefined ? undefined : recipient.phone || null,
             role: recipient.role,
             signingOrder: recipient.signingOrder,
             envelopeId: envelope.id,
@@ -209,6 +210,7 @@ export const setDocumentRecipients = async ({
           create: {
             name: recipient.name,
             email: recipient.email,
+            phone: recipient.phone === undefined ? undefined : recipient.phone || null,
             role: recipient.role,
             signingOrder: recipient.signingOrder,
             token: nanoid(),
@@ -367,6 +369,8 @@ type RecipientData = {
   clientId?: string | null;
   email: string;
   name: string;
+  /** Omitted keeps the stored number, an empty string removes it. */
+  phone?: string | null;
   role: RecipientRole;
   signingOrder?: number | null;
   accessAuth?: TRecipientAccessAuthTypes[];
@@ -390,6 +394,7 @@ const hasRecipientBeenChanged = (recipient: Recipient, newRecipientData: Recipie
   return (
     recipient.email !== newRecipientData.email ||
     recipient.name !== newRecipientData.name ||
+    (newRecipientData.phone !== undefined && (recipient.phone ?? '') !== (newRecipientData.phone ?? '')) ||
     recipient.role !== newRecipientData.role ||
     // Null and undefined both mean "no order": the request schema cannot
     // carry null, so a persisted null arrives as undefined

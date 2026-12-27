@@ -148,7 +148,10 @@ export const EnvelopeEditorRecipientForm = () => {
 
   const emptySignerIndex = watchedSigners.findIndex(
     (signer) =>
-      !signer.name && !signer.email && envelope.fields.filter((field) => field.recipientId === signer.id).length === 0,
+      !signer.name &&
+      !signer.email &&
+      !signer.phone &&
+      envelope.fields.filter((field) => field.recipientId === signer.id).length === 0,
   );
 
   const currentEditorEmail = isEmbedded ? editorConfig.embedded?.user?.email : user?.email;
@@ -188,6 +191,7 @@ export const EnvelopeEditorRecipientForm = () => {
       formId: nanoid(12),
       name: '',
       email: '',
+      phone: '',
       role: RecipientRole.SIGNER,
       actionAuth: [],
       signingOrder: undefined,
@@ -198,7 +202,12 @@ export const EnvelopeEditorRecipientForm = () => {
     const currentSigners = form.getValues('signers');
 
     // If the only signer is the default empty signer lets just replace it with the detected recipients
-    if (currentSigners.length === 1 && !currentSigners[0].name && !currentSigners[0].email) {
+    if (
+      currentSigners.length === 1 &&
+      !currentSigners[0].name &&
+      !currentSigners[0].email &&
+      !currentSigners[0].phone
+    ) {
       updateEditorSigners(
         form,
         detectedRecipients.map((recipient, index) => ({
@@ -351,6 +360,7 @@ export const EnvelopeEditorRecipientForm = () => {
         return (
           signer.email !== recipient.email ||
           signer.name !== recipient.name ||
+          (signer.phone ?? '') !== (recipient.phone ?? '') ||
           signer.role !== recipient.role ||
           (signer.signingOrder ?? null) !== (recipient.signingOrder ?? null) ||
           !isDeepEqual(signerActionAuth, recipientActionAuth)

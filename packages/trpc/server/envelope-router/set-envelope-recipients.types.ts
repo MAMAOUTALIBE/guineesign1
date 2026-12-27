@@ -4,6 +4,7 @@ import {
   ZRecipientLiteSchema,
   ZRecipientSigningOrderSchema,
 } from '@documenso/lib/types/recipient';
+import { ZRecipientPhoneSchema } from '@documenso/lib/utils/phone';
 import { EnvelopeType, RecipientRole } from '@prisma/client';
 import { z } from 'zod';
 
@@ -15,6 +16,7 @@ export const ZSetEnvelopeRecipientSchema = z.object({
     .describe('A temporary ID echoed back on the response so newly created recipients can be reconciled'),
   email: ZRecipientEmailSchema,
   name: z.string().max(255),
+  phone: ZRecipientPhoneSchema.optional(),
   role: z.nativeEnum(RecipientRole),
   signingOrder: ZRecipientSigningOrderSchema.optional(),
   actionAuth: z.array(ZRecipientActionAuthTypesSchema).optional().default([]),

@@ -229,7 +229,7 @@ test.describe('document editor', () => {
     await expect(page.getByText('The following signers are missing signature fields')).not.toBeVisible();
   });
 
-  test('send document by email is blocked while a recipient has no email', async ({ page }) => {
+  test('send document by email is blocked while a recipient has no email and no phone', async ({ page }) => {
     const surface = await openDocumentEnvelopeEditor(page);
 
     await clickAddMyselfButton(surface.root);
@@ -249,12 +249,12 @@ test.describe('document editor', () => {
 
     await page.locator('button[title="Send Envelope"]').click();
 
-    await expect(page.getByText("Add the recipient's email address")).toBeVisible();
+    await expect(page.getByText('Add an email address or a WhatsApp number')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Send', exact: true })).toBeDisabled();
 
     // Sharing the signing links does not need an email.
-    await page.getByRole('tab', { name: 'None' }).click();
-    await expect(page.getByText("Add the recipient's email address")).not.toBeVisible();
+    await page.getByRole('tab', { name: 'WhatsApp or link' }).click();
+    await expect(page.getByText('Add an email address or a WhatsApp number')).not.toBeVisible();
     await page.getByRole('button', { name: 'Generate Links' }).click();
     await expectToastTextToBeVisible(page, 'Envelope distributed');
   });

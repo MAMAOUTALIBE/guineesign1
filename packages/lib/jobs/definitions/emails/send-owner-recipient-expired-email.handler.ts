@@ -7,6 +7,7 @@ import { getI18nInstance } from '../../../client-only/providers/i18n-server';
 import { NEXT_PUBLIC_WEBAPP_URL } from '../../../constants/app';
 import { getEmailContext } from '../../../server-only/email/get-email-context';
 import { extractDerivedDocumentEmailSettings } from '../../../types/document-email';
+import { getRecipientContact } from '../../../utils/phone';
 import { renderEmailWithI18N } from '../../../utils/render-email-with-i18n';
 import { formatDocumentsPath } from '../../../utils/teams';
 import type { JobRunIO } from '../../client/_internal/job';
@@ -81,7 +82,7 @@ export const run = async ({ payload, io }: { payload: TSendOwnerRecipientExpired
 
   const template = createElement(RecipientExpiredTemplate, {
     documentName: envelope.title,
-    recipientName: recipient.name || recipient.email,
+    recipientName: recipient.name || getRecipientContact(recipient),
     recipientEmail: recipient.email,
     documentLink,
     assetBaseUrl: NEXT_PUBLIC_WEBAPP_URL(),
@@ -103,7 +104,9 @@ export const run = async ({ payload, io }: { payload: TSendOwnerRecipientExpired
         address: documentOwner.email,
       },
       from: senderEmail,
-      subject: i18n._(msg`Signing window expired for "${recipient.name || recipient.email}" on "${envelope.title}"`),
+      subject: i18n._(
+        msg`Signing window expired for "${recipient.name || getRecipientContact(recipient)}" on "${envelope.title}"`,
+      ),
       html,
       text,
     });

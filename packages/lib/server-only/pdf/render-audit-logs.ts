@@ -20,12 +20,14 @@ import { RECIPIENT_ROLES_DESCRIPTION } from '../../constants/recipient-roles';
 import type { TDocumentAuditLog } from '../../types/document-audit-logs';
 import { DOCUMENT_AUDIT_LOG_TYPE } from '../../types/document-audit-logs';
 import { formatDocumentAuditLogAction } from '../../utils/document-audit-logs';
+import { getRecipientContact } from '../../utils/phone';
 import { ensureFontLibrary } from './helpers';
 
 export type AuditLogRecipient = {
   id: number;
   name: string;
   email: string;
+  phone?: string | null;
   role: RecipientRole;
 };
 
@@ -273,7 +275,7 @@ const renderOverviewCard = (options: RenderOverviewCardOptions) => {
     label: i18n._(msg`Recipients`),
     text: recipients.map(
       (recipient) =>
-        `[${i18n._(RECIPIENT_ROLES_DESCRIPTION[recipient.role].roleName)}] ${recipient.name} (${recipient.email})`,
+        `[${i18n._(RECIPIENT_ROLES_DESCRIPTION[recipient.role].roleName)}] ${recipient.name} (${getRecipientContact(recipient)})`,
     ),
     width: columnWidth,
     groupX: columnWidth + columnSpacing,

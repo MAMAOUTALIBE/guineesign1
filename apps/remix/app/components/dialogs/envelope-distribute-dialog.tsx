@@ -6,10 +6,12 @@ import { AppError } from '@documenso/lib/errors/app-error';
 import { extractDocumentAuthMethods } from '@documenso/lib/utils/document-auth';
 import { getContentsMissingImages, resolveEnvelopeContentLimits } from '@documenso/lib/utils/envelope-content';
 import { hasOverlappingFields } from '@documenso/lib/utils/fields-overlap';
+import { getRecipientContact } from '@documenso/lib/utils/phone';
 import { getRecipientsWithMissingFields, isRecipientEmailValidForSending } from '@documenso/lib/utils/recipients';
 import { zEmail } from '@documenso/lib/utils/zod';
 import { trpc, trpc as trpcReact } from '@documenso/trpc/react';
 import { DocumentSendEmailMessageHelper } from '@documenso/ui/components/document/document-send-email-message-helper';
+import { WhatsAppIcon } from '@documenso/ui/icons/whatsapp';
 import { cn } from '@documenso/ui/lib/utils';
 import { Alert, AlertDescription, AlertTitle } from '@documenso/ui/primitives/alert';
 import { Button } from '@documenso/ui/primitives/button';
@@ -143,16 +145,24 @@ export const EnvelopeDistributeDialog = ({
   }, [recipientsWithIndex, envelope.authOptions]);
 
   /**
+   * Recipients who can only receive the link from the sender, by WhatsApp.
+   */
+  const recipientsWithPhoneOnly = useMemo(
+    () => recipientsWithIndex.filter((recipient) => !isRecipientEmailValidForSending(recipient) && recipient.phone),
+    [recipientsWithIndex],
+  );
+
+  /**
    * Recipients nobody could notify by email. Sending through the API without an
    * email stays possible, since it returns the signing links.
    */
-  const recipientsWithoutEmail = useMemo(
-    () => recipientsWithIndex.filter((recipient) => !isRecipientEmailValidForSending(recipient)),
+  const recipientsWithoutContact = useMemo(
+    () => recipientsWithIndex.filter((recipient) => !isRecipientEmailValidForSending(recipient) && !recipient.phone),
     [recipientsWithIndex],
   );
 
   const isEmailDeliveryBlocked =
-    distributionMethod === DocumentDistributionMethod.EMAIL && recipientsWithoutEmail.length > 0;
+    distributionMethod === DocumentDistributionMethod.EMAIL && recipientsWithoutContact.length > 0;
 
   /**
    * Whether any fields significantly overlap each other. This is surfaced as a
@@ -230,7 +240,7 @@ export const EnvelopeDistributeDialog = ({
 
       let redirectPath = `${documentRootPath}/${envelope.id}`;
 
-      if (meta.distributionMethod === DocumentDistributionMethod.NONE) {
+      if (meta.distributionMethod === DocumentDistributionMethod.NONE || recipientsWithPhoneOnly.length > 0) {
         redirectPath += '?action=copy-links';
       }
 
@@ -282,7 +292,13 @@ export const EnvelopeDistributeDialog = ({
   useEffect(() => {
     // Default the distribution method tab to the envelope's configured setting.
     if (isOpen && envelope.documentMeta) {
-      setValue('meta.distributionMethod', envelope.documentMeta.distributionMethod);
+      const isEveryoneWithoutEmail =
+        recipientsWithPhoneOnly.length > 0 && recipientsWithPhoneOnly.length === recipientsWithIndex.length;
+
+      setValue(
+        'meta.distributionMethod',
+        isEveryoneWithoutEmail ? DocumentDistributionMethod.NONE : envelope.documentMeta.distributionMethod,
+      );
     }
 
     // Resync the whole envelope if the envelope is mid saving.
@@ -345,7 +361,7 @@ export const EnvelopeDistributeDialog = ({
                       <Trans>Email</Trans>
                     </TabsTrigger>
                     <TabsTrigger className="w-full" value={DocumentDistributionMethod.NONE}>
-                      <Trans>None</Trans>
+                      <Trans>WhatsApp or link</Trans>
                     </TabsTrigger>
                   </TabsList>
                 </Tabs>
@@ -374,20 +390,22 @@ export const EnvelopeDistributeDialog = ({
                       >
                         <Alert variant="warning" className="mt-2">
                           <AlertTitle>
-                            <Trans>Add the recipient's email address</Trans>
+                            <Trans>Add an email address or a WhatsApp number</Trans>
                           </AlertTitle>
                           <AlertDescription>
-                            <Trans>These recipients have no email address and can't receive this document:</Trans>
+                            <Trans>
+                              These recipients have no email address and no phone number, so they can't be reached:
+                            </Trans>
 
                             <ul className="my-2 ml-2 list-inside list-disc">
-                              {recipientsWithoutEmail.map((recipient) => (
+                              {recipientsWithoutContact.map((recipient) => (
                                 <li key={recipient.id}>{recipient.name || t`Recipient ${recipient.index + 1}`}</li>
                               ))}
                             </ul>
 
                             <Trans>
-                              Close this window and add it to the recipient, or choose "None" to get signing links you
-                              can share yourself.
+                              Close this window and add one of them to the recipient, or choose "WhatsApp or link" to
+                              share the signing links yourself.
                             </Trans>
                           </AlertDescription>
                         </Alert>
@@ -399,6 +417,22 @@ export const EnvelopeDistributeDialog = ({
                         animate={{ opacity: 1, y: 0, transition: { duration: 0.3 } }}
                         exit={{ opacity: 0, transition: { duration: 0.15 } }}
                       >
+                        {recipientsWithPhoneOnly.length > 0 && (
+                          <Alert variant="neutral" className="mt-2">
+                            <AlertDescription>
+                              <Trans>
+                                These recipients have no email. Send them the link by WhatsApp on the next page:
+                              </Trans>
+
+                              <ul className="mt-1 ml-2 list-inside list-disc">
+                                {recipientsWithPhoneOnly.map((recipient) => (
+                                  <li key={recipient.id}>{recipient.name || getRecipientContact(recipient)}</li>
+                                ))}
+                              </ul>
+                            </AlertDescription>
+                          </Alert>
+                        )}
+
                         <Form {...form}>
                           <fieldset
                             className="mt-2 flex flex-col gap-y-4 rounded-lg"
@@ -521,15 +555,17 @@ export const EnvelopeDistributeDialog = ({
                         exit={{ opacity: 0, transition: { duration: 0.15 } }}
                         className="min-h-60 rounded-lg border"
                       >
-                        <div className="py-24 text-center text-muted-foreground text-sm">
+                        <div className="px-6 py-20 text-center text-muted-foreground text-sm">
+                          <WhatsAppIcon className="mx-auto mb-4 h-8 w-8 text-[#128C7E]" />
+
                           <p>
                             <Trans>We won't send anything to notify recipients.</Trans>
                           </p>
 
                           <p className="mt-2">
                             <Trans>
-                              We will generate signing links for you, which you can send to the recipients through your
-                              method of choice.
+                              On the next page, a WhatsApp button next to each recipient opens a ready-made message with
+                              their link. You can also copy the link.
                             </Trans>
                           </p>
                         </div>

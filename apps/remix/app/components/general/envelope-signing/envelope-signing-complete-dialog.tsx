@@ -195,7 +195,9 @@ export const EnvelopeSignerCompleteDialog = () => {
         token: recipient.token,
         documentId: mapSecondaryIdToDocumentId(envelope.secondaryId),
         accessAuthOptions,
-        recipientOverride: recipientDetails,
+        recipientOverride: recipientDetails
+          ? { name: recipientDetails.name, email: recipientDetails.email || undefined }
+          : undefined,
         ...(nextSigner?.email && nextSigner?.name ? { nextSigner } : {}),
       });
 
@@ -363,6 +365,7 @@ export const EnvelopeSignerCompleteDialog = () => {
       isSubmitting={isSubmitting}
       onOpenChange={onDialogOpenChange}
       recipientPayload={recipientPayload}
+      isEmailOptional={!isDirectTemplate && Boolean(recipient.phone)}
       onSignatureComplete={isDirectTemplate ? handleDirectTemplateCompleteClick : handleOnCompleteClick}
       documentTitle={envelope.title}
       isComplete={pendingRecipientSigningItems.length === 0}

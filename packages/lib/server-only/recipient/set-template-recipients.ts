@@ -95,6 +95,7 @@ export const setTemplateRecipients = async ({ userId, teamId, id, recipients }: 
             ...recipient,
             email: DIRECT_TEMPLATE_RECIPIENT_EMAIL,
             name: DIRECT_TEMPLATE_RECIPIENT_NAME,
+            phone: null,
           };
         }
 
@@ -166,6 +167,7 @@ export const setTemplateRecipients = async ({ userId, teamId, id, recipients }: 
           update: {
             name: recipient.name,
             email: recipient.email,
+            phone: recipient.phone === undefined ? undefined : recipient.phone || null,
             role: recipient.role,
             signingOrder: recipient.signingOrder,
             envelopeId: envelope.id,
@@ -174,6 +176,7 @@ export const setTemplateRecipients = async ({ userId, teamId, id, recipients }: 
           create: {
             name: recipient.name,
             email: recipient.email,
+            phone: recipient.phone === undefined ? undefined : recipient.phone || null,
             role: recipient.role,
             signingOrder: recipient.signingOrder,
             token: nanoid(),
@@ -243,6 +246,7 @@ type RecipientData = {
   clientId?: string | null;
   email: string;
   name: string;
+  phone?: string | null;
   role: RecipientRole;
   signingOrder?: number | null;
   actionAuth?: TRecipientActionAuthTypes[];

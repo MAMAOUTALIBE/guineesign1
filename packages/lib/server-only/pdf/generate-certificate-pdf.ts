@@ -98,12 +98,17 @@ export const generateCertificatePdf = async (options: GenerateCertificatePdfOpti
 
       const actionAuthMethod = insertedAuditLogsWithFieldAuth.at(0)?.data?.fieldSecurity?.type;
 
+      // Somebody reached by phone can type an email while signing, which proves nothing about it.
+      const wasReachedByEmail = Boolean(recipient.email) && (!recipient.phone || Boolean(emailSent));
+
+      const linkAuthLevel = wasReachedByEmail ? i18n._(msg`Email`) : i18n._(msg`Personal signing link`);
+
       let authLevel = match(actionAuthMethod)
         .with('ACCOUNT', () => i18n._(msg`Account Re-Authentication`))
         .with('TWO_FACTOR_AUTH', () => i18n._(msg`Two-Factor Re-Authentication`))
         .with('PASSWORD', () => i18n._(msg`Password Re-Authentication`))
         .with('PASSKEY', () => i18n._(msg`Passkey Re-Authentication`))
-        .with('EXPLICIT_NONE', () => i18n._(msg`Email`))
+        .with('EXPLICIT_NONE', () => linkAuthLevel)
         .with(undefined, () => null)
         .exhaustive();
 
@@ -121,7 +126,7 @@ export const generateCertificatePdf = async (options: GenerateCertificatePdfOpti
           .with('ACCOUNT', () => i18n._(msg`Account Authentication`))
           .with('TWO_FACTOR_AUTH', () => i18n._(msg`Two-Factor Authentication`))
           .with('EXTERNAL_TWO_FACTOR_AUTH', () => i18n._(msg`External Two-Factor Authentication`))
-          .with(undefined, () => i18n._(msg`Email`))
+          .with(undefined, () => linkAuthLevel)
           .exhaustive();
       }
 
@@ -129,6 +134,7 @@ export const generateCertificatePdf = async (options: GenerateCertificatePdfOpti
         id: recipient.id,
         name: recipient.name,
         email: recipient.email,
+        phone: recipient.phone,
         role: recipient.role,
         signingStatus: recipient.signingStatus,
         signatureField,

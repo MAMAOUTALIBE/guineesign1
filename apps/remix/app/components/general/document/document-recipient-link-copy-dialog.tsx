@@ -3,6 +3,7 @@ import { useUpdateSearchParams } from '@documenso/lib/client-only/hooks/use-upda
 import { NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
 import { RECIPIENT_ROLES_DESCRIPTION } from '@documenso/lib/constants/recipient-roles';
 import type { TRecipientLite } from '@documenso/lib/types/recipient';
+import { getRecipientInitial, getRecipientLabel } from '@documenso/lib/utils/phone';
 import { formatSigningLink } from '@documenso/lib/utils/recipients';
 import { CopyTextButton } from '@documenso/ui/components/common/copy-text-button';
 import { AvatarWithText } from '@documenso/ui/primitives/avatar';
@@ -46,7 +47,7 @@ export const DocumentRecipientLinkCopyDialog = ({ trigger, recipients }: Documen
   const onBulkCopy = async () => {
     const generatedString = recipients
       .filter((recipient) => recipient.role !== RecipientRole.CC)
-      .map((recipient) => `${recipient.email}\n${NEXT_PUBLIC_WEBAPP_URL()}/sign/${recipient.token}`)
+      .map((recipient) => `${getRecipientLabel(recipient)}\n${NEXT_PUBLIC_WEBAPP_URL()}/sign/${recipient.token}`)
       .join('\n\n');
 
     await copy(generatedString).then(() => {
@@ -91,8 +92,8 @@ export const DocumentRecipientLinkCopyDialog = ({ trigger, recipients }: Documen
           {recipients.map((recipient) => (
             <li key={recipient.id} className="flex items-center justify-between px-4 py-3 text-sm">
               <AvatarWithText
-                avatarFallback={recipient.email.slice(0, 1).toUpperCase()}
-                primaryText={<p className="text-muted-foreground text-sm">{recipient.email}</p>}
+                avatarFallback={getRecipientInitial(recipient)}
+                primaryText={<p className="text-muted-foreground text-sm">{getRecipientLabel(recipient)}</p>}
                 secondaryText={
                   <p className="text-muted-foreground/70 text-xs">
                     {_(RECIPIENT_ROLES_DESCRIPTION[recipient.role].roleName)}

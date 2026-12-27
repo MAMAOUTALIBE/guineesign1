@@ -6,6 +6,7 @@ import {
 import { DO_NOT_INVALIDATE_QUERY_ON_MUTATION, SKIP_QUERY_BATCH_META } from '@documenso/lib/constants/trpc';
 import { AppError } from '@documenso/lib/errors/app-error';
 import { type TRecipientLite, ZRecipientEmailSchema } from '@documenso/lib/types/recipient';
+import { createRecipientPhoneSchema } from '@documenso/lib/utils/phone';
 import { trpc } from '@documenso/trpc/react';
 import { DOCUMENT_TITLE_MAX_LENGTH } from '@documenso/trpc/server/document-router/schema';
 import type { TUseEnvelopePayload } from '@documenso/trpc/server/envelope-router/use-envelope.types';
@@ -91,6 +92,7 @@ const ZAddRecipientsForNewDocumentSchema = z
         id: z.number(),
         email: ZRecipientEmailSchema,
         name: z.string(),
+        phone: createRecipientPhoneSchema(msg`Use a Guinean number, or add the country code (+33…)`.id).optional(),
         signingOrder: z.number().optional(),
       }),
     ),
@@ -164,6 +166,7 @@ export function TemplateUseDialog({
             id: recipient.id,
             name: !isRecipientNamePlaceholder ? recipient.name : '',
             email: !isRecipientEmailPlaceholder ? recipient.email : '',
+            phone: recipient.phone ?? '',
             signingOrder: recipient.signingOrder ?? undefined,
           };
         }),
@@ -212,13 +215,13 @@ export function TemplateUseDialog({
   const onSubmit = async (data: TAddRecipientsForNewDocumentSchema) => {
     // Nobody could be notified, so ask for the address instead of sending into the void.
     if (data.distributeDocument && documentDistributionMethod === DocumentDistributionMethod.EMAIL) {
-      const recipientIndexesWithoutEmail = data.recipients.flatMap((recipient, index) =>
-        recipient.email ? [] : [index],
+      const recipientIndexesWithoutContact = data.recipients.flatMap((recipient, index) =>
+        recipient.email || recipient.phone ? [] : [index],
       );
 
-      if (recipientIndexesWithoutEmail.length > 0) {
-        for (const index of recipientIndexesWithoutEmail) {
-          form.setError(`recipients.${index}.email`, { message: msg`Add the recipient's email address`.id });
+      if (recipientIndexesWithoutContact.length > 0) {
+        for (const index of recipientIndexesWithoutContact) {
+          form.setError(`recipients.${index}.email`, { message: msg`Add an email address or a WhatsApp number`.id });
         }
 
         return;
@@ -264,7 +267,11 @@ export function TemplateUseDialog({
 
       let documentPath = `${documentRootPath}/${createdEnvelopeId}`;
 
-      if (data.distributeDocument && documentDistributionMethod === DocumentDistributionMethod.NONE) {
+      const hasRecipientWithPhoneOnly = data.recipients.some((recipient) => !recipient.email && recipient.phone);
+
+      if (data.distributeDocument && hasRecipientWithPhoneOnly) {
+        documentPath += '?action=copy-links';
+      } else if (data.distributeDocument && documentDistributionMethod === DocumentDistributionMethod.NONE) {
         documentPath += '?action=view-signing-links';
       }
 
@@ -369,7 +376,7 @@ export function TemplateUseDialog({
                       render={({ field }) => (
                         <FormItem className="w-full">
                           {index === 0 && (
-                            <FormLabel required>
+                            <FormLabel>
                               <Trans>Email</Trans>
                             </FormLabel>
                           )}
@@ -398,6 +405,32 @@ export function TemplateUseDialog({
                               {...field}
                               aria-label="Name"
                               placeholder={recipients[index].name || _(msg`Recipient ${index + 1}`)}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name={`recipients.${index}.phone`}
+                      render={({ field }) => (
+                        <FormItem className="w-full">
+                          {index === 0 && (
+                            <FormLabel>
+                              <Trans>WhatsApp</Trans>
+                            </FormLabel>
+                          )}
+
+                          <FormControl>
+                            <Input
+                              {...field}
+                              type="tel"
+                              value={field.value ?? ''}
+                              aria-label={_(msg`WhatsApp number`)}
+                              placeholder="622 12 34 56"
+                              maxLength={40}
                             />
                           </FormControl>
                           <FormMessage />

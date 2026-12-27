@@ -1,7 +1,8 @@
 import { RECIPIENT_ROLES_DESCRIPTION } from '@documenso/lib/constants/recipient-roles';
 import type { TEnvelope } from '@documenso/lib/types/envelope';
 import { isDocumentCompleted } from '@documenso/lib/utils/document';
-import { formatSigningLink, isRecipientExpired } from '@documenso/lib/utils/recipients';
+import { getRecipientInitial, getRecipientLabel } from '@documenso/lib/utils/phone';
+import { formatSigningLink, isRecipientBefore, isRecipientExpired } from '@documenso/lib/utils/recipients';
 import { CopyTextButton } from '@documenso/ui/components/common/copy-text-button';
 import { SignatureIcon } from '@documenso/ui/icons/signature';
 import { AvatarWithText } from '@documenso/ui/primitives/avatar';
@@ -12,7 +13,7 @@ import { useToast } from '@documenso/ui/primitives/use-toast';
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
-import { DocumentStatus, RecipientRole, SigningStatus } from '@prisma/client';
+import { DocumentSigningOrder, DocumentStatus, RecipientRole, SigningStatus } from '@prisma/client';
 import { TooltipArrow } from '@radix-ui/react-tooltip';
 import {
   AlertTriangle,
@@ -29,6 +30,8 @@ import { DateTime } from 'luxon';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { match } from 'ts-pattern';
+
+import { DocumentWhatsAppButton } from './document-whatsapp-button';
 
 export type DocumentPageViewRecipientsProps = {
   envelope: TEnvelope;
@@ -57,6 +60,18 @@ export const DocumentPageViewRecipients = ({ envelope, documentRootPath }: Docum
     }
   }, [searchParams, setSearchParams]);
 
+  /**
+   * In sequential signing, a recipient whose turn has not come would open a waiting page.
+   */
+  const isRecipientsTurn = (recipient: TEnvelope['recipients'][number]) =>
+    envelope.documentMeta?.signingOrder !== DocumentSigningOrder.SEQUENTIAL ||
+    !recipients.some(
+      (other) =>
+        other.role !== RecipientRole.CC &&
+        other.signingStatus === SigningStatus.NOT_SIGNED &&
+        isRecipientBefore(other, recipient),
+    );
+
   return (
     <section className="flex flex-col rounded-xl border border-border bg-widget dark:bg-background">
       <div className="flex flex-row items-center justify-between px-4 py-3">
@@ -83,10 +98,11 @@ export const DocumentPageViewRecipients = ({ envelope, documentRootPath }: Docum
         )}
 
         {recipients.map((recipient, i) => (
-          <li key={recipient.id} className="flex items-center justify-between px-4 py-2.5 text-sm">
+          <li key={recipient.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-sm">
             <AvatarWithText
-              avatarFallback={recipient.email.slice(0, 1).toUpperCase()}
-              primaryText={<p className="text-muted-foreground text-sm">{recipient.email}</p>}
+              className="w-auto min-w-0"
+              avatarFallback={getRecipientInitial(recipient)}
+              primaryText={<p className="text-muted-foreground text-sm">{getRecipientLabel(recipient)}</p>}
               secondaryText={
                 <p className="text-muted-foreground/70 text-xs">
                   {_(RECIPIENT_ROLES_DESCRIPTION[recipient.role].roleName)}
@@ -94,7 +110,7 @@ export const DocumentPageViewRecipients = ({ envelope, documentRootPath }: Docum
               }
             />
 
-            <div className="flex flex-row items-center">
+            <div className="ml-auto flex shrink-0 flex-row items-center gap-1 whitespace-nowrap">
               {envelope.status !== DocumentStatus.DRAFT && recipient.signingStatus === SigningStatus.SIGNED && (
                 <Badge variant="default">
                   {match(recipient.role)
@@ -196,7 +212,7 @@ export const DocumentPageViewRecipients = ({ envelope, documentRootPath }: Docum
                 recipient.role !== RecipientRole.CC &&
                 !isRecipientExpired(recipient) && (
                   <TooltipProvider>
-                    <Tooltip open={shouldHighlightCopyButtons && i === 0}>
+                    <Tooltip open={shouldHighlightCopyButtons && i === 0 && !recipient.phone}>
                       <TooltipTrigger asChild>
                         <div
                           className={shouldHighlightCopyButtons ? 'animate-pulse' : ''}
@@ -221,6 +237,22 @@ export const DocumentPageViewRecipients = ({ envelope, documentRootPath }: Docum
                     </Tooltip>
                   </TooltipProvider>
                 )}
+
+              {envelope.status === DocumentStatus.PENDING &&
+                recipient.signingStatus === SigningStatus.NOT_SIGNED &&
+                recipient.role !== RecipientRole.CC &&
+                !isRecipientExpired(recipient) &&
+                isRecipientsTurn(recipient) && (
+                  <DocumentWhatsAppButton
+                    recipient={recipient}
+                    documentTitle={envelope.title}
+                    onShare={() => setShouldHighlightCopyButtons(false)}
+                  />
+                )}
+
+              {envelope.status === DocumentStatus.COMPLETED && recipient.phone && (
+                <DocumentWhatsAppButton recipient={recipient} documentTitle={envelope.title} isCompleted />
+              )}
             </div>
           </li>
         ))}

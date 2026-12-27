@@ -1,7 +1,7 @@
 import { DocumentRecipientSignedEmailTemplate } from '@documenso/email/templates/document-recipient-signed';
 import { prisma } from '@documenso/prisma';
 import { msg } from '@lingui/core/macro';
-import { EnvelopeType } from '@prisma/client';
+import { DocumentDistributionMethod, EnvelopeType } from '@prisma/client';
 import { createElement } from 'react';
 
 import { getI18nInstance } from '../../../client-only/providers/i18n-server';
@@ -9,6 +9,7 @@ import { NEXT_PUBLIC_WEBAPP_URL } from '../../../constants/app';
 import { getEmailContext } from '../../../server-only/email/get-email-context';
 import { extractDerivedDocumentEmailSettings } from '../../../types/document-email';
 import { unsafeBuildEnvelopeIdQuery } from '../../../utils/envelope';
+import { getRecipientContact } from '../../../utils/phone';
 import { isRecipientEmailValidForSending } from '../../../utils/recipients';
 import { renderEmailWithI18N } from '../../../utils/render-email-with-i18n';
 import type { JobRunIO } from '../../client/_internal/job';
@@ -57,20 +58,27 @@ export const run = async ({ payload, io }: { payload: TSendRecipientSignedEmailJ
     throw new Error('Document has no recipients');
   }
 
-  const isRecipientSignedEmailEnabled = extractDerivedDocumentEmailSettings(envelope.documentMeta).recipientSigned;
+  const [recipient] = envelope.recipients;
+
+  // Sharing links by hand turns off the emails to recipients. The owner still has to know
+  // that somebody reached by phone signed, since they send the link to the next one themselves.
+  const { recipientSigned: isRecipientSignedEmailEnabled } = extractDerivedDocumentEmailSettings(
+    recipient.phone && envelope.documentMeta
+      ? { ...envelope.documentMeta, distributionMethod: DocumentDistributionMethod.EMAIL }
+      : envelope.documentMeta,
+  );
 
   if (!isRecipientSignedEmailEnabled) {
     return;
   }
 
-  const [recipient] = envelope.recipients;
   const { email: recipientEmail, name: recipientName } = recipient;
   const { user: owner } = envelope;
 
-  const recipientReference = recipientName || recipientEmail;
+  const recipientReference = recipientName || getRecipientContact(recipient);
 
   // Don't send notification if the owner is the one who signed.
-  if (owner.email === recipientEmail || !isRecipientEmailValidForSending(recipient)) {
+  if (owner.email === recipientEmail || (!isRecipientEmailValidForSending(recipient) && !recipient.phone)) {
     return;
   }
 
@@ -89,7 +97,7 @@ export const run = async ({ payload, io }: { payload: TSendRecipientSignedEmailJ
 
   const template = createElement(DocumentRecipientSignedEmailTemplate, {
     documentName: envelope.title,
-    recipientName,
+    recipientName: recipientReference,
     recipientEmail,
     assetBaseUrl,
   });

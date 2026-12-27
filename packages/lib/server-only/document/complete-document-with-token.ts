@@ -174,7 +174,8 @@ export const completeDocumentWithToken = async ({
         .toLowerCase();
     }
 
-    if (!recipientEmail) {
+    // Somebody reached by phone may not have an email at all.
+    if (!recipientEmail && !lockedRecipient.phone) {
       throw new AppError(AppErrorCode.INVALID_BODY, {
         message: 'Recipient email is required',
       });

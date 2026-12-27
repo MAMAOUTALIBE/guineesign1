@@ -3,6 +3,7 @@ import { getEnvelopeById } from '@documenso/lib/server-only/envelope/get-envelop
 import { getTeamByUrl } from '@documenso/lib/server-only/team/get-team';
 import { mapSecondaryIdToDocumentId } from '@documenso/lib/utils/envelope';
 import { logDocumentAccess } from '@documenso/lib/utils/logger';
+import { getRecipientContact } from '@documenso/lib/utils/phone';
 import { formatDocumentsPath } from '@documenso/lib/utils/teams';
 import { Card } from '@documenso/ui/primitives/card';
 import type { MessageDescriptor } from '@lingui/core';
@@ -127,7 +128,7 @@ export default function DocumentsLogsPage({ loaderData }: Route.ComponentProps) 
     let text = recipient.email;
 
     if (recipient.name) {
-      text = `${recipient.name} (${recipient.email})`;
+      text = `${recipient.name} (${getRecipientContact(recipient)})`;
     }
 
     return `[${recipient.role}] ${text}`;

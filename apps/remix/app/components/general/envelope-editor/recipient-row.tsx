@@ -1,6 +1,7 @@
 import type { TEditorRecipientsFormSchema } from '@documenso/lib/client-only/hooks/use-editor-recipients';
 import { useCurrentEnvelopeEditor } from '@documenso/lib/client-only/providers/envelope-editor-provider';
 import { useCurrentOrganisation } from '@documenso/lib/client-only/providers/organisation';
+import { normalizePhoneNumber } from '@documenso/lib/utils/phone';
 import { isCcRecipient } from '@documenso/lib/utils/recipients';
 import { RecipientActionAuthSelect } from '@documenso/ui/components/recipient/recipient-action-auth-select';
 import {
@@ -8,9 +9,11 @@ import {
   type RecipientAutoCompleteOption,
 } from '@documenso/ui/components/recipient/recipient-autocomplete-input';
 import { RecipientRoleSelect } from '@documenso/ui/components/recipient/recipient-role-select';
+import { WhatsAppIcon } from '@documenso/ui/icons/whatsapp';
 import { cn } from '@documenso/ui/lib/utils';
 import { Button } from '@documenso/ui/primitives/button';
 import { FormControl, FormField, FormItem, FormMessage } from '@documenso/ui/primitives/form/form';
+import { Input } from '@documenso/ui/primitives/input';
 import type { DraggableProvidedDragHandleProps } from '@hello-pangea/dnd';
 import { useLingui } from '@lingui/react/macro';
 import { EnvelopeType, type RecipientRole } from '@prisma/client';
@@ -201,6 +204,45 @@ const RecipientRowInner = ({
           <TrashIcon className="h-4 w-4" />
         </Button>
       </div>
+
+      {!isDirectRecipient && (
+        <FormField
+          control={form.control}
+          name={`signers.${signerIndex}.phone`}
+          render={({ field }) => (
+            <FormItem className="mt-2 w-full sm:w-1/2">
+              <FormControl>
+                <div className="relative">
+                  <WhatsAppIcon className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <Input
+                    {...field}
+                    type="tel"
+                    inputMode="tel"
+                    className="pl-9"
+                    aria-label={t`WhatsApp number`}
+                    placeholder={t`WhatsApp number (622 12 34 56)`}
+                    value={field.value ?? ''}
+                    disabled={isFieldDisabled}
+                    onBlur={() => {
+                      const phone = normalizePhoneNumber(field.value ?? '');
+
+                      if (phone && phone !== field.value) {
+                        field.onChange(phone);
+                      }
+
+                      field.onBlur();
+                    }}
+                    data-testid="signer-phone-input"
+                    maxLength={40}
+                  />
+                </div>
+              </FormControl>
+
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+      )}
 
       {showAdvancedSettings && organisation.organisationClaim.flags.cfr21 && (
         <FormField

@@ -92,7 +92,7 @@ export const parseDocumentAuditLogData = (auditLog: DocumentAuditLog): TDocument
   return data.data;
 };
 
-type PartialRecipient = Pick<Recipient, 'email' | 'name' | 'role' | 'authOptions'>;
+type PartialRecipient = Pick<Recipient, 'email' | 'name' | 'role' | 'authOptions'> & Partial<Pick<Recipient, 'phone'>>;
 
 export const diffRecipientChanges = (
   oldRecipient: PartialRecipient,
@@ -129,6 +129,14 @@ export const diffRecipientChanges = (
       type: RECIPIENT_DIFF_TYPE.EMAIL,
       from: oldRecipient.email,
       to: newRecipient.email,
+    });
+  }
+
+  if (newRecipient.phone !== undefined && (oldRecipient.phone ?? '') !== (newRecipient.phone ?? '')) {
+    diffs.push({
+      type: RECIPIENT_DIFF_TYPE.PHONE,
+      from: oldRecipient.phone ?? '',
+      to: newRecipient.phone ?? '',
     });
   }
 

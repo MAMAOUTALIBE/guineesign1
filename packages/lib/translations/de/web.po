@@ -663,6 +663,10 @@ msgstr ""
 msgid "{selectedCount} selected"
 msgstr "{selectedCount} ausgewählt"
 
+#: apps/remix/app/components/general/document/document-whatsapp-button.tsx
+msgid "{senderName} invites you to sign the document \"{documentTitle}\". Open this link to read and sign it:"
+msgstr ""
+
 #: packages/email/template-components/template-document-rejected.tsx
 msgid "{signerName} has rejected the document \"{documentName}\"."
 msgstr "{signerName} hat das Dokument \"{documentName}\" abgelehnt."
@@ -1617,6 +1621,11 @@ msgstr "Fügen Sie einen Authenticator hinzu, um als sekundäre Authentifizierun
 msgid "Add an authenticator to serve as a secondary authentication method when signing in, or when signing documents."
 msgstr "Fügen Sie einen Authenticator hinzu, um als sekundäre Authentifizierungsmethode beim Einloggen oder bei der Unterzeichnung von Dokumenten zu dienen."
 
+#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
+#: apps/remix/app/components/dialogs/template-use-dialog.tsx
+msgid "Add an email address or a WhatsApp number"
+msgstr ""
+
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 #: packages/ui/primitives/document-flow/add-settings.tsx
 msgid "Add an external ID to the document. This can be used to identify the document in external systems."
@@ -1823,11 +1832,6 @@ msgstr "Text zum Feld hinzufügen"
 msgid "Add the people who will sign the document."
 msgstr "Fügen Sie die Personen hinzu, die das Dokument unterschreiben werden."
 
-#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
-#: apps/remix/app/components/dialogs/template-use-dialog.tsx
-msgid "Add the recipient's email address"
-msgstr ""
-
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Add the recipients to create the document with"
 msgstr "Fügen Sie die Empfänger hinzu, um das Dokument zu erstellen"
@@ -1996,6 +2000,10 @@ msgstr "Alle Elemente müssen vom selben Typ sein."
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "All recipients have signed. The document is being processed and you will receive an email copy shortly."
 msgstr "Alle Empfänger haben unterschrieben. Das Dokument wird verarbeitet und Sie erhalten in Kürze eine Kopie per E-Mail."
+
+#: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
+msgid "All recipients have signed. The document is being processed. Reload this page in a moment to download it."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/envelopes-bulk-delete-dialog.tsx
@@ -3464,7 +3472,7 @@ msgid "Close"
 msgstr "Schließen"
 
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
-msgid "Close this window and add it to the recipient, or choose \"None\" to get signing links you can share yourself."
+msgid "Close this window and add one of them to the recipient, or choose \"WhatsApp or link\" to share the signing links yourself."
 msgstr ""
 
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
@@ -5884,7 +5892,6 @@ msgstr "Offenlegung der elektronischen Unterschrift"
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
 #: packages/lib/constants/document.ts
 #: packages/lib/server-only/pdf/generate-certificate-pdf.ts
-#: packages/lib/server-only/pdf/generate-certificate-pdf.ts
 #: packages/lib/utils/fields.ts
 #: packages/lib/utils/settings-nav.ts
 #: packages/lib/utils/settings-nav.ts
@@ -6608,6 +6615,10 @@ msgstr "Jeder kann auf das Dokument zugreifen und es anzeigen"
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "Everyone has signed"
 msgstr "Alle haben unterschrieben"
+
+#: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
+msgid "Everyone has signed! Download your copy below and keep it."
+msgstr ""
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "Everyone has signed! You will receive an email copy of the signed document."
@@ -7362,6 +7373,14 @@ msgstr "Einen Assistenten als letzten Unterzeichner zu haben bedeutet, dass er k
 msgid "Height:"
 msgstr "Höhe:"
 
+#: apps/remix/app/components/general/document/document-whatsapp-button.tsx
+msgid "Hello {recipientName},"
+msgstr ""
+
+#: apps/remix/app/components/general/document/document-whatsapp-button.tsx
+msgid "Hello,"
+msgstr ""
+
 #: apps/remix/app/components/embed/embed-document-signing-page-v1.tsx
 msgid "Help complete the document for other signers."
 msgstr "Hilfe beim Abschließen des Dokuments für andere Unterzeichner."
@@ -8049,6 +8068,10 @@ msgstr "Beigetreten {0}"
 
 #: apps/remix/app/components/general/settings-sidebar-mobile.tsx
 msgid "Jump to"
+msgstr ""
+
+#: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
+msgid "Keep this link: you can download the signed document here once everyone has signed."
 msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
@@ -9289,7 +9312,6 @@ msgstr ""
 msgid "No worries, it happens! Enter your email and we'll email you a special link to reset your password."
 msgstr "Keine Sorge, das passiert! Geben Sie Ihre E-Mail ein, und wir senden Ihnen einen speziellen Link zum Zurücksetzen Ihres Passworts."
 
-#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 #: apps/remix/app/components/embed/authoring/configure-document-advanced-settings.tsx
 #: apps/remix/app/components/forms/editor/editor-field-number-form.tsx
 #: apps/remix/app/components/tables/admin-claims-table.tsx
@@ -9408,6 +9430,10 @@ msgstr "Ein"
 
 #: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
 msgid "On staging, set the <0>host</0> prop to https://stg-app.documenso.com."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
+msgid "On the next page, a WhatsApp button next to each recipient opens a ready-made message with their link. You can also copy the link."
 msgstr ""
 
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
@@ -10064,6 +10090,10 @@ msgstr "Persönliches Konto"
 #: apps/remix/app/routes/_authenticated+/inbox.tsx
 msgid "Personal Inbox"
 msgstr "Persönlicher Posteingang"
+
+#: packages/lib/server-only/pdf/generate-certificate-pdf.ts
+msgid "Personal signing link"
+msgstr ""
 
 #: apps/remix/app/components/forms/editor/editor-field-checkbox-form.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/checkbox-field.tsx
@@ -12013,6 +12043,10 @@ msgstr "Senden Sie eine Test-E-Mail mit diesem Transport, um die Konfiguration z
 msgid "Send a test webhook with sample data to verify your integration is working correctly."
 msgstr "Senden Sie ein Test-Webhook mit Beispieldaten, um zu überprüfen, ob Ihre Integration korrekt funktioniert."
 
+#: apps/remix/app/components/general/document/document-whatsapp-button.tsx
+msgid "Send by WhatsApp"
+msgstr ""
+
 #: apps/remix/app/components/forms/send-confirmation-email.tsx
 msgid "Send confirmation email"
 msgstr "Bestätigungs-E-Mail senden"
@@ -12081,6 +12115,10 @@ msgstr "Test senden"
 #: apps/remix/app/components/dialogs/email-transport-send-test-dialog.tsx
 msgid "Send Test Email"
 msgstr "Test-E-Mail senden"
+
+#: apps/remix/app/components/general/document/document-whatsapp-button.tsx
+msgid "Send the signed document by WhatsApp"
+msgstr ""
 
 #: apps/remix/app/components/tables/documents-table-sender-filter.tsx
 #: apps/remix/app/components/tables/documents-table.tsx
@@ -12601,7 +12639,7 @@ msgstr ""
 msgid "Signing Window Expired"
 msgstr "Signaturzeitraum abgelaufen"
 
-#. placeholder {0}: recipient.name || recipient.email
+#. placeholder {0}: recipient.name || getRecipientContact(recipient)
 #. placeholder {1}: envelope.title
 #: packages/lib/jobs/definitions/emails/send-owner-recipient-expired-email.handler.ts
 msgid "Signing window expired for \"{0}\" on \"{1}\""
@@ -12854,7 +12892,6 @@ msgid "Source"
 msgstr "Quelle"
 
 #: apps/remix/app/components/general/app-nav-mobile.tsx
-#: apps/remix/app/components/general/org-menu-switcher.tsx
 #: apps/remix/app/components/general/public-legal-links.tsx
 #: apps/remix/app/routes/_unauthenticated+/source-code.tsx
 #: apps/remix/app/routes/_unauthenticated+/source-code.tsx
@@ -13684,6 +13721,10 @@ msgstr "Der direkte Linkt wurde in die Zwischenablage kopiert"
 msgid "The display name for this email address"
 msgstr "Der Anzeigename für diese E-Mail-Adresse"
 
+#: apps/remix/app/components/general/document/document-whatsapp-button.tsx
+msgid "The document \"{documentTitle}\" has been signed by everyone. Download your copy here:"
+msgstr ""
+
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "The document could not be created because of missing or invalid information. Please review the template's recipients and fields."
 msgstr "Das Dokument konnte aufgrund fehlender oder ungültiger Informationen nicht erstellt werden. Bitte überprüfen Sie die Empfänger und Felder der Vorlage."
@@ -14209,7 +14250,11 @@ msgid "these conditions are met"
 msgstr ""
 
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
-msgid "These recipients have no email address and can't receive this document:"
+msgid "These recipients have no email address and no phone number, so they can't be reached:"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
+msgid "These recipients have no email. Send them the link by WhatsApp on the next page:"
 msgstr ""
 
 #: packages/ui/components/recipient/recipient-action-auth-select.tsx
@@ -14549,6 +14594,10 @@ msgstr ""
 #: apps/remix/app/routes/_unauthenticated+/team.verify.email.$token.tsx
 msgid "This link is invalid or has expired. Please contact your team to resend a verification."
 msgstr "Dieser Link ist ungültig oder abgelaufen. Bitte kontaktieren Sie Ihr Team, um eine neue Bestätigungsanfrage zu senden."
+
+#: apps/remix/app/components/general/document/document-whatsapp-button.tsx
+msgid "This link is personal, please do not forward it."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/team-member-delete-dialog.tsx
 msgid "This member is inherited from a group and cannot be removed from the team directly."
@@ -15597,6 +15646,11 @@ msgstr "Verwenden"
 msgid "Use a duration with a unit, e.g. 5m, 1h, or 24h"
 msgstr ""
 
+#: apps/remix/app/components/dialogs/template-use-dialog.tsx
+#: packages/lib/client-only/hooks/use-editor-recipients.ts
+msgid "Use a Guinean number, or add the country code (+33…)"
+msgstr ""
+
 #: apps/remix/app/components/general/rate-limit-array-input.tsx
 msgid "Use a unique window for each rate limit"
 msgstr ""
@@ -16468,7 +16522,6 @@ msgstr "Wir konnten Ihre E-Mail derzeit nicht verifizieren."
 msgid "We were unable to verify your email. If your email is not verified already, please try again."
 msgstr "Wir konnten Ihre E-Mail nicht bestätigen. Wenn Ihre E-Mail noch nicht bestätigt wurde, versuchen Sie es bitte erneut."
 
-#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 #: packages/ui/primitives/document-flow/add-subject.tsx
 msgid "We will generate signing links for you, which you can send to the recipients through your method of choice."
@@ -16637,6 +16690,24 @@ msgstr ""
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 msgid "What you can do with teams:"
 msgstr "Was Sie mit Teams machen können:"
+
+#: apps/remix/app/components/dialogs/template-use-dialog.tsx
+#: apps/remix/app/components/general/document/document-whatsapp-button.tsx
+msgid "WhatsApp"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/template-use-dialog.tsx
+#: apps/remix/app/components/general/envelope-editor/recipient-row.tsx
+msgid "WhatsApp number"
+msgstr ""
+
+#: apps/remix/app/components/general/envelope-editor/recipient-row.tsx
+msgid "WhatsApp number (622 12 34 56)"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
+msgid "WhatsApp or link"
+msgstr ""
 
 #: apps/remix/app/components/forms/admin-rule-form.tsx
 #: apps/remix/app/components/tables/admin-rule-matches-table.tsx
@@ -17783,6 +17854,10 @@ msgstr "Ihre Dokumentpräferenzen wurden aktualisiert"
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
 msgid "Your Email"
 msgstr "Ihre E-Mail"
+
+#: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
+msgid "Your email (optional, to receive a copy)"
+msgstr ""
 
 #: apps/remix/app/routes/_unauthenticated+/verify-email.$token.tsx
 msgid "Your email has already been confirmed. You can now use all features of GuinéeSign1."

@@ -20,6 +20,7 @@ import { getSignatureFontFamily } from '../../constants/pdf';
 import { RECIPIENT_ROLE_SIGNING_REASONS, RECIPIENT_ROLES_DESCRIPTION } from '../../constants/recipient-roles';
 import type { TDocumentAuditLogBaseSchema } from '../../types/document-audit-logs';
 import { svgToPng } from '../../utils/images/svg-to-png';
+import { formatPhoneNumber } from '../../utils/phone';
 import { ensureFontLibrary } from './helpers';
 
 type ColumnWidths = [number, number, number];
@@ -30,6 +31,7 @@ export type CertificateRecipient = {
   id: number;
   name: string;
   email: string;
+  phone?: string | null;
   role: RecipientRole;
   rejectionReason: string | null;
   signingStatus: SigningStatus;
@@ -230,14 +232,18 @@ const renderColumnOne = (options: RenderColumnOptions) => {
     columnGroup.add(nameText);
   }
 
-  const emailText = new Konva.Text({
-    y: columnGroup.getClientRect().height,
-    text: recipient.email,
-    fontSize: textBase,
-    ...textFontStyling,
-  });
+  const contacts = [recipient.email, recipient.phone ? formatPhoneNumber(recipient.phone) : ''].filter(Boolean);
 
-  columnGroup.add(emailText);
+  for (const contact of contacts) {
+    const contactText = new Konva.Text({
+      y: columnGroup.getClientRect().height,
+      text: contact,
+      fontSize: textBase,
+      ...textFontStyling,
+    });
+
+    columnGroup.add(contactText);
+  }
 
   const roleText = new Konva.Text({
     y: columnGroup.getClientRect().height + textSectionPadding,

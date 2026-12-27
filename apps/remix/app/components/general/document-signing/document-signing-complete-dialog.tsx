@@ -58,6 +58,8 @@ export type DocumentSigningCompleteDialogProps = {
     name: string;
     email: string;
   };
+  /** For recipients who were reached by phone. */
+  isEmailOptional?: boolean;
   buttonSize?: 'sm' | 'lg';
   position?: 'start' | 'end' | 'center';
   disableNameInput?: boolean;
@@ -81,6 +83,10 @@ const ZDirectRecipientFormSchema = z.object({
   email: zEmail('Invalid email address'),
 });
 
+const ZPhoneRecipientFormSchema = ZDirectRecipientFormSchema.extend({
+  email: z.literal('').or(zEmail('Invalid email address')),
+});
+
 type TDirectRecipientFormSchema = z.infer<typeof ZDirectRecipientFormSchema>;
 
 export const DocumentSigningCompleteDialog = ({
@@ -93,6 +99,7 @@ export const DocumentSigningCompleteDialog = ({
   disabled = false,
   allowDictateNextSigner = false,
   recipientPayload,
+  isEmailOptional = false,
   defaultNextSigner,
   buttonSize = 'lg',
   position,
@@ -124,7 +131,7 @@ export const DocumentSigningCompleteDialog = ({
   });
 
   const recipientForm = useForm<TDirectRecipientFormSchema>({
-    resolver: zodResolver(ZDirectRecipientFormSchema),
+    resolver: zodResolver(isEmailOptional ? ZPhoneRecipientFormSchema : ZDirectRecipientFormSchema),
     values: {
       name: recipientPayload?.name ?? '',
       email: recipientPayload?.email ?? '',
@@ -334,7 +341,11 @@ export const DocumentSigningCompleteDialog = ({
                         render={({ field }) => (
                           <FormItem className="flex-1">
                             <FormLabel>
-                              <Trans>Your Email</Trans>
+                              {isEmailOptional ? (
+                                <Trans>Your email (optional, to receive a copy)</Trans>
+                              ) : (
+                                <Trans>Your Email</Trans>
+                              )}
                             </FormLabel>
                             <FormControl>
                               <Input

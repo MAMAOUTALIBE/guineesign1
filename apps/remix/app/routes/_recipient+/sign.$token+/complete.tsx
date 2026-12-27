@@ -10,6 +10,7 @@ import { getRecipientByToken } from '@documenso/lib/server-only/recipient/get-re
 import { getRecipientSignatures } from '@documenso/lib/server-only/recipient/get-recipient-signatures';
 import { getUserByEmail } from '@documenso/lib/server-only/user/get-user-by-email';
 import { isDocumentCompleted } from '@documenso/lib/utils/document';
+import { isRecipientEmailValidForSending } from '@documenso/lib/utils/recipients';
 import { trpc } from '@documenso/trpc/react';
 import { DocumentShareButton } from '@documenso/ui/components/document/document-share-button';
 import { SigningCard3D } from '@documenso/ui/components/signing-card';
@@ -148,6 +149,8 @@ export default function CompletedSigningPage({ loaderData }: Route.ComponentProp
     );
   }
 
+  const hasEmail = isRecipientEmailValidForSending(recipient);
+
   return (
     <>
       <RecipientBranding branding={branding} cspNonce={cspNonce} />
@@ -224,20 +227,35 @@ export default function CompletedSigningPage({ loaderData }: Route.ComponentProp
             {match({ status: signingStatus, deletedAt: document.deletedAt })
               .with({ status: 'COMPLETED' }, () => (
                 <p className="mt-2.5 max-w-[60ch] text-center font-medium text-muted-foreground/60 text-sm md:text-base">
-                  <Trans>Everyone has signed! You will receive an email copy of the signed document.</Trans>
+                  {hasEmail ? (
+                    <Trans>Everyone has signed! You will receive an email copy of the signed document.</Trans>
+                  ) : (
+                    <Trans>Everyone has signed! Download your copy below and keep it.</Trans>
+                  )}
                 </p>
               ))
               .with({ status: 'PROCESSING' }, () => (
                 <p className="mt-2.5 max-w-[60ch] text-center font-medium text-muted-foreground/60 text-sm md:text-base">
-                  <Trans>
-                    All recipients have signed. The document is being processed and you will receive an email copy
-                    shortly.
-                  </Trans>
+                  {hasEmail ? (
+                    <Trans>
+                      All recipients have signed. The document is being processed and you will receive an email copy
+                      shortly.
+                    </Trans>
+                  ) : (
+                    <Trans>
+                      All recipients have signed. The document is being processed. Reload this page in a moment to
+                      download it.
+                    </Trans>
+                  )}
                 </p>
               ))
               .with({ deletedAt: null }, () => (
                 <p className="mt-2.5 max-w-[60ch] text-center font-medium text-muted-foreground/60 text-sm md:text-base">
-                  <Trans>You will receive an email copy of the signed document once everyone has signed.</Trans>
+                  {hasEmail ? (
+                    <Trans>You will receive an email copy of the signed document once everyone has signed.</Trans>
+                  ) : (
+                    <Trans>Keep this link: you can download the signed document here once everyone has signed.</Trans>
+                  )}
                 </p>
               ))
               .otherwise(() => (

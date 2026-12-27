@@ -428,9 +428,10 @@ export const dragHandleToTarget = async (
   // Crawl-and-drop: approach from above and inch downward through the
   // corridor. Captured drop-target geometry can drift a few pixels from the
   // live layout for small targets, so a slow traversal is the reliable way to
-  // hit them.
+  // hit them. Start further up for a tall item: lifting it out of its card moves
+  // the targets below it up by its height.
   const crawlX = targetBox.x + targetBox.width / 2 - itemOffsetX;
-  const crawlStartY = Math.min(targetBox.y + targetBox.height / 2 - itemOffsetY - 140, maxCursorY);
+  const crawlStartY = Math.min(targetBox.y + targetBox.height / 2 - itemOffsetY - 140 - draggedBox.height, maxCursorY);
 
   await root.mouse.move(crawlX, crawlStartY, { steps: 15 });
   await root.waitForTimeout(150);

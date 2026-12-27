@@ -132,7 +132,7 @@ test('[TEMPLATE_USE]: asks for the email address before sending to a recipient w
   await page.locator('#distributeDocument').click();
   await page.getByRole('button', { name: 'Create and send' }).click();
 
-  await expect(page.getByText("Add the recipient's email address")).toBeVisible();
+  await expect(page.getByText('Add an email address or a WhatsApp number')).toBeVisible();
   await expect(page).toHaveURL(new RegExp(`/t/${team.url}/templates`));
 
   // The error must not stick once the address is there.

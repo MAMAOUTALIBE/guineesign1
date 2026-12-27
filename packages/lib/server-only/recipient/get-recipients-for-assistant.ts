@@ -47,11 +47,12 @@ export const getRecipientsForAssistant = async ({ token }: GetRecipientsForAssis
     },
   });
 
-  // Omit the token for recipients other than the assistant so
-  // it doesn't get sent to the client.
+  // Omit the token and phone number for recipients other than the assistant so
+  // they don't get sent to the client.
   recipients = recipients.map((recipient) => ({
     ...recipient,
     token: recipient.id === assistant.id ? token : '',
+    phone: recipient.id === assistant.id ? recipient.phone : null,
   }));
 
   return recipients;

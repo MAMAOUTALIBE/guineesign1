@@ -3,12 +3,14 @@ import { ZRecipientActionAuthTypesSchema, ZRecipientAuthOptionsSchema } from '@d
 import type { TEditorEnvelope } from '@documenso/lib/types/envelope-editor';
 import { ZRecipientEmailSchema } from '@documenso/lib/types/recipient';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { msg } from '@lingui/core/macro';
 import { DocumentSigningOrder, EnvelopeType, RecipientRole } from '@prisma/client';
 import { useId } from 'react';
 import type { UseFormReturn } from 'react-hook-form';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { createRecipientPhoneSchema } from '../../utils/phone';
 import { normalizeGroupedSigningOrders } from '../../utils/recipient-groups';
 import { canRecipientBeModified, isCcRecipient, sortRecipientsForSigningOrder } from '../../utils/recipients';
 
@@ -17,6 +19,7 @@ const LocalRecipientSchema = z.object({
   id: z.number().optional(),
   email: ZRecipientEmailSchema,
   name: z.string(),
+  phone: createRecipientPhoneSchema(msg`Use a Guinean number, or add the country code (+33…)`.id).optional(),
   role: z.nativeEnum(RecipientRole),
   signingOrder: z.number().optional(),
   actionAuth: z.array(ZRecipientActionAuthTypesSchema).optional().default([]),
@@ -123,6 +126,10 @@ export const updateEditorSigners = (
     if (previousSigner.name !== signer.name) {
       form.setValue(`signers.${index}.name`, signer.name, { shouldDirty: true });
     }
+
+    if (previousSigner.phone !== signer.phone) {
+      form.setValue(`signers.${index}.phone`, signer.phone, { shouldDirty: true });
+    }
   });
 
   // Fully set signers array to populate the rest of the values.
@@ -179,6 +186,7 @@ export const useEditorRecipients = ({ envelope }: EditorRecipientsProps): UseEdi
       formId: String(recipient.id),
       name: recipient.name,
       email: recipient.email,
+      phone: recipient.phone ?? '',
       role: recipient.role,
       signingOrder: isCcRecipient(recipient) ? undefined : (recipient.signingOrder ?? undefined),
       actionAuth: ZRecipientAuthOptionsSchema.parse(recipient.authOptions)?.actionAuth ?? undefined,
@@ -192,6 +200,7 @@ export const useEditorRecipients = ({ envelope }: EditorRecipientsProps): UseEdi
               formId: initialId,
               name: '',
               email: '',
+              phone: '',
               role: RecipientRole.SIGNER,
               signingOrder: 1,
               actionAuth: [],

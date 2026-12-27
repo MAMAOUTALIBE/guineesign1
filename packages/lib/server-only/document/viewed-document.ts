@@ -1,5 +1,6 @@
 import { DOCUMENT_AUDIT_LOG_TYPE } from '@documenso/lib/types/document-audit-logs';
 import type { RequestMetadata } from '@documenso/lib/universal/extract-request-metadata';
+import { isLinkPreviewUserAgent } from '@documenso/lib/universal/link-preview';
 import { createDocumentAuditLogData } from '@documenso/lib/utils/document-audit-logs';
 import { prisma } from '@documenso/prisma';
 import { EnvelopeType, ReadStatus, SendStatus, WebhookTriggerEvents } from '@prisma/client';
@@ -15,6 +16,11 @@ export type ViewedDocumentOptions = {
 };
 
 export const viewedDocument = async ({ token, recipientAccessAuth, requestMetadata }: ViewedDocumentOptions) => {
+  // The preview of a messaging app is not a person opening the document.
+  if (isLinkPreviewUserAgent(requestMetadata?.userAgent)) {
+    return;
+  }
+
   const recipient = await prisma.recipient.findFirst({
     where: {
       token,
