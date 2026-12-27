@@ -1,35 +1,67 @@
 @import "@documenso/ui/styles/theme.css";
 
-/* Inter Variable Fonts */
+/*
+ * WOFF2 copies of the TTF files in public/fonts, which the server still reads to write PDFs.
+ * Inter is split in two: the browser only downloads the second part when a page needs it.
+ */
+
+/* Inter, Latin */
 @font-face {
   font-family: "Inter";
-  src: url("/fonts/inter-variablefont_opsz,wght.ttf") format("truetype-variations");
+  src: url("../../../packages/assets/fonts/inter-latin.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
+  unicode-range:
+    U+0-36F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-214F, U+2190-2199, U+2212, U+2215, U+25CF, U+FEFF, U+FFFD;
 }
 
-/* Inter Italic Variable Fonts */
+/* Inter, Greek, Cyrillic and symbols */
 @font-face {
   font-family: "Inter";
-  src: url("/fonts/inter-italic-variablefont_opsz,wght.ttf") format("truetype-variations");
+  src: url("../../../packages/assets/fonts/inter-other.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+374-3DD, U+3F0-4FF, U+52F, U+E3F, U+1D00, U+1D0D, U+1D1B, U+1D43-1D65, U+1D9C-1DA0, U+1DBB-1DFF, U+1F00-1FFE, U+2070-209C, U+20DB-20DE, U+20E8-20F0, U+2150-2189, U+21A9-21BB, U+21D0-21D4, U+21DE-21EA, U+2202-2206, U+220F-2211, U+221A-221E, U+222B, U+2236, U+2248, U+2260-2265, U+2295-2298, U+2303-2305, U+2318, U+2325-232B, U+2380-238B, U+23CE-23CF, U+2423, U+2460-2468, U+24B6-24CF, U+24EA, U+25A0-25CB, U+25E6, U+25EF, U+2600-2606, U+263C, U+2661-2665, U+26A0, U+2713-2717, U+2756, U+2764, U+2780-2788, U+27EF-27FA, U+2913, U+2A38, U+2B06, U+2B12-2B13, U+2B1C-2B24, U+2C7C-2C7F, U+2DFF, U+2E18, U+A69F, U+A7FF, U+A92E, U+1F12F-1F149, U+1F16A-1F16B, U+1F850-1F852;
+}
+
+/* Inter Italic, Latin */
+@font-face {
+  font-family: "Inter";
+  src: url("../../../packages/assets/fonts/inter-italic-latin.woff2") format("woff2");
   font-weight: 100 900;
   font-style: italic;
   font-display: swap;
+  unicode-range:
+    U+0-36F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-214F, U+2190-2199, U+2212, U+2215, U+25CF, U+FEFF, U+FFFD;
 }
 
-/* Caveat Variable Font */
+/* Inter Italic, Greek, Cyrillic and symbols */
+@font-face {
+  font-family: "Inter";
+  src: url("../../../packages/assets/fonts/inter-italic-other.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range:
+    U+374-3DD, U+3F0-4FF, U+52F, U+E3F, U+1D00, U+1D0D, U+1D1B, U+1D43-1D65, U+1D9C-1DA0, U+1DBB-1DFF, U+1F00-1FFE, U+2070-209C, U+20DB-20DE, U+20E8-20F0, U+2150-2189, U+21A9-21BB, U+21D0-21D4, U+21DE-21EA, U+2202-2206, U+220F-2211, U+221A-221E, U+222B, U+2236, U+2248, U+2260-2265, U+2295-2298, U+2303-2305, U+2318, U+2325-232B, U+2380-238B, U+23CE-23CF, U+2423, U+2460-2468, U+24B6-24CF, U+24EA, U+25A0-25CB, U+25E6, U+25EF, U+2600-2606, U+263C, U+2661-2665, U+26A0, U+2713-2717, U+2756, U+2764, U+2780-2788, U+27EF-27FA, U+2913, U+2A38, U+2B06, U+2B12-2B13, U+2B1C-2B24, U+2C7C-2C7F, U+2DFF, U+2E18, U+A69F, U+A7FF, U+A92E, U+1F12F-1F149, U+1F16A-1F16B, U+1F850-1F852;
+}
+
+/* Caveat */
 @font-face {
   font-family: "Caveat";
-  src: url("/fonts/caveat-variablefont_wght.ttf") format("truetype-variations");
+  src: url("../../../packages/assets/fonts/caveat.woff2") format("woff2");
   font-weight: 400 600;
   font-style: normal;
   font-display: swap;
 }
 
+/* Noto Sans */
 @font-face {
   font-family: "Noto Sans";
-  src: url("/fonts/noto-sans.ttf") format("truetype-variations");
+  src: url("../../../packages/assets/fonts/noto-sans.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;

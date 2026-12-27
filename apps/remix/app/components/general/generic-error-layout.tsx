@@ -1,4 +1,4 @@
-import backgroundPattern from '@documenso/assets/images/background-pattern.png';
+import backgroundPattern from '@documenso/assets/images/background-pattern.webp';
 import { Button } from '@documenso/ui/primitives/button';
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
@@ -67,6 +67,9 @@ export const GenericErrorLayout = ({
         >
           <img
             src={backgroundPattern}
+            width={2366}
+            height={1677}
+            fetchPriority="low"
             alt="background pattern"
             className="-mt-[15vh] -ml-[50vw] h-full scale-100 object-cover md:scale-100 lg:scale-[100%] dark:contrast-[70%] dark:invert dark:sepia"
             style={{

@@ -1,4 +1,4 @@
-import backgroundPattern from '@documenso/assets/images/background-pattern.png';
+import backgroundPattern from '@documenso/assets/images/background-pattern.webp';
 import { Link, Outlet } from 'react-router';
 
 import { BrandingLogo } from '~/components/general/branding-logo';
@@ -11,6 +11,9 @@ export default function Layout() {
         <div className="absolute -inset-[min(600px,max(400px,60vw))] -z-[1] flex items-center justify-center opacity-70">
           <img
             src={backgroundPattern}
+            width={2366}
+            height={1677}
+            fetchPriority="low"
             alt="background pattern"
             className="dark:brightness-95 dark:contrast-[70%] dark:invert dark:sepia"
             style={{

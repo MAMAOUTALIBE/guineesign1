@@ -1,4 +1,4 @@
-import signingCelebration from '@documenso/assets/images/signing-celebration.png';
+import signingCelebration from '@documenso/assets/images/signing-celebration.webp';
 import { getOptionalSession } from '@documenso/auth/server/lib/utils/get-session';
 import { EnvelopeRenderProvider } from '@documenso/lib/client-only/providers/envelope-render-provider';
 import { useOptionalSession } from '@documenso/lib/client-only/providers/session';

@@ -192,6 +192,7 @@ const SigningCardImage = ({ signingCelebrationImage }: SigningCardImageProps) =>
     >
       <img
         src={signingCelebrationImage}
+        fetchPriority="low"
         alt="background pattern"
         className="w-full dark:brightness-150 dark:contrast-[70%] dark:invert dark:sepia"
         style={{
