@@ -28,6 +28,7 @@ import { ErrorCode as DropzoneErrorCode, type FileRejection, useDropzone } from 
 import { EnvelopeItemDeleteDialog } from '~/components/dialogs/envelope-item-delete-dialog';
 import { useCspNonce } from '~/utils/nonce';
 
+import { EnvelopeEditorAssistantCard } from './envelope-editor-assistant-card';
 import { EnvelopeEditorInvalidDirectTemplateAlert } from './envelope-editor-invalid-direct-template-alert';
 import { EnvelopeEditorRecipientForm } from './envelope-editor-recipient-form';
 import { EnvelopeItemTitleInput } from './envelope-editor-title-input';
@@ -664,6 +665,8 @@ export const EnvelopeEditorUploadPage = () => {
           </div>
         </CardContent>
       </Card>
+
+      <EnvelopeEditorAssistantCard />
 
       {/* Recipients Section */}
       <EnvelopeEditorRecipientForm />

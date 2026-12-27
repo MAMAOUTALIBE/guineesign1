@@ -596,6 +596,10 @@ msgstr "{maximumEnvelopeItemCount, plural, one {Non puoi caricare più di # elem
 msgid "{organisationClaimCount, plural, one {# Organisation claim} other {# Organisation claims}}"
 msgstr "{organisationClaimCount, plural, one {# richiesta di organizzazione} other {# richieste di organizzazione}}"
 
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "{otherFieldCount, plural, one {# other field} other {# other fields}}"
+msgstr ""
+
 #: packages/ui/components/field/envelope-field-group-bar.tsx
 msgid "{position} of {count}"
 msgstr ""
@@ -665,6 +669,10 @@ msgstr "{selectedCount} selezionati"
 
 #: apps/remix/app/components/general/document/document-whatsapp-button.tsx
 msgid "{senderName} invites you to sign the document \"{documentTitle}\". Open this link to read and sign it:"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "{signatureCount, plural, =0 {No signature} one {# signature} other {# signatures}}"
 msgstr ""
 
 #: packages/email/template-components/template-document-rejected.tsx
@@ -1275,6 +1283,10 @@ msgstr "Un membro ha lasciato la tua organizzazione {organisationName}"
 msgid "A member has left your organisation on GuinéeSign1"
 msgstr "Un membro ha lasciato la tua organizzazione su GuinéeSign1"
 
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "A name or a contact that is not written in your document or your request was removed."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/token-create-dialog.tsx
 msgid "A name to help you identify this token later."
 msgstr ""
@@ -1338,6 +1350,10 @@ msgstr ""
 #: apps/remix/app/components/dialogs/webhook-edit-dialog.tsx
 msgid "A secret that will be sent to your URL so you can verify that the request has been sent by GuinéeSign1."
 msgstr "Un codice segreto che verrà inviato al tuo URL in modo che tu possa verificare che la richiesta sia stata inviata da GuinéeSign1."
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "A signer has no signature field. Add one in the next step."
+msgstr ""
 
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "A stable internet connection"
@@ -1849,6 +1865,10 @@ msgstr "Aggiungi questi record DNS per verificare la proprietà del tuo dominio"
 msgid "Add this URL to your provider's allowed redirect URIs"
 msgstr "Aggiungi questo URL agli URI di reindirizzamento consentiti del tuo provider"
 
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "Add to the document"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/email-transport-create-dialog.tsx
 msgid "Add transport"
 msgstr "Aggiungi trasporto"
@@ -2094,6 +2114,10 @@ msgstr ""
 #: apps/remix/app/components/forms/signup.tsx
 msgid "Already have an account? <0>Sign in instead</0>"
 msgstr "Hai già un account? <0>Accedi al posto</0>"
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "already on the document"
+msgstr ""
 
 #: apps/remix/app/components/tables/organisation-billing-invoices-table.tsx
 msgid "Amount"
@@ -2656,6 +2680,7 @@ msgstr "Assisti il Documento"
 msgid "Assist with signing"
 msgstr "Assisti nella firma"
 
+#: apps/remix/app/components/general/envelope-editor/envelope-editor-assistant-card.tsx
 #: apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx
 msgid "Assistant"
 msgstr "Assistente"
@@ -3076,6 +3101,8 @@ msgstr "Non riesci a trovare qualcuno?"
 #: apps/remix/app/components/dialogs/email-transport-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/email-transport-send-test-dialog.tsx
 #: apps/remix/app/components/dialogs/email-transport-update-dialog.tsx
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-cancel-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
@@ -3295,6 +3322,14 @@ msgstr "Grafici"
 msgid "Check that the ID is correct and has not been deleted."
 msgstr ""
 
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "Check the fields in the next step before sending."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "Check the suggestions"
+msgstr ""
+
 #: apps/remix/app/components/forms/password-setup-request-button.tsx
 #: apps/remix/app/components/forms/password-setup-request.tsx
 msgid "Check your email"
@@ -3448,6 +3483,7 @@ msgstr "È richiesto il segreto cliente"
 #: apps/remix/app/components/dialogs/ai-field-detection-dialog.tsx
 #: apps/remix/app/components/dialogs/ai-recipient-detection-dialog.tsx
 #: apps/remix/app/components/dialogs/ai-recipient-detection-dialog.tsx
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-item-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/organisation-email-domain-records-dialog.tsx
@@ -5286,6 +5322,10 @@ msgstr "Preferenze Documento"
 msgid "Document preferences updated"
 msgstr "Preferenze del documento aggiornate"
 
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "Document prepared"
+msgstr ""
+
 #: apps/remix/app/components/general/document-signing/document-signing-reject-dialog.tsx
 #: apps/remix/app/components/general/document/document-status.tsx
 #: apps/remix/app/utils/toast-error-messages.ts
@@ -5995,6 +6035,10 @@ msgstr ""
 msgid "Email Options"
 msgstr "Opzioni email"
 
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "Email or WhatsApp number to complete"
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.email.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.email.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.email.tsx
@@ -6213,6 +6257,15 @@ msgstr "Abilita portale SSO"
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 msgid "Enable team API tokens to delegate document ownership to another team member."
 msgstr "Abilita i token API del team per delegare la proprietà del documento a un altro membro del team."
+
+#: apps/remix/app/components/dialogs/ai-features-enable-dialog.tsx
+#: apps/remix/app/components/dialogs/ai-features-enable-dialog.tsx
+msgid "Enable the assistant"
+msgstr ""
+
+#: apps/remix/app/components/forms/document-preferences-form.tsx
+msgid "Enable the assistant which prepares documents. The text of the documents it prepares is sent to Groq, an AI provider in the United States, which may keep it for up to 30 days to investigate incidents or abuse."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
 #: apps/remix/app/components/dialogs/webhook-edit-dialog.tsx
@@ -6628,6 +6681,10 @@ msgstr ""
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "Everyone has signed! You will receive an email copy of the signed document."
 msgstr "Tutti hanno firmato! Riceverai una copia del documento firmato via email."
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "Example: Mamadou Diallo signs first, his WhatsApp number is 622 12 34 56"
+msgstr ""
 
 #: packages/ui/components/document/document-visibility-select.tsx
 msgid "Examples"
@@ -7199,6 +7256,10 @@ msgstr "Genera link"
 #: packages/lib/constants/i18n.ts
 msgid "German"
 msgstr "Tedesco"
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "Get suggestions"
+msgstr ""
 
 #: apps/remix/app/components/general/settings-upsell/sso-portal-upsell.tsx
 msgid "Give your members a dedicated single sign-on portal. The SSO portal is available on the Enterprise plan."
@@ -8019,6 +8080,10 @@ msgstr "Sembra che {0} non abbia ancora aggiunto documenti al proprio profilo."
 #: apps/remix/app/components/embed/multisign/multi-sign-document-list.tsx
 msgid "It looks like we ran into an issue!"
 msgstr "Sembra che ci siamo imbattuti in un problema!"
+
+#: apps/remix/app/components/general/envelope-editor/envelope-editor-assistant-card.tsx
+msgid "It reads the document and suggests the recipients, the fields and the message. You decide."
+msgstr ""
 
 #: apps/remix/app/routes/_unauthenticated+/verify-email.$token.tsx
 msgid "It seems that the provided token has expired. We've just sent you another token, please check your email and try again."
@@ -8932,6 +8997,10 @@ msgstr "Nome richiesto"
 msgid "Name Settings"
 msgstr "Impostazioni Nome"
 
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "Name to complete"
+msgstr ""
+
 #: apps/remix/app/components/general/settings-upsell/email-domains-upsell.tsx
 msgid "Named senders with defaults per team, template or document"
 msgstr ""
@@ -9208,6 +9277,10 @@ msgstr "Nessun documento recente"
 msgid "No recipient matching this description was found."
 msgstr "Nessun destinatario corrispondente a questa descrizione è stato trovato."
 
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "No recipient was found."
+msgstr ""
+
 #: apps/remix/app/components/general/document/document-page-view-recipients.tsx
 #: apps/remix/app/components/general/document/document-recipient-link-copy-dialog.tsx
 #: apps/remix/app/components/general/template/template-page-view-recipients.tsx
@@ -9335,6 +9408,10 @@ msgstr "Nessuno (sovrascrive le impostazioni globali)"
 msgid "Not available"
 msgstr ""
 
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "Not everything could be added. Close this window and check the document."
+msgstr ""
+
 #: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id.edit.tsx
@@ -9366,6 +9443,10 @@ msgstr ""
 #: apps/remix/app/components/tables/documents-table-empty-state.tsx
 msgid "Nothing cancelled"
 msgstr "Nessun annullamento effettuato"
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "Nothing is saved until you add them, and nothing is sent."
+msgstr ""
 
 #: apps/remix/app/components/tables/documents-table-empty-state.tsx
 #: apps/remix/app/components/tables/documents-table-empty-state.tsx
@@ -10419,6 +10500,11 @@ msgstr "Modello CSV preformattato con dati di esempio."
 msgid "Preferences"
 msgstr "Preferenze"
 
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+#: apps/remix/app/components/general/envelope-editor/envelope-editor-assistant-card.tsx
+msgid "Prepare the document"
+msgstr ""
+
 #: apps/remix/app/components/forms/email-preferences-form.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor.tsx
 msgid "Preview"
@@ -10839,6 +10925,10 @@ msgstr "L'autenticazione del provider di firma del destinatario non è riuscita"
 #: packages/lib/server-only/pdf/render-audit-logs.ts
 msgid "Recipients"
 msgstr "Destinatari"
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "Recipients and fields"
+msgstr ""
 
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 msgid "Recipients cannot be removed from a completed document."
@@ -12708,8 +12798,16 @@ msgstr ""
 msgid "Some fields are placed on top of each other. This may complicate the signing process or cause fields to not work as expected."
 msgstr ""
 
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "Some fields could not be placed. Add them in the next step."
+msgstr ""
+
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "Some fields were not saved"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "Some pages could not be read, such as scanned or rotated pages. Check them yourself."
 msgstr ""
 
 #: apps/remix/app/components/general/app-command-menu.tsx
@@ -13669,6 +13767,30 @@ msgstr "L'account è stato disabilitato con successo."
 msgid "The account has been enabled successfully."
 msgstr "L'account è stato abilitato con successo."
 
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "The assistant could not prepare this document. Try again, or add the recipients and the fields yourself."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "The assistant has reached its limit. Wait a minute, then try again."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "The assistant is not set up correctly. Contact the person who manages the platform."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "The assistant is reading the document…"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/ai-features-enable-dialog.tsx
+msgid "The assistant reads your document and suggests the recipients, the fields and the message. You check everything before it is saved."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "The assistant suggests the recipients, the fields and the message."
+msgstr ""
+
 #: packages/ui/components/recipient/recipient-action-auth-select.tsx
 msgid "The authentication methods required for recipients to sign fields"
 msgstr "I metodi di autenticazione richiesti per i destinatari per firmare i campi"
@@ -13751,6 +13873,10 @@ msgstr "Il documento è stato rifiutato correttamente."
 #: apps/remix/app/components/embed/authoring/configure-document-upload.tsx
 msgid "The document is already saved and cannot be changed."
 msgstr "Il documento è già salvato e non può essere modificato."
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "The document is long, so the assistant only read part of it."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "The document name will use the most recently uploaded file name without its extension."
@@ -14126,6 +14252,14 @@ msgstr "Il modello che stai cercando non è stato trovato."
 msgid "The template you are looking for may have been removed, renamed or may have never existed."
 msgstr "Il modello che stai cercando potrebbe essere stato rimosso, rinominato o potrebbe non essere mai esistito."
 
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "The text of the document is sent to Groq, in the United States. Avoid confidential documents."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/ai-features-enable-dialog.tsx
+msgid "The text of your document is sent to Groq, an AI provider in the United States, which may keep it for up to 30 days to investigate incidents or abuse. Do not use the assistant with a confidential document."
+msgstr ""
+
 #: apps/remix/app/routes/_unauthenticated+/organisation.sso.confirmation.$token.tsx
 msgid "The token is invalid or has expired."
 msgstr "Il token non è valido o è scaduto."
@@ -14222,6 +14356,10 @@ msgstr ""
 
 #: apps/remix/app/components/tables/documents-table-empty-state.tsx
 msgid "There are no rejected documents. Documents that a recipient declines to sign will appear here."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "There is little room for some fields. Check their position in the next step."
 msgstr ""
 
 #: packages/email/template-components/template-recipient-removed-by-admin.tsx
@@ -14430,6 +14568,10 @@ msgstr ""
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id._index.tsx
 msgid "This document has been signed by all recipients"
 msgstr "Questo documento è stato firmato da tutti i destinatari"
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "This document has no text to read. It may be a scan: add the recipients and the fields yourself."
+msgstr ""
 
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "This document has not been sent for signing yet. Please wait for the sender to send it before signing."
@@ -14846,6 +14988,10 @@ msgstr "Per poter aggiungere membri a un team, devi prima aggiungerli all'organi
 #: apps/remix/app/components/dialogs/team-email-update-dialog.tsx
 msgid "To change the email you must remove and add a new email address."
 msgstr "Per cambiare la email devi rimuovere e aggiungere un nuovo indirizzo email."
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "To check"
+msgstr ""
 
 #. placeholder {0}: user.email
 #. placeholder {0}: userToDisable.email
@@ -15681,6 +15827,10 @@ msgstr "Usa Modello"
 
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Use template name"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "Use this message in the email"
 msgstr ""
 
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
@@ -17656,6 +17806,10 @@ msgid "You won't be able to sign in or send documents while it is disabled."
 msgstr ""
 
 #: apps/remix/app/components/dialogs/ai-features-enable-dialog.tsx
+msgid "You're an admin. Everyone on the team can use the assistant once it is enabled."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/ai-features-enable-dialog.tsx
 msgid "You're an admin. You can enable AI features for this team right away. Everyone on the team will see AI detection once enabled."
 msgstr "Sei un amministratore. Puoi abilitare subito le funzionalità di IA per questo team. Tutti i membri del team vedranno il rilevamento IA una volta abilitato."
 
@@ -18043,6 +18197,10 @@ msgstr ""
 #: packages/lib/utils/document-audit-logs.ts
 msgid "Your remote signature was applied"
 msgstr "La tua firma remota è stata applicata"
+
+#: apps/remix/app/components/dialogs/envelope-assistant-dialog.tsx
+msgid "Your request (optional)"
+msgstr ""
 
 #: apps/remix/app/components/general/envelope-signing/envelope-signing-csc-status.tsx
 msgid "Your signing authorisation expired before the signature could be applied. Please reauthorise to retry."

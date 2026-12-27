@@ -18,6 +18,7 @@ GuinéeSign1 est une version modifiée de [Documenso](https://github.com/documen
 | Langue | Français par défaut, 843 textes traduits, pluriels corrigés. Modifiable avec `NEXT_PUBLIC_DEFAULT_LANGUAGE` |
 | E-mails | Marque et couleurs, mention et adresse postale de Documenso retirées (l'attribution reste sur la page `/source-code`) |
 | Conformité | Page « Licence et code source », ouverte par le lien « À propos » |
+| Assistant (en essai) | Lit un brouillon et propose les destinataires, les champs et le message. Caché sans `GROQ_API_KEY` |
 
 Le détail complet : `git diff v2.23.1`.
 
@@ -50,6 +51,21 @@ guineesign1/local/test-parcours.sh
 # Tests Documenso, écrits en anglais : le serveur et les tests doivent être en anglais
 NEXT_PUBLIC_DEFAULT_LANGUAGE=en npm run dev
 NEXT_PUBLIC_DEFAULT_LANGUAGE=en CI=true npm run test:dev -w @documenso/app-tests -- e2e/user/auth-flow.spec.ts
+```
+
+### Assistant de préparation (en essai)
+
+`guineesign1/local/regler-groq.sh` enregistre une clé Groq dans le `.env` local. Un administrateur active ensuite l'assistant pour son équipe, dans la fenêtre « Préparer le document ».
+
+- Le texte du document et la demande sont envoyés à Groq, aux États-Unis. Pendant les essais, n'utiliser que des documents fictifs.
+- Rien n'est enregistré avant l'accord de l'utilisateur, et l'assistant n'envoie jamais de document à signer.
+- Les noms, e-mails et numéros absents du document et de la demande sont retirés de la proposition.
+- Les scans ne sont pas lus. Seule une partie des longs documents l'est (`GROQ_ASSISTANT_MAX_CHARS`).
+
+```bash
+# Tests avec un faux Groq : l'application et les tests reçoivent les mêmes variables
+export GROQ_API_KEY=test GROQ_BASE_URL=http://localhost:3999
+NEXT_PUBLIC_DEFAULT_LANGUAGE=en CI=true npm run test:dev -w @documenso/app-tests -- e2e/envelope-editor-v2/envelope-assistant.spec.ts
 ```
 
 ## Déploiement sur un VPS

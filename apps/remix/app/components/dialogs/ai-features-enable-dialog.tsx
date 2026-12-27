@@ -13,9 +13,16 @@ type AiFeaturesEnableDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onEnabled: () => void;
+  /** The assistant does something else, with another provider, than the detection features. */
+  isAssistant?: boolean;
 };
 
-export const AiFeaturesEnableDialog = ({ open, onOpenChange, onEnabled }: AiFeaturesEnableDialogProps) => {
+export const AiFeaturesEnableDialog = ({
+  open,
+  onOpenChange,
+  onEnabled,
+  isAssistant = false,
+}: AiFeaturesEnableDialogProps) => {
   const { t } = useLingui();
 
   const team = useCurrentTeam();
@@ -67,33 +74,52 @@ export const AiFeaturesEnableDialog = ({ open, onOpenChange, onEnabled }: AiFeat
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>
-            <Trans>Enable AI features</Trans>
+            {isAssistant ? <Trans>Enable the assistant</Trans> : <Trans>Enable AI features</Trans>}
           </DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4">
           <p className="text-muted-foreground text-sm">
-            <Trans>
-              Turn on AI detection to automatically find recipients and fields in your documents. AI providers do not
-              retain your data for training.
-            </Trans>
+            {isAssistant ? (
+              <Trans>
+                The assistant reads your document and suggests the recipients, the fields and the message. You check
+                everything before it is saved.
+              </Trans>
+            ) : (
+              <Trans>
+                Turn on AI detection to automatically find recipients and fields in your documents. AI providers do not
+                retain your data for training.
+              </Trans>
+            )}
           </p>
 
           <Alert variant="neutral">
             <AlertDescription>
-              <Trans>
-                Your document content will be sent securely to our AI provider solely for detection and will not be
-                stored or used for training.
-              </Trans>
+              {isAssistant ? (
+                <Trans>
+                  The text of your document is sent to Groq, an AI provider in the United States, which may keep it for
+                  up to 30 days to investigate incidents or abuse. Do not use the assistant with a confidential
+                  document.
+                </Trans>
+              ) : (
+                <Trans>
+                  Your document content will be sent securely to our AI provider solely for detection and will not be
+                  stored or used for training.
+                </Trans>
+              )}
             </AlertDescription>
           </Alert>
 
           {canEnableAiFeatures ? (
             <p className="text-muted-foreground text-sm">
-              <Trans>
-                You're an admin. You can enable AI features for this team right away. Everyone on the team will see AI
-                detection once enabled.
-              </Trans>
+              {isAssistant ? (
+                <Trans>You're an admin. Everyone on the team can use the assistant once it is enabled.</Trans>
+              ) : (
+                <Trans>
+                  You're an admin. You can enable AI features for this team right away. Everyone on the team will see AI
+                  detection once enabled.
+                </Trans>
+              )}
             </p>
           ) : (
             <p className="text-muted-foreground text-sm">
@@ -113,7 +139,7 @@ export const AiFeaturesEnableDialog = ({ open, onOpenChange, onEnabled }: AiFeat
 
           {canEnableAiFeatures ? (
             <Button type="button" onClick={() => void onEnableClick()} loading={isSubmitting}>
-              <Trans>Enable AI features</Trans>
+              {isAssistant ? <Trans>Enable the assistant</Trans> : <Trans>Enable AI features</Trans>}
             </Button>
           ) : null}
         </DialogFooter>

@@ -162,5 +162,13 @@ declare namespace NodeJS {
     GOOGLE_VERTEX_PROJECT_ID?: string;
     GOOGLE_VERTEX_LOCATION?: string;
     GOOGLE_VERTEX_API_KEY?: string;
+
+    /**
+     * Assistant environment variables (Groq)
+     */
+    GROQ_API_KEY?: string;
+    GROQ_BASE_URL?: string;
+    GROQ_ASSISTANT_MODEL?: string;
+    GROQ_ASSISTANT_MAX_CHARS?: string;
   }
 }

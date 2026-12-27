@@ -1,6 +1,6 @@
 import { useCurrentOrganisation } from '@documenso/lib/client-only/providers/organisation';
 import { useSession } from '@documenso/lib/client-only/providers/session';
-import { IS_AI_FEATURES_CONFIGURED } from '@documenso/lib/constants/app';
+import { IS_AI_ASSISTANT_CONFIGURED, IS_AI_FEATURES_CONFIGURED } from '@documenso/lib/constants/app';
 import { DATE_FORMATS } from '@documenso/lib/constants/date-formats';
 import { DOCUMENT_SIGNATURE_TYPES, DocumentSignatureType } from '@documenso/lib/constants/document';
 import { isValidLanguageCode, SUPPORTED_LANGUAGE_CODES, SUPPORTED_LANGUAGES } from '@documenso/lib/constants/i18n';
@@ -87,7 +87,7 @@ export const DocumentPreferencesForm = ({ settings, onFormSubmit, canInherit }: 
   const currentOrganisation = useCurrentOrganisation();
   const optionalTeam = useOptionalCurrentTeam();
 
-  const isAiFeaturesConfigured = IS_AI_FEATURES_CONFIGURED();
+  const isAiFeaturesConfigured = IS_AI_FEATURES_CONFIGURED() || IS_AI_ASSISTANT_CONFIGURED();
 
   const isPersonalLayoutMode = isPersonalLayout(organisations);
 
@@ -529,11 +529,19 @@ export const DocumentPreferencesForm = ({ settings, onFormSubmit, canInherit }: 
                   </FormControl>
 
                   <FormDescription>
-                    <Trans>
-                      Enable AI-powered features such as automatic recipient detection. When enabled, document content
-                      will be sent to AI providers. We only use providers that do not retain data for training and
-                      prefer European regions where available.
-                    </Trans>
+                    {IS_AI_ASSISTANT_CONFIGURED() ? (
+                      <Trans>
+                        Enable the assistant which prepares documents. The text of the documents it prepares is sent to
+                        Groq, an AI provider in the United States, which may keep it for up to 30 days to investigate
+                        incidents or abuse.
+                      </Trans>
+                    ) : (
+                      <Trans>
+                        Enable AI-powered features such as automatic recipient detection. When enabled, document content
+                        will be sent to AI providers. We only use providers that do not retain data for training and
+                        prefer European regions where available.
+                      </Trans>
+                    )}
                   </FormDescription>
                 </InheritableField>
               )}

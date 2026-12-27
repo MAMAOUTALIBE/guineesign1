@@ -104,6 +104,19 @@ export const IS_AI_FEATURES_CONFIGURED = (): boolean => {
 };
 
 /**
+ * Returns whether the assistant which prepares documents is configured for this instance.
+ *
+ * It uses another provider than the AI features above, so either can be available without the other.
+ */
+export const IS_AI_ASSISTANT_CONFIGURED = (): boolean => {
+  if (typeof window === 'undefined') {
+    return !!env('GROQ_API_KEY');
+  }
+
+  return env('NEXT_PUBLIC_AI_ASSISTANT_ENABLED') === 'true';
+};
+
+/**
  * Temporary flag to toggle between Playwright-based and Konva-based PDF generation
  * for audit logs during sealing.
  *
