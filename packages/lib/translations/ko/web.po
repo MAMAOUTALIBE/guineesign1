@@ -1373,6 +1373,11 @@ msgstr "유효한 이메일 주소를 입력해야 합니다"
 msgid "A verification email will be sent to the provided email."
 msgstr "입력한 이메일 주소로 확인 이메일이 전송됩니다."
 
+#: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/components/general/public-legal-links.tsx
+msgid "About"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "About uploaded file naming"
 msgstr ""
@@ -12891,8 +12896,6 @@ msgstr ""
 msgid "Source"
 msgstr "소스"
 
-#: apps/remix/app/components/general/app-nav-mobile.tsx
-#: apps/remix/app/components/general/public-legal-links.tsx
 #: apps/remix/app/routes/_unauthenticated+/source-code.tsx
 #: apps/remix/app/routes/_unauthenticated+/source-code.tsx
 msgid "Source code and license"

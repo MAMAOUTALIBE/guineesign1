@@ -1373,6 +1373,11 @@ msgstr "Une adresse e-mail valide est requise"
 msgid "A verification email will be sent to the provided email."
 msgstr "Un e-mail de vérification sera envoyé à l'adresse e-mail fournie."
 
+#: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/components/general/public-legal-links.tsx
+msgid "About"
+msgstr "À propos"
+
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "About uploaded file naming"
 msgstr "À propos du nommage des fichiers importés"
@@ -12891,8 +12896,6 @@ msgstr "Trier par <0>Plus anciens d'abord</0>"
 msgid "Source"
 msgstr "Source"
 
-#: apps/remix/app/components/general/app-nav-mobile.tsx
-#: apps/remix/app/components/general/public-legal-links.tsx
 #: apps/remix/app/routes/_unauthenticated+/source-code.tsx
 #: apps/remix/app/routes/_unauthenticated+/source-code.tsx
 msgid "Source code and license"

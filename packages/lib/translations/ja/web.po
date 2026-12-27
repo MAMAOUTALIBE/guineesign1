@@ -1373,6 +1373,11 @@ msgstr "有効なメールアドレスを入力してください"
 msgid "A verification email will be sent to the provided email."
 msgstr "入力されたメールアドレス宛てに確認メールが送信されます。"
 
+#: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/components/general/public-legal-links.tsx
+msgid "About"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "About uploaded file naming"
 msgstr ""
@@ -12891,8 +12896,6 @@ msgstr ""
 msgid "Source"
 msgstr "ソース"
 
-#: apps/remix/app/components/general/app-nav-mobile.tsx
-#: apps/remix/app/components/general/public-legal-links.tsx
 #: apps/remix/app/routes/_unauthenticated+/source-code.tsx
 #: apps/remix/app/routes/_unauthenticated+/source-code.tsx
 msgid "Source code and license"

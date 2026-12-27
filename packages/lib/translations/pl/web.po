@@ -1373,6 +1373,11 @@ msgstr "Adres e-mail jest nieprawidłowy"
 msgid "A verification email will be sent to the provided email."
 msgstr "Wiadomość weryfikacyjna zostanie wysłana na podany adres e-mail."
 
+#: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/components/general/public-legal-links.tsx
+msgid "About"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "About uploaded file naming"
 msgstr "Informacja o nazewnictwie przesłanego pliku"
@@ -12891,8 +12896,6 @@ msgstr "Sortuj <0>Od najstarszych</0>"
 msgid "Source"
 msgstr "Źródło"
 
-#: apps/remix/app/components/general/app-nav-mobile.tsx
-#: apps/remix/app/components/general/public-legal-links.tsx
 #: apps/remix/app/routes/_unauthenticated+/source-code.tsx
 #: apps/remix/app/routes/_unauthenticated+/source-code.tsx
 msgid "Source code and license"

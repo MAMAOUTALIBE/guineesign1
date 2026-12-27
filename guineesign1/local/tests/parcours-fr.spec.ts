@@ -121,9 +121,13 @@ test('le français est la langue par défaut, même avec un navigateur en anglai
     await page.goto(`/${name}`);
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     await expect(page).toHaveTitle(/GuinéeSign1$/);
-    await expect(page.getByRole('link', { name: 'Licence et code source' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'À propos' })).toHaveAttribute('href', '/source-code');
     await page.screenshot({ path: path.join(OUT, `${name}.png`), fullPage: true });
   }
+
+  // « À propos » mène à la page qui annonce la licence et le code source.
+  await page.goto('/source-code');
+  await expect(page.getByRole('heading', { name: 'Licence et code source' })).toBeVisible();
 
   await page.setViewportSize({ width: 375, height: 760 });
   await page.goto('/signin');
@@ -143,7 +147,7 @@ test('un compte connecté voit la marque et le lien vers le code source', async 
   }
 
   // Le lien est discret, en bas de page, mais la licence impose de le garder.
-  await expect(page.getByRole('link', { name: 'Licence et code source' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'À propos' })).toHaveAttribute('href', '/source-code');
   await page.getByTestId('menu-switcher').click();
-  await expect(page.getByRole('menuitem', { name: 'Licence et code source' })).toHaveCount(0);
+  await expect(page.getByRole('menuitem', { name: 'À propos' })).toHaveCount(0);
 });

@@ -6,7 +6,7 @@ GuinéeSign1 est une version modifiée de [Documenso](https://github.com/documen
 
 - Le programme et ses modifications sont sous [AGPL-3.0](../LICENSE).
 - Le dossier `packages/ee` de Documenso, sous licence commerciale, **a été retiré**. Ses fonctions ne sont pas incluses : facturation Stripe, connexion unique par organisation, domaines d'e-mail, règles d'administration et signature par prestataire de confiance (CSC). Les limites d'utilisation, encore nécessaires, ont été réécrites dans `packages/lib/limits`. Les autres fonctions Enterprise restent verrouillées par le contrôle de licence d'origine.
-- Toute personne qui utilise le service doit pouvoir obtenir le code source exact de la version en ligne. La page `/source-code`, accessible depuis la connexion, la signature et le menu du compte, remplit ce rôle.
+- Toute personne qui utilise le service doit pouvoir obtenir le code source exact de la version en ligne. La page `/source-code`, ouverte par le lien « À propos » (connexion, bas des pages, menu mobile) et par le logo de la page de signature, remplit ce rôle. Ne pas retirer ces liens.
 
 ## Modifications apportées (décembre 2026)
 
@@ -17,7 +17,7 @@ GuinéeSign1 est une version modifiée de [Documenso](https://github.com/documen
 | Connexion | Logo au-dessus du formulaire ; panneau promotionnel retiré de l'inscription |
 | Langue | Français par défaut, 843 textes traduits, pluriels corrigés. Modifiable avec `NEXT_PUBLIC_DEFAULT_LANGUAGE` |
 | E-mails | Marque et couleurs, attribution à Documenso, adresse postale de Documenso retirée |
-| Conformité | Page « Licence et code source » |
+| Conformité | Page « Licence et code source », ouverte par le lien « À propos » |
 
 Le détail complet : `git diff v2.23.1`.
 

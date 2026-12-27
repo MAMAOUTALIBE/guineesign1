@@ -127,7 +127,7 @@ export const AppNavMobile = ({ isMenuOpen, onMenuOpenChange }: AppNavMobileProps
             <Trans>GuinéeSign1 is based on Documenso, © Documenso, Inc. and contributors.</Trans>
             <br />
             <Link to="/source-code" onClick={handleMenuItemClick} className="underline hover:text-foreground">
-              <Trans>Source code and license</Trans>
+              <Trans>About</Trans>
             </Link>
           </p>
         </div>
