@@ -37,10 +37,6 @@ export const TemplateFooter = ({ isDocument = true, reportUrl }: TemplateFooterP
             <Link className="text-primary" href={NEXT_PUBLIC_WEBAPP_URL()}>
               GuinéeSign1
             </Link>
-            , a platform based on{' '}
-            <Link className="text-primary" href="https://github.com/documenso/documenso">
-              Documenso
-            </Link>
             .
           </Trans>
         </Text>

@@ -14473,8 +14473,8 @@ msgid "This document was created using a direct link."
 msgstr "Dokument został utworzony za pomocą bezpośredniego linku."
 
 #: packages/email/template-components/template-footer.tsx
-msgid "This document was sent using <0>GuinéeSign1</0>, a platform based on <1>Documenso</1>."
-msgstr "Ten dokument został wysłany za pomocą <0>GuinéeSign1</0>, platformy opartej na <1>Documenso</1>."
+msgid "This document was sent using <0>GuinéeSign1</0>."
+msgstr "Ten dokument został wysłany za pomocą <0>GuinéeSign1</0>."
 
 #: apps/remix/app/components/dialogs/envelope-duplicate-dialog.tsx
 msgid "This document will be duplicated."

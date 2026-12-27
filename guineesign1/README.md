@@ -16,7 +16,7 @@ GuinéeSign1 est une version modifiée de [Documenso](https://github.com/documen
 | Couleurs | Vert `#00704B` et or `#F2B90C`, thèmes clair et sombre |
 | Connexion | Logo au-dessus du formulaire ; panneau promotionnel retiré de l'inscription |
 | Langue | Français par défaut, 843 textes traduits, pluriels corrigés. Modifiable avec `NEXT_PUBLIC_DEFAULT_LANGUAGE` |
-| E-mails | Marque et couleurs, attribution à Documenso, adresse postale de Documenso retirée |
+| E-mails | Marque et couleurs, mention et adresse postale de Documenso retirées (l'attribution reste sur la page `/source-code`) |
 | Conformité | Page « Licence et code source », ouverte par le lien « À propos » |
 
 Le détail complet : `git diff v2.23.1`.

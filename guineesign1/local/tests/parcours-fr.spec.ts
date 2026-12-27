@@ -102,6 +102,7 @@ test('parcours fictif FR : deux signataires successifs, e-mails, PDF scellé', a
   expect(html).toContain('GuinéeSign1');
   expect(html).not.toContain('2261 Market Street');
   await page.setContent(html);
+  await expect(page.getByText('Ce document a été envoyé via GuinéeSign1.', { exact: true })).toBeVisible();
   await page.screenshot({ path: path.join(OUT, 'email.png'), fullPage: true });
 
   const res = await request.get(`/api/v2-beta/envelope/item/${envelope.envelopeItems[0].id}/download?version=signed`, {
