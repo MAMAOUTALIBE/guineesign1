@@ -61,7 +61,8 @@ export const answerHelpQuestion = async (question: string): Promise<AnswerHelpQu
     });
 
     const details = { inputTokens: usage.inputTokens, outputTokens: usage.outputTokens };
-    const answer = modelAnswer.answer.trim();
+    // The model sometimes escapes the line breaks twice.
+    const answer = modelAnswer.answer.replaceAll('\\n', '\n').trim();
     const usedSheets = sheets.filter((sheet) => modelAnswer.sheetIds.includes(sheet.id));
 
     const isUsable =

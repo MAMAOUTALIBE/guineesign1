@@ -86,7 +86,7 @@ test('[HELP]: answers from the sheets and links to the one it used', async ({ pa
     status: 200,
     answer: {
       isAnswered: true,
-      answer: 'Oui. Au moment de l’envoi, choisissez « WhatsApp ou lien ».',
+      answer: 'Oui.\\nAu moment de l’envoi, choisissez « WhatsApp ou lien ».',
       sheetIds: ['envoyer-par-whatsapp', 'fiche-inventee'],
     },
   };
@@ -96,6 +96,7 @@ test('[HELP]: answers from the sheets and links to the one it used', async ({ pa
   const result = page.getByTestId('help-result');
 
   await expect(result).toContainText('choisissez « WhatsApp ou lien »');
+  await expect(result).not.toContainText('\\n');
   await expect(result.getByRole('listitem')).toHaveCount(1);
 
   // Only the question and the sheets leave the platform.
