@@ -19,6 +19,7 @@ GuinéeSign1 est une version modifiée de [Documenso](https://github.com/documen
 | E-mails | Marque et couleurs, mention et adresse postale de Documenso retirées (l'attribution reste sur la page `/source-code`) |
 | Conformité | Page « Licence et code source », ouverte par le lien « À propos » |
 | Assistant (en essai) | Lit un brouillon et propose les destinataires, les champs et le message. Caché sans `GROQ_API_KEY` |
+| Aide | Page `/help` : fiches en français et réponses rédigées à partir de ces fiches. Sans `GROQ_API_KEY`, seules les fiches trouvées sont affichées |
 | Forfaits | Gratuit, Pro, Entreprise, Institution, activés par un administrateur. Éteints sans `NEXT_PUBLIC_PLANS_ENABLED=true` |
 
 Le détail complet : `git diff v2.23.1`.
@@ -67,6 +68,23 @@ NEXT_PUBLIC_DEFAULT_LANGUAGE=en CI=true npm run test:dev -w @documenso/app-tests
 # Tests avec un faux Groq : l'application et les tests reçoivent les mêmes variables
 export GROQ_API_KEY=test GROQ_BASE_URL=http://localhost:3999
 NEXT_PUBLIC_DEFAULT_LANGUAGE=en CI=true npm run test:dev -w @documenso/app-tests -- e2e/envelope-editor-v2/envelope-assistant.spec.ts
+```
+
+### Aide
+
+Les fiches sont dans `packages/lib/constants/help-sheets.ts`. Pour en ajouter ou en corriger une, modifier ce fichier : la recherche la prend en compte sans autre réglage. Les boutons cités entre « » doivent exister dans l'interface, un test le vérifie.
+
+- PostgreSQL choisit au plus quatre fiches, puis Groq rédige la réponse à partir d'elles seules.
+- Une réponse qui contient un nombre, un bouton, un lien ou un contact absent de ces fiches n'est pas affichée. Une phrase fausse sans aucun de ces éléments peut passer : relire les réponses de l'évaluation après un changement.
+- Seule la question est envoyée à Groq, aux États-Unis. Elle n'est écrite dans aucun journal.
+- Chaque utilisateur peut poser 6 questions par minute. La limite gratuite de Groq est commune à toute la plateforme.
+
+```bash
+# Mesure la recherche avec les questions de contrôle ; --assistant interroge aussi Groq
+guineesign1/local/evaluer-aide.sh
+
+# Test dans le navigateur, avec le même faux Groq que l'assistant
+NEXT_PUBLIC_DEFAULT_LANGUAGE=en CI=true npm run test:dev -w @documenso/app-tests -- e2e/features/help.spec.ts
 ```
 
 ### Forfaits

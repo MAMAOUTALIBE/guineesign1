@@ -325,6 +325,12 @@ export const OrgMenuSwitcher = () => {
                 <Trans>Language</Trans>
               </DropdownMenuItem>
 
+              <DropdownMenuItem className="px-4 py-2 text-muted-foreground" asChild>
+                <Link to="/help">
+                  <Trans>Help</Trans>
+                </Link>
+              </DropdownMenuItem>
+
               {currentOrganisation && (
                 <DropdownMenuItem className="px-4 py-2 text-muted-foreground" asChild>
                   <Link

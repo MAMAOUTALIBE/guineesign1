@@ -2,8 +2,9 @@ import { getRootHref } from '@documenso/lib/utils/params';
 import { trpc } from '@documenso/trpc/react';
 import { cn } from '@documenso/ui/lib/utils';
 import { Button } from '@documenso/ui/primitives/button';
+import { Trans } from '@lingui/react/macro';
 import { ReadStatus } from '@prisma/client';
-import { InboxIcon, MenuIcon, SearchIcon } from 'lucide-react';
+import { HelpCircleIcon, InboxIcon, MenuIcon, SearchIcon } from 'lucide-react';
 import { type HTMLAttributes, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 
@@ -69,6 +70,13 @@ export const Header = ({ className, fullWidth = false, ...props }: HeaderProps) 
         </Link>
 
         <AppNavDesktop setIsCommandMenuOpen={setIsCommandMenuOpen} />
+
+        <Button asChild variant="outline" className="hidden h-10 rounded-lg px-2.5 text-muted-foreground lg:flex">
+          <Link to="/help">
+            <HelpCircleIcon className="mr-2 h-5 w-5 flex-shrink-0" aria-hidden />
+            <Trans>Help</Trans>
+          </Link>
+        </Button>
 
         <Button asChild variant="outline" className="relative hidden h-10 w-10 rounded-lg md:flex">
           <Link to="/inbox" className="relative block h-10 w-10">

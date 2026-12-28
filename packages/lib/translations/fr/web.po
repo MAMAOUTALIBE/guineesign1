@@ -2159,6 +2159,10 @@ msgstr "Un administrateur a supprimé votre document \"{documentName}\"."
 msgid "An administrator has created a GuinéeSign1 account for you."
 msgstr "Un administrateur a créé un compte GuinéeSign1 pour vous."
 
+#: apps/remix/app/components/general/help-question.tsx
+msgid "An AI writes the answer from our help articles. Your question is sent to Groq, in the United States: leave out names, phone numbers and passwords."
+msgstr "Une IA rédige la réponse à partir de nos fiches d’aide. Votre question est envoyée à Groq, aux États-Unis : n’y mettez ni nom, ni numéro de téléphone, ni mot de passe."
+
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "An electronic signature provided by you on our platform, achieved through clicking through to a document and entering your name, or any other electronic signing method we provide, is legally binding. It carries the same weight and enforceability as a manual signature written with ink on paper."
 msgstr "Une signature électronique fournie par vous sur notre plateforme, obtenue en cliquant sur un document et en saisissant votre nom, ou toute autre méthode de signature électronique que nous fournis, est juridiquement contraignante. Elle a le même poids et la même force exécutoire qu'une signature manuelle écrite à l'encre sur papier."
@@ -2684,6 +2688,10 @@ msgstr "Êtes-vous sûr de vouloir supprimer cette équipe ?"
 #: apps/remix/app/routes/_authenticated+/settings+/security.linked-accounts.tsx
 msgid "Are you sure?"
 msgstr "Êtes-vous sûr ?"
+
+#: apps/remix/app/routes/_authenticated+/help._index.tsx
+msgid "Ask a question about GuinéeSign1, or choose an article."
+msgstr "Posez une question sur GuinéeSign1, ou choisissez une fiche."
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
 msgid "Ask for another plan"
@@ -7133,6 +7141,10 @@ msgstr "Filtrer par rôle"
 msgid "Filter by status"
 msgstr "Filtrer par statut"
 
+#: apps/remix/app/components/general/help-question.tsx
+msgid "Find an answer"
+msgstr "Trouver une réponse"
+
 #: packages/lib/utils/settings-nav.test.ts
 msgid "First"
 msgstr "Premier"
@@ -7522,6 +7534,17 @@ msgstr "Bonjour {recipientName},"
 #: apps/remix/app/components/general/document/document-whatsapp-button.tsx
 msgid "Hello,"
 msgstr "Bonjour,"
+
+#: apps/remix/app/components/general/app-header.tsx
+#: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/components/general/org-menu-switcher.tsx
+#: apps/remix/app/routes/_authenticated+/help._index.tsx
+#: apps/remix/app/routes/_authenticated+/help._index.tsx
+#: apps/remix/app/routes/_authenticated+/help.$sheetId.tsx
+#: apps/remix/app/routes/_authenticated+/help.$sheetId.tsx
+msgid "Help"
+msgstr "Aide"
 
 #: apps/remix/app/components/embed/embed-document-signing-page-v1.tsx
 msgid "Help complete the document for other signers."
@@ -10002,6 +10025,10 @@ msgstr "Original"
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Otherwise, the document will be created as a draft."
 msgstr "Sinon, le document sera créé sous forme de brouillon."
+
+#: apps/remix/app/components/general/help-question.tsx
+msgid "Our help does not answer this question."
+msgstr "Notre aide ne répond pas à cette question."
 
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx
@@ -13203,6 +13230,10 @@ msgstr "Étape {0}/{1}"
 msgid "Step <0>{step} of {maxStep}</0>"
 msgstr "Étape <0>{step} sur {maxStep}</0>"
 
+#: apps/remix/app/components/general/help-question.tsx
+msgid "Still need help? Write to <0>{SUPPORT_EMAIL}</0>."
+msgstr "Besoin d’aide ? Écrivez à <0>{SUPPORT_EMAIL}</0>."
+
 #: apps/remix/app/components/dialogs/envelopes-bulk-download-dialog.tsx
 msgid "Stop"
 msgstr "Arrêter"
@@ -14190,6 +14221,10 @@ msgstr "Les signataires suivants manquent de champs de signature :"
 msgid "The following team has been deleted. You will no longer be able to access this team and its documents"
 msgstr "L'équipe suivante a été supprimée. Vous ne pourrez plus accéder à cette équipe et à ses documents"
 
+#: apps/remix/app/components/general/help-question.tsx
+msgid "The help could not answer. Try again, or choose an article below."
+msgstr "L’aide n’a pas pu répondre. Réessayez, ou choisissez une fiche ci-dessous."
+
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "The image could not be loaded. Please try again."
 msgstr "L'image n'a pas pu être chargée. Réessayez."
@@ -14554,6 +14589,14 @@ msgstr "Un problème est survenu lors du rendu de certains champs, veuillez vér
 msgid "These actions would run, in this order."
 msgstr "Ces actions s'exécuteraient, dans cet ordre."
 
+#: apps/remix/app/components/general/help-question.tsx
+msgid "These articles are the closest:"
+msgstr "Ces fiches s’en approchent le plus :"
+
+#: apps/remix/app/components/general/help-question.tsx
+msgid "These articles should help you:"
+msgstr "Ces fiches devraient vous aider :"
+
 #: packages/ui/components/document/document-global-auth-action-select.tsx
 msgid "These can be overriden by setting the authentication requirements directly on each recipient in the next step. Multiple methods can be selected."
 msgstr "Cela peut être remplacé par le paramétrage direct des exigences d'authentification pour chaque destinataire à l'étape suivante. Plusieurs méthodes peuvent être sélectionnées."
@@ -14616,6 +14659,10 @@ msgstr "Cette action n'est pas réversible. Veuillez être sûr."
 #: apps/remix/app/components/dialogs/admin-user-disable-dialog.tsx
 msgid "This action is reversible, but please be careful as the account may be affected permanently (e.g. their settings and contents not being restored properly)."
 msgstr "Cette action est réversible, mais veuillez faire attention car le compte peut être affecté de façon permanente <b>(</b>par exemple, leurs paramètres et contenus ne pourraient pas être restaurés correctement)."
+
+#: apps/remix/app/components/general/help-question.tsx
+msgid "This answer comes from:"
+msgstr "Cette réponse vient de :"
 
 #: apps/remix/app/components/dialogs/ai-field-detection-dialog.tsx
 #: apps/remix/app/components/dialogs/ai-recipient-detection-dialog.tsx
@@ -17566,6 +17613,10 @@ msgstr "Vous avez accepté l'invitation de <0>{organisationName}</0> à rejoindr
 msgid "You have already verified your email address for <0>{0}</0>."
 msgstr "Vous avez déjà vérifié votre adresse e-mail pour <0>{0}</0>."
 
+#: apps/remix/app/components/general/help-question.tsx
+msgid "You have asked many questions in a short time. Wait a minute, then try again."
+msgstr "Vous avez posé beaucoup de questions en peu de temps. Attendez une minute, puis réessayez."
+
 #: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
 msgid "You have been invited by <0>{organisationName}</0> to join their organisation."
 msgstr "<0>{organisationName}</0> vous a invité à rejoindre son organisation."
@@ -18390,6 +18441,10 @@ msgstr "Votre profil a été mis à jour."
 #: apps/remix/app/components/forms/public-profile-form.tsx
 msgid "Your public profile has been updated."
 msgstr "Votre profil public a été mis à jour."
+
+#: apps/remix/app/components/general/help-question.tsx
+msgid "Your question"
+msgstr "Votre question"
 
 #: apps/remix/app/components/forms/2fa/recovery-code-list.tsx
 msgid "Your recovery code has been copied to your clipboard."

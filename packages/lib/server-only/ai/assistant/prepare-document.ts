@@ -1,13 +1,12 @@
 import { PDF } from '@libpdf/core';
 import { DocumentStatus, EnvelopeType } from '@prisma/client';
-import { APICallError, generateObject, NoObjectGeneratedError, RetryError } from 'ai';
 
 import { AppError, AppErrorCode } from '../../../errors/app-error';
 import type { TAssistantNotice, TAssistantProposal } from '../../../types/assistant-proposal';
 import { getFileServerSide } from '../../../universal/upload/get-file.server';
 import { env } from '../../../utils/env';
 import { getEnvelopeById } from '../../envelope/get-envelope-by-id';
-import { getAssistantModel } from '../groq';
+import { askAssistantModel } from '../ask-assistant-model';
 import { buildAssistantProposal } from './build-proposal';
 import { formatDocumentForModel, getDocumentLines } from './document-lines';
 import { ASSISTANT_SYSTEM_PROMPT, ZAssistantAnswerSchema } from './prompt';
@@ -15,7 +14,6 @@ import { ASSISTANT_SYSTEM_PROMPT, ZAssistantAnswerSchema } from './prompt';
 /** About 3,000 tokens. The free plan of Groq allows 8,000 per minute, the answer included. */
 const DEFAULT_MAX_DOCUMENT_LENGTH = 9000;
 const MAX_OUTPUT_TOKENS = 3000;
-const TIMEOUT_MS = 45_000;
 
 const getMaxDocumentLength = () => Number(env('GROQ_ASSISTANT_MAX_CHARS')) || DEFAULT_MAX_DOCUMENT_LENGTH;
 
@@ -96,8 +94,11 @@ export const prepareDocument = async ({ envelopeId, userId, teamId, instruction 
       role: recipient.role,
     }));
 
-  const { answer, usage } = await askModel(
-    [
+  const { answer, usage } = await askAssistantModel({
+    schema: ZAssistantAnswerSchema,
+    system: ASSISTANT_SYSTEM_PROMPT,
+    maxOutputTokens: MAX_OUTPUT_TOKENS,
+    prompt: [
       `Title: ${envelope.title}`,
       `Request of the sender: ${instruction || '(none)'}`,
       `People already on the document: ${
@@ -107,7 +108,7 @@ export const prepareDocument = async ({ envelopeId, userId, teamId, instruction 
       }`,
       `<document>\n${text}\n</document>`,
     ].join('\n\n'),
-  );
+  });
 
   const proposal = buildAssistantProposal({
     answer,
@@ -131,58 +132,4 @@ export const prepareDocument = async ({ envelopeId, userId, teamId, instruction 
     } satisfies TAssistantProposal,
     usage,
   };
-};
-
-const askModel = async (prompt: string) => {
-  try {
-    const result = await generateObject({
-      model: getAssistantModel(),
-      schema: ZAssistantAnswerSchema,
-      system: ASSISTANT_SYSTEM_PROMPT,
-      prompt,
-      temperature: 0.2,
-      maxOutputTokens: MAX_OUTPUT_TOKENS,
-      // The limits are per minute, so an immediate retry would only use up another request.
-      maxRetries: 0,
-      abortSignal: AbortSignal.timeout(TIMEOUT_MS),
-      providerOptions: {
-        groq: {
-          reasoningEffort: 'low',
-          strictJsonSchema: true,
-        },
-      },
-    });
-
-    return { answer: result.object, usage: result.usage };
-  } catch (err) {
-    throw toAppError(err);
-  }
-};
-
-/**
- * The message of the provider can quote the document, so it is not passed on.
- */
-const toAppError = (err: unknown) => {
-  const error = RetryError.isInstance(err) ? err.lastError : err;
-
-  if (APICallError.isInstance(error)) {
-    // Groq answers 413 when a single request is over the limit of tokens per minute.
-    if (error.statusCode === 429 || error.statusCode === 413) {
-      return new AppError(AppErrorCode.TOO_MANY_REQUESTS, { message: 'The limit of the AI provider is reached' });
-    }
-
-    if (error.statusCode === 401 || error.statusCode === 403) {
-      return new AppError(AppErrorCode.NOT_SETUP, { message: 'The AI provider refused the API key' });
-    }
-
-    return new AppError(AppErrorCode.UNKNOWN_ERROR, {
-      message: `The AI provider answered with status ${error.statusCode ?? 'unknown'}`,
-    });
-  }
-
-  if (NoObjectGeneratedError.isInstance(error)) {
-    return new AppError(AppErrorCode.UNKNOWN_ERROR, { message: 'The answer of the AI provider was not usable' });
-  }
-
-  return new AppError(AppErrorCode.UNKNOWN_ERROR, { message: 'The AI provider did not answer' });
 };

@@ -167,6 +167,14 @@ export const aiRateLimit = createRateLimit({
   window: '1m',
 });
 
+/** Per user, as many people can share an IP address on a mobile network. */
+export const helpQuestionRateLimit = createRateLimit({
+  action: 'help.question',
+  max: 6,
+  globalMax: 60,
+  window: '1m',
+});
+
 export const fileUploadRateLimit = createRateLimit({
   action: 'api.file-upload',
   max: 20,
