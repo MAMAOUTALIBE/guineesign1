@@ -269,8 +269,8 @@ const expectOrgLimited = async (res: APIResponse): Promise<ApiErrorBody> => {
 
 /**
  * Assert NO org rate-limit header was surfaced — the GLOBAL /api/v1 middleware
- * still stamps a single `X-RateLimit-Limit: 100`, so "no org header" means the
- * value is either absent or exactly the lone global `100` (i.e. it does not
+ * still stamps a single `X-RateLimit-Limit: 1000`, so "no org header" means the
+ * value is either absent or exactly the lone global `1000` (i.e. it does not
  * contain a second, org-specific entry).
  *
  * In v1 this holds for BOTH stages: quota rejections intentionally omit
@@ -286,7 +286,7 @@ const expectNoOrgRateLimitHeader = (res: APIResponse) => {
 
   const values = header.split(',').map((v) => v.trim());
 
-  expect(values, `Quota rejection should not add an org X-RateLimit-Limit, got "${header}"`).toEqual(['100']);
+  expect(values, `Quota rejection should not add an org X-RateLimit-Limit, got "${header}"`).toEqual(['1000']);
 };
 
 /** Guard against the global limiter silently masking an org assertion. */
@@ -452,7 +452,7 @@ test.describe('Organisation dynamic rate limits & quotas (API v1)', () => {
       // limiter's `X-RateLimit-*` headers. `authenticatedMiddleware` returns them
       // on the body object (`headers: err.headers`), which `@ts-rest/serverless`
       // ignores (custom headers must be written to the `responseHeaders` Headers
-      // object). So only the global middleware's lone `X-RateLimit-Limit: 100`
+      // object). So only the global middleware's lone `X-RateLimit-Limit: 1000`
       // survives — the org `max` and `Retry-After`/`Remaining` never reach the
       // client. We therefore assert no org-specific header is surfaced.
       expectNoOrgRateLimitHeader(limitedRes);

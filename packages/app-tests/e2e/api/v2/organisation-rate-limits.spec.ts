@@ -310,8 +310,8 @@ const expectRateLimitHeaderToInclude = (res: APIResponse, expectedMax: number) =
 /**
  * Assert NO org rate-limit header was added — used for quota rejections, which
  * intentionally omit rate-limit headers (a quota isn't a window). The GLOBAL
- * middleware still stamps a single `X-RateLimit-Limit: 100`, so "no org header"
- * means the value is either absent or exactly the lone global `100` (i.e. it does
+ * middleware still stamps a single `X-RateLimit-Limit: 1000`, so "no org header"
+ * means the value is either absent or exactly the lone global `1000` (i.e. it does
  * not contain a second, org-specific entry).
  */
 const expectNoOrgRateLimitHeader = (res: APIResponse) => {
@@ -323,7 +323,7 @@ const expectNoOrgRateLimitHeader = (res: APIResponse) => {
 
   const values = header.split(',').map((v) => v.trim());
 
-  expect(values, `Quota rejection should not add an org X-RateLimit-Limit, got "${header}"`).toEqual(['100']);
+  expect(values, `Quota rejection should not add an org X-RateLimit-Limit, got "${header}"`).toEqual(['1000']);
 };
 
 /** Guard against the global limiter silently masking an org assertion. */

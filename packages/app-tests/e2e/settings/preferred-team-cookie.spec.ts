@@ -42,7 +42,7 @@ test.describe('Preferred team cookie', () => {
     await apiSignin({ page, email: owner.email });
 
     await page.goto(`/t/${teamA.url}/settings/general`);
-    expect(await readPreferredTeamUrl(page)).toBe(teamA.url);
+    await expect.poll(async () => readPreferredTeamUrl(page)).toBe(teamA.url);
 
     await switchOrganisationInSettings(page, orgB.url);
 
@@ -71,10 +71,10 @@ test.describe('Preferred team cookie', () => {
     await apiSignin({ page, email: owner.email });
 
     await page.goto(`/t/${teamB.url}/settings/general`);
-    expect(await readPreferredTeamUrl(page)).toBe(teamB.url);
+    await expect.poll(async () => readPreferredTeamUrl(page)).toBe(teamB.url);
 
     await page.goto(`/t/${teamA.url}/settings/general`);
-    expect(await readPreferredTeamUrl(page)).toBe(teamA.url);
+    await expect.poll(async () => readPreferredTeamUrl(page)).toBe(teamA.url);
 
     await page.goto('/');
     await expect(page).toHaveURL(`/t/${teamA.url}/documents`);
