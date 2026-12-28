@@ -17,10 +17,10 @@ import type { Webhook } from '@prisma/client';
 import { EditIcon, Loader, MoreHorizontalIcon, ScrollTextIcon, Trash2Icon } from 'lucide-react';
 import { useMemo } from 'react';
 import { Link } from 'react-router';
-
 import { WebhookCreateDialog } from '~/components/dialogs/webhook-create-dialog';
 import { WebhookDeleteDialog } from '~/components/dialogs/webhook-delete-dialog';
 import { WebhookEditDialog } from '~/components/dialogs/webhook-edit-dialog';
+import { PlanFeatureNotice, useHasPlanFeature } from '~/components/general/plan-feature-notice';
 import { SettingsHeader } from '~/components/general/settings-header';
 import { WebhookExternal2FACard } from '~/components/general/webhook-external-2fa-card';
 import { useCurrentTeam } from '~/providers/team';
@@ -34,6 +34,7 @@ export default function WebhookPage() {
   const { t, i18n } = useLingui();
 
   const team = useCurrentTeam();
+  const hasApi = useHasPlanFeature('allowApi');
 
   const { data, isLoading, isError } = trpc.webhook.getTeamWebhooks.useQuery();
 
@@ -94,8 +95,10 @@ export default function WebhookPage() {
         title={t`Webhooks`}
         subtitle={t`On this page, you can create new Webhooks and manage the existing ones.`}
       >
-        <WebhookCreateDialog />
+        {hasApi && <WebhookCreateDialog />}
       </SettingsHeader>
+
+      <PlanFeatureNotice flag="allowApi" className="mb-4" />
 
       <div className="mb-4">
         <WebhookExternal2FACard />

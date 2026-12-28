@@ -18,6 +18,11 @@ export const FAIR_USE_LIMIT_EXCEEDED_ERROR_MESSAGE = {
   description: msg`Your organisation has reached its plan's fair use limit. Please contact your organisation administrator or support to continue.`,
 };
 
+export const TEMPLATE_LIMIT_EXCEEDED_ERROR_MESSAGE: ToastMessageDescriptor = {
+  title: msg`Plan limit reached`,
+  description: msg`Your plan does not allow more templates. Delete one, or ask for a higher plan.`,
+};
+
 const ADMIN_RULE_BLOCKED_SUBMISSION_ERROR_MESSAGE = {
   title: msg`Submission blocked`,
   description: msg`This document can't be submitted. Please contact the sender if you believe this is a mistake.`,
@@ -128,6 +133,7 @@ export const getSigningCompletionErrorMessage = (code: string): ToastMessageDesc
 
 export const getUploadErrorMessage = (code: string): ToastMessageDescriptor => {
   return match(code)
+    .with('TEMPLATE_LIMIT_EXCEEDED', () => TEMPLATE_LIMIT_EXCEEDED_ERROR_MESSAGE)
     .with(AppErrorCode.TOO_MANY_REQUESTS, () => FAIR_USE_LIMIT_EXCEEDED_ERROR_MESSAGE)
     .with('INVALID_DOCUMENT_FILE', () => ({
       title: msg`Error`,

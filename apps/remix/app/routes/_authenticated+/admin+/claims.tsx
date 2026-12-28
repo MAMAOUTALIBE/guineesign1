@@ -1,9 +1,12 @@
+import { ARE_PLANS_ENABLED } from '@documenso/lib/constants/plans';
 import { LicenseClient } from '@documenso/lib/server-only/license/license-client';
+import { arePlansInstalled } from '@documenso/lib/server-only/plans/manage-plans';
 import { Input } from '@documenso/ui/primitives/input';
 import { useLingui } from '@lingui/react/macro';
 import { debounce, parseAsString, useQueryState } from 'nuqs';
 
 import { ClaimCreateDialog } from '~/components/dialogs/claim-create-dialog';
+import { PlansInstallDialog } from '~/components/dialogs/plans-install-dialog';
 import { SettingsHeader } from '~/components/general/settings-header';
 import { AdminClaimsTable } from '~/components/tables/admin-claims-table';
 
@@ -14,11 +17,12 @@ export async function loader() {
 
   return {
     licenseFlags: licenseData?.license?.flags,
+    canInstallPlans: ARE_PLANS_ENABLED() && !(await arePlansInstalled()),
   };
 }
 
 export default function Claims({ loaderData }: Route.ComponentProps) {
-  const { licenseFlags } = loaderData;
+  const { licenseFlags, canInstallPlans } = loaderData;
 
   const { t } = useLingui();
 
@@ -30,6 +34,7 @@ export default function Claims({ loaderData }: Route.ComponentProps) {
   return (
     <div>
       <SettingsHeader hideDivider title={t`Subscription Claims`} subtitle={t`Manage all subscription claims`}>
+        {canInstallPlans && <PlansInstallDialog />}
         <ClaimCreateDialog licenseFlags={licenseFlags} />
       </SettingsHeader>
 

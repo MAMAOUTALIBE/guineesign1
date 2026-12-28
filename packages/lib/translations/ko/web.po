@@ -704,6 +704,14 @@ msgstr ""
 msgid "{totalVisibleCount, plural, one {≥# result} other {≥# results}}"
 msgstr ""
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "{used} of {limit}"
+msgstr ""
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "{used} used, unlimited"
+msgstr ""
+
 #: packages/lib/utils/document-audit-logs.ts
 msgid "{user} added a content"
 msgstr ""
@@ -1553,6 +1561,14 @@ msgstr ""
 msgid "Actions"
 msgstr "동작"
 
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Activate the plan"
+msgstr ""
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Activating a plan replaces the limits and features of this organisation, including the ones changed by hand."
+msgstr ""
+
 #: apps/remix/app/components/general/webhook-external-2fa-card.tsx
 #: apps/remix/app/components/tables/organisation-email-domains-table.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains._index.tsx
@@ -2021,6 +2037,10 @@ msgstr "삽입된 모든 서명이 무효화됩니다"
 #: apps/remix/app/components/dialogs/envelopes-bulk-move-dialog.tsx
 msgid "All items must be of the same type."
 msgstr "모든 항목은 동일한 유형이어야 합니다."
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "All menus are shown"
+msgstr ""
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "All recipients have signed. The document is being processed and you will receive an email copy shortly."
@@ -2522,6 +2542,7 @@ msgstr "API 요청이 일시적으로 중지되었습니다."
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
 #: packages/lib/utils/settings-nav.ts
+#: packages/lib/utils/settings-nav.ts
 msgid "API Tokens"
 msgstr "API 토큰"
 
@@ -2540,6 +2561,10 @@ msgstr ""
 
 #: apps/remix/app/components/general/analytics/analytics-range-picker.tsx
 msgid "Apply"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/claim-update-dialog.tsx
+msgid "Apply the limits and features to the organisations already on this claim"
 msgstr ""
 
 #: apps/remix/app/components/general/envelope-signing/envelope-signing-csc-status.tsx
@@ -2659,6 +2684,14 @@ msgstr "이 팀을 정말 삭제하시겠습니까?"
 #: apps/remix/app/routes/_authenticated+/settings+/security.linked-accounts.tsx
 msgid "Are you sure?"
 msgstr "정말 진행하시겠습니까?"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Ask for another plan"
+msgstr ""
+
+#: apps/remix/app/components/general/plan-feature-notice.tsx
+msgid "Ask the person who manages your organisation to choose a higher plan."
+msgstr ""
 
 #: apps/remix/app/components/tables/organisation-groups-table.tsx
 msgid "Assigned Teams"
@@ -2783,6 +2816,10 @@ msgstr "인증 앱"
 
 #: apps/remix/app/components/general/envelope-signing/envelope-signing-csc-status.tsx
 msgid "Authorise your signature with your signing provider in the popup window"
+msgstr ""
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Automatic reminders"
 msgstr ""
 
 #: apps/remix/app/components/general/document-signing/document-signing-auto-sign.tsx
@@ -3043,6 +3080,10 @@ msgstr "이 요청을 수락하면 {0}에 다음 권한을 부여하게 됩니�
 msgid "By accepting this request, you will be granting <0>{teamName}</0> access to:"
 msgstr "이 요청을 수락하면 <0>{teamName}</0> 팀에 다음 권한을 부여하게 됩니다."
 
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "By default, a company sees a short menu: the team settings appear with its second team, and the connection to other software if its plan includes it."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
 msgid "By deleting this document, the following will occur:"
 msgstr "이 문서를 삭제하면 다음 작업이 수행됩니다:"
@@ -3139,6 +3180,7 @@ msgstr "누군가를 찾을 수 없나요?"
 #: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
 #: apps/remix/app/components/dialogs/organisation-member-update-dialog.tsx
 #: apps/remix/app/components/dialogs/passkey-create-dialog.tsx
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
 #: apps/remix/app/components/dialogs/public-profile-template-manage-dialog.tsx
 #: apps/remix/app/components/dialogs/session-logout-all-dialog.tsx
 #: apps/remix/app/components/dialogs/sign-field-email-dialog.tsx
@@ -3293,6 +3335,11 @@ msgstr "필드 유형 변경"
 msgid "Change language"
 msgstr "언어 변경하기"
 
+#. placeholder {0}: organisation.name
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Change of plan for {0}"
+msgstr ""
+
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-field-action-buttons.tsx
 msgid "Change Recipient"
 msgstr "수신자 변경"
@@ -3366,6 +3413,14 @@ msgstr "결제하기"
 #: packages/lib/constants/i18n.ts
 msgid "Chinese"
 msgstr "중국어"
+
+#: apps/remix/app/components/general/plan-feature-notice.tsx
+msgid "Choose a higher plan to use this feature."
+msgstr ""
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Choose a plan"
+msgstr ""
 
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 msgid "Choose an existing recipient from below to continue"
@@ -3757,8 +3812,16 @@ msgstr "이메일 확인"
 msgid "Confirmation email sent"
 msgstr "확인 이메일이 전송되었습니다"
 
+#: packages/lib/utils/settings-nav.ts
+msgid "Connect other software"
+msgstr ""
+
 #: apps/remix/app/routes/embed+/auth+/popup.tsx
 msgid "Connecting to the embed..."
+msgstr ""
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Connection to other software (API and webhooks)"
 msgstr ""
 
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
@@ -4334,6 +4397,10 @@ msgstr "현재 비밀번호"
 msgid "Current password is incorrect."
 msgstr "현재 비밀번호가 올바르지 않습니다."
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Current plan"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/template-bulk-send-dialog.tsx
 msgid "Current recipients:"
 msgstr "현재 수신자:"
@@ -4354,6 +4421,10 @@ msgstr "브랜딩은 현재 Teams 요금제 이상에서만 구성할 수 있습
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.email-domains._index.tsx
 msgid "Currently email domains can only be configured for Platform and above plans."
 msgstr "현재 이메일 도메인은 Platform 요금제 이상에서만 구성할 수 있습니다."
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Custom"
+msgstr ""
 
 #. placeholder {0}: (field.value.size / (1024 * 1024)).toFixed(2)
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
@@ -5521,6 +5592,10 @@ msgstr ""
 
 #: apps/remix/app/components/general/analytics/analytics-status-breakdown-card.tsx
 msgid "Documents created in this period"
+msgstr ""
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Documents created this month"
 msgstr ""
 
 #: apps/remix/app/components/dialogs/envelopes-bulk-delete-dialog.tsx
@@ -6924,6 +6999,7 @@ msgid "Feature Flags"
 msgstr "기능 플래그"
 
 #: apps/remix/app/components/general/admin-license-card.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
 msgid "Features"
 msgstr "기능"
 
@@ -7802,6 +7878,10 @@ msgstr "문서에 감사 로그 포함"
 msgid "Include the Signing Certificate in the Document"
 msgstr "문서에 서명 인증서 포함"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Included"
+msgstr ""
+
 #: apps/remix/app/components/general/billing-plans.tsx
 msgid "Includes:"
 msgstr "포함 사항:"
@@ -7873,6 +7953,12 @@ msgstr "삽입됨"
 
 #: packages/lib/utils/settings-nav.ts
 msgid "Insights"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+msgid "Install the plans"
 msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
@@ -8064,6 +8150,10 @@ msgstr ""
 msgid "Issuer URL"
 msgstr "발급자 URL"
 
+#: apps/remix/app/components/dialogs/organisation-delete-dialog.tsx
+msgid "It created documents this month on the free plan. You can delete it next month."
+msgstr ""
+
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "It is crucial to keep your contact information, especially your email address, up to date with us. Please notify us immediately of any changes to ensure that you continue to receive all necessary communications."
 msgstr "연락처 정보, 특히 이메일 주소를 최신 상태로 유지하는 것이 매우 중요합니다. 필요한 모든 안내를 계속해서 받기 위해 변경 사항이 있을 경우 즉시 알려 주시기 바랍니다."
@@ -8108,6 +8198,10 @@ msgstr ""
 #: packages/lib/constants/i18n.ts
 msgid "Italian"
 msgstr "이탈리아어"
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Its limits and features now apply to this organisation."
+msgstr ""
 
 #: packages/lib/constants/i18n.ts
 msgid "Japanese"
@@ -8768,6 +8862,7 @@ msgstr "가입일"
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.groups.$id.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/analytics._index.tsx
 #: packages/lib/utils/settings-nav.ts
 #: packages/lib/utils/settings-nav.ts
@@ -9422,6 +9517,14 @@ msgstr "찾을 수 없음"
 #: apps/remix/app/routes/embed+/_v0+/_layout.tsx
 msgid "Not Found"
 msgstr "찾을 수 없음"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Not included"
+msgstr ""
+
+#: apps/remix/app/components/general/plan-feature-notice.tsx
+msgid "Not included in your plan"
+msgstr ""
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Not set"
@@ -10218,6 +10321,29 @@ msgstr "문서에 양식 필드를 배치하고 구성하세요"
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/text-field.tsx
 msgid "Placeholder"
 msgstr "플레이스홀더"
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+#: packages/lib/utils/settings-nav.ts
+msgid "Plan"
+msgstr ""
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Plan activated"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
+#: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
+#: apps/remix/app/components/dialogs/team-create-dialog.tsx
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "Plan limit reached"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+msgid "Plans installed"
+msgstr ""
 
 #: apps/remix/app/components/forms/subscription-claim-form.tsx
 msgid "Plans without a transport use the system default mailer."
@@ -11704,6 +11830,10 @@ msgstr "템플릿 저장"
 msgid "Seal job triggered"
 msgstr "봉인 작업이 트리거되었습니다"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Sealed document and proof of signature"
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/admin+/documents.$id.tsx
 msgid "Sealing job started"
 msgstr "봉인 작업이 시작되었습니다"
@@ -11876,6 +12006,10 @@ msgstr "보안 활동"
 #: apps/remix/app/components/general/admin-license-status-banner.tsx
 msgid "See Documentation"
 msgstr "문서 보기"
+
+#: apps/remix/app/components/general/plan-feature-notice.tsx
+msgid "See my plan"
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/documents.$id.tsx
 msgid "See the background jobs tab for the status"
@@ -12234,6 +12368,10 @@ msgstr "발신자가 신고되었습니다"
 msgid "Sending blocked"
 msgstr ""
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Sending by email and WhatsApp"
+msgstr ""
+
 #: apps/remix/app/components/general/settings-upsell/email-domains-upsell.tsx
 msgid "Sending from app.documenso.com"
 msgstr ""
@@ -12358,6 +12496,10 @@ msgstr "링크 공유"
 msgid "Share your signing experience!"
 msgstr "서명 경험을 공유하세요!"
 
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Short menu restored"
+msgstr ""
+
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.public-profile.tsx
 msgid "Show"
@@ -12371,6 +12513,10 @@ msgstr "고급 설정 표시"
 
 #: apps/remix/app/components/general/analytics/analytics-activity-table-card.tsx
 msgid "Show all"
+msgstr ""
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Show all settings menus"
 msgstr ""
 
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer-toolbar.tsx
@@ -13506,6 +13652,7 @@ msgstr "팀 URL"
 #: apps/remix/app/components/tables/organisation-insights-table.tsx
 #: apps/remix/app/routes/_authenticated+/dashboard.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.analytics._index.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.teams.tsx
 #: packages/lib/utils/settings-nav.ts
 msgid "Teams"
@@ -13628,6 +13775,7 @@ msgstr ""
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/app-nav-desktop.tsx
 #: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.public-profile.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates._index.tsx
@@ -13803,6 +13951,10 @@ msgstr "수신자가 서명 필드를 서명할 때 필요한 인증 방식입�
 msgid "The authentication methods required for recipients to view the document."
 msgstr "수신자가 문서를 열람할 때 필요한 인증 방식입니다."
 
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "The company sees the change when it reloads the page."
+msgstr ""
+
 #: apps/remix/app/components/general/admin-site-banner-section.tsx
 msgid "The content to show in the banner, HTML is allowed"
 msgstr "배너에 표시할 콘텐츠입니다. HTML 사용 가능"
@@ -13955,6 +14107,10 @@ msgstr "찾고 있는 문서는 삭제되었거나 이름이 변경되었거나 
 msgid "The document's name"
 msgstr "문서 이름"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "The documents already sent can always be signed and downloaded, even when the limit is reached. A deleted document still counts for the month."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/envelopes-bulk-cancel-dialog.tsx
 msgid "The documents will remain in your dashboard marked as Cancelled"
 msgstr "문서들은 대시보드에 \"취소됨\"으로 표시된 상태로 유지됩니다"
@@ -14050,6 +14206,10 @@ msgstr ""
 msgid "The license key has been copied to your clipboard"
 msgstr ""
 
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "The menu could not be changed"
+msgstr ""
+
 #. placeholder {0}: form.watch('name')
 #. placeholder {1}: form.watch('email')
 #: apps/remix/app/components/dialogs/assistant-confirmation-dialog.tsx
@@ -14097,6 +14257,18 @@ msgstr "찾고 있는 페이지가 이동되었거나, 삭제되었거나, 이�
 #: apps/remix/app/components/dialogs/organisation-email-create-dialog.tsx
 msgid "The part before the @ symbol (e.g., \"support\" for support@{0})"
 msgstr "@ 기호 앞부분(예: support@{0}에서 \"support\")"
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "The plan could not be activated"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+msgid "The plans could not be installed"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+msgid "The plans Gratuit, Pro, Entreprise and Institution replace four existing claims. The organisations on the free claim get the limits of Gratuit straight away. The ones owned by an administrator get Institution, which has no limits."
+msgstr ""
 
 #: apps/remix/app/components/forms/editor/editor-field-checkbox-form.tsx
 msgid "The preselected values will be ignored unless they meet the validation criteria."
@@ -14752,6 +14924,10 @@ msgstr "이 구성원은 그룹에서 상속된 멤버이므로 팀에서 직접
 msgid "This number could be read in more than one way. Please write it without a thousands separator."
 msgstr ""
 
+#: apps/remix/app/components/dialogs/organisation-delete-dialog.tsx
+msgid "This organisation cannot be deleted yet"
+msgstr ""
+
 #: apps/remix/app/components/general/admin-tags-section.tsx
 msgid "This organisation has no tags."
 msgstr ""
@@ -15216,6 +15392,12 @@ msgstr ""
 #: apps/remix/app/components/general/envelope-signing/envelope-signing-csc-status.tsx
 msgid "Try again"
 msgstr "다시 시도"
+
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Try again in a moment."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/ai-features-enable-dialog.tsx
 msgid "Turn on AI detection to automatically find recipients and fields in your documents. AI providers do not retain your data for training."
@@ -15782,6 +15964,10 @@ msgstr ""
 #: apps/remix/app/components/general/document/embedded-editor-attachment-popover.tsx
 msgid "URL"
 msgstr "URL"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Usage"
+msgstr ""
 
 #: apps/remix/app/components/general/analytics/analytics-page-header.tsx
 msgid "Usage overview for {name} · {rangeLabel}"
@@ -16795,6 +16981,7 @@ msgstr "웹훅 URL"
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
 #: packages/lib/utils/settings-nav.ts
+#: packages/lib/utils/settings-nav.ts
 msgid "Webhooks"
 msgstr "웹훅"
 
@@ -16843,6 +17030,10 @@ msgstr ""
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 msgid "What you can do with teams:"
 msgstr "팀으로 할 수 있는 일:"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "What your plan includes and what you used this month."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 #: apps/remix/app/components/general/document/document-whatsapp-button.tsx
@@ -16970,6 +17161,10 @@ msgstr "필드를 추가했습니다"
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You added a recipient"
 msgstr "수신자를 추가했습니다"
+
+#: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
+msgid "You already have a free organisation. Ask for a higher plan to create another one."
+msgstr ""
 
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You approved the document"
@@ -18056,6 +18251,10 @@ msgstr "봉투가 성공적으로 다시 전송되었습니다."
 msgid "Your GuinéeSign1 account has been disabled"
 msgstr ""
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Your logo"
+msgstr ""
+
 #: apps/remix/app/components/general/settings-upsell/branding-upsell.tsx
 msgid "Your logo on signing pages and emails"
 msgstr ""
@@ -18159,6 +18358,18 @@ msgstr ""
 #: apps/remix/app/components/general/organisations/organisation-billing-banner.tsx
 msgid "Your payment is overdue. Please settle the payment to avoid any service disruptions."
 msgstr "결제가 연체되었습니다. 서비스 중단을 방지하려면 결제를 완료해 주세요."
+
+#: apps/remix/app/components/dialogs/team-create-dialog.tsx
+msgid "Your plan does not allow more teams. Ask for a higher plan to create another one."
+msgstr ""
+
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "Your plan does not allow more templates. Delete one, or ask for a higher plan."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
+msgid "Your plan does not allow this many members. Pending invitations count too."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
 msgid "Your plan does not support inviting members. Please upgrade or your plan or contact sales at <0>{SUPPORT_EMAIL}</0> if you would like to discuss your options."

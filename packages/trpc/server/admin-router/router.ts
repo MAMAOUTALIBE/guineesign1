@@ -1,5 +1,6 @@
 import { router } from '../trpc';
 import { adminSearchRoute } from './admin-search';
+import { assignOrganisationPlanRoute } from './assign-organisation-plan';
 import { createAdminOrganisationRoute } from './create-admin-organisation';
 import { createStripeCustomerRoute } from './create-stripe-customer';
 import { createSubscriptionClaimRoute } from './create-subscription-claim';
@@ -33,6 +34,7 @@ import { getAdminOrganisationRoute } from './get-admin-organisation';
 import { getAdminTeamRoute } from './get-admin-team';
 import { getEmailDomainRoute } from './get-email-domain';
 import { getUserRoute } from './get-user';
+import { installPlansRoute } from './install-plans';
 import { promoteMemberToOwnerRoute } from './promote-member-to-owner';
 import { reregisterEmailDomainRoute } from './reregister-email-domain';
 import { resealDocumentRoute } from './reseal-document';
@@ -46,6 +48,7 @@ import { getAdminRuleRoute } from './rules/get-admin-rule';
 import { getAdminRulesRoute } from './rules/get-admin-rules';
 import { reorderAdminRulesRoute } from './rules/reorder-admin-rules';
 import { updateAdminRuleRoute } from './rules/update-admin-rule';
+import { setFullSettingsMenuRoute } from './set-full-settings-menu';
 import { swapOrganisationSubscriptionRoute } from './swap-organisation-subscription';
 import { syncOrganisationSubscriptionRoute } from './sync-organisation-subscription';
 import { createAdminTagRoute } from './tags/create-admin-tag';
@@ -67,6 +70,8 @@ export const adminRouter = router({
     create: createAdminOrganisationRoute,
     update: updateAdminOrganisationRoute,
     delete: deleteOrganisationRoute,
+    assignPlan: assignOrganisationPlanRoute,
+    setFullSettingsMenu: setFullSettingsMenuRoute,
     subscription: {
       swap: swapOrganisationSubscriptionRoute,
       sync: syncOrganisationSubscriptionRoute,
@@ -82,6 +87,7 @@ export const adminRouter = router({
     delete: deleteAdminOrganisationMemberRoute,
   },
   claims: {
+    installPlans: installPlansRoute,
     find: findSubscriptionClaimsRoute,
     create: createSubscriptionClaimRoute,
     update: updateSubscriptionClaimRoute,

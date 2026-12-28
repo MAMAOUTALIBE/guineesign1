@@ -2,8 +2,9 @@ import { useSession } from '@documenso/lib/client-only/providers/session';
 import { IS_BILLING_ENABLED } from '@documenso/lib/constants/app';
 import { type INTERNAL_CLAIM_ID, internalClaims } from '@documenso/lib/types/subscription';
 import { formatAvatarUrl } from '@documenso/lib/utils/avatars';
+import { isAdmin } from '@documenso/lib/utils/is-admin';
 import { canExecuteOrganisationAction } from '@documenso/lib/utils/organisations';
-import { getSettingsNavGroups } from '@documenso/lib/utils/settings-nav';
+import { getSettingsMenu, getSettingsNavGroups } from '@documenso/lib/utils/settings-nav';
 import { computeSwitcherContinuityPath } from '@documenso/lib/utils/settings-switcher';
 import { canExecuteTeamAction } from '@documenso/lib/utils/teams';
 import { cn } from '@documenso/ui/lib/utils';
@@ -24,7 +25,7 @@ export type SettingsOrgSwitcherProps = {
 
 export const SettingsOrgSwitcher = ({ currentOrgUrl }: SettingsOrgSwitcherProps) => {
   const { t } = useLingui();
-  const { organisations } = useSession();
+  const { user, organisations } = useSession();
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
@@ -79,6 +80,11 @@ export const SettingsOrgSwitcher = ({ currentOrgUrl }: SettingsOrgSwitcherProps)
       },
       team: manageableTeam ? { url: manageableTeam.url, currentTeamRole: manageableTeam.currentTeamRole } : null,
       hasManageableBillingOrgs,
+      menu: getSettingsMenu({
+        flags: destinationOrg.organisationClaim.flags,
+        teamCount: destinationOrg.teams.length,
+        isAdmin: isAdmin(user),
+      }),
     });
 
     // The list also contains organisations the user can only reach through a team they

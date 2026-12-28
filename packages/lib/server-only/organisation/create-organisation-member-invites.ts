@@ -16,6 +16,7 @@ import { generateDatabaseId } from '../../universal/id';
 import { buildOrganisationWhereQuery } from '../../utils/organisations';
 import { renderEmailWithI18N } from '../../utils/render-email-with-i18n';
 import { getEmailContext } from '../email/get-email-context';
+import { assertMemberSlots } from '../plans/assert-plan';
 import { getMemberOrganisationRole } from '../team/get-member-roles';
 
 export type CreateOrganisationMemberInvitesOptions = {
@@ -98,6 +99,8 @@ export const createOrganisationMemberInvites = async ({
       message: 'User does not have permission to set high level roles',
     });
   }
+
+  await assertMemberSlots({ organisationId, count: usersToInvite.length, includePendingInvites: true });
 
   const organisationMemberInvites: Prisma.OrganisationMemberInviteCreateManyInput[] = usersToInvite.map(
     ({ email, organisationRole }) => ({

@@ -19,6 +19,7 @@ import { getOrganisationAnalyticsStatusBreakdownRoute } from './get-organisation
 import { getOrganisationAnalyticsTeamActivityRoute } from './get-organisation-analytics-team-activity';
 import { getOrganisationAnalyticsTemplateUsageRoute } from './get-organisation-analytics-template-usage';
 import { getOrganisationMemberInvitesRoute } from './get-organisation-member-invites';
+import { getOrganisationPlanRoute } from './get-organisation-plan';
 import { getOrganisationQuotaFlagsRoute } from './get-organisation-quota-flags';
 import { getOrganisationSessionRoute } from './get-organisation-session';
 import { getOrganisationsRoute } from './get-organisations';
@@ -33,6 +34,7 @@ import { updateOrganisationSettingsRoute } from './update-organisation-settings'
 export const organisationRouter = router({
   get: getOrganisationRoute,
   getMany: getOrganisationsRoute,
+  getPlan: getOrganisationPlanRoute,
   getQuotaFlags: getOrganisationQuotaFlagsRoute,
   create: createOrganisationRoute,
   update: updateOrganisationRoute,

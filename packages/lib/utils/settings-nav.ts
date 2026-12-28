@@ -29,6 +29,8 @@ import {
 import type { ComponentType } from 'react';
 import { FaUsers } from 'react-icons/fa6';
 import { IS_BILLING_ENABLED, IS_DOCUMENSO_CLOUD } from '../constants/app';
+import { ARE_PLANS_ENABLED } from '../constants/plans';
+import type { TClaimFlags } from '../types/subscription';
 import { canExecuteOrganisationAction } from './organisations';
 import { canExecuteTeamAction } from './teams';
 
@@ -58,6 +60,28 @@ export type SettingsNavGroup = {
   items: SettingsNavItem[];
 };
 
+/**
+ * - `full`: every page, as in Documenso.
+ * - `grouped`: the pages for other software are under one entry, and only listed if the plan includes them.
+ * - `single-team`: as `grouped`, and the team group is left out because it repeats the organisation one.
+ */
+export type SettingsMenu = 'full' | 'grouped' | 'single-team';
+
+type GetSettingsMenuOptions = {
+  flags: TClaimFlags;
+  teamCount: number;
+  isAdmin: boolean;
+};
+
+/** Pages are only left out of the menu: their addresses still work. */
+export const getSettingsMenu = ({ flags, teamCount, isAdmin }: GetSettingsMenuOptions): SettingsMenu => {
+  if (!ARE_PLANS_ENABLED() || isAdmin || flags.fullSettingsMenu) {
+    return 'full';
+  }
+
+  return teamCount > 1 ? 'grouped' : 'single-team';
+};
+
 export type SettingsNavGroups = {
   organisation: SettingsNavGroup | null;
   team: SettingsNavGroup | null;
@@ -70,13 +94,14 @@ export type GetSettingsNavGroupsArgs = {
   organisation: {
     url: string;
     currentOrganisationRole: OrganisationMemberRole;
-    organisationClaim: { flags: { emailDomains?: boolean; authenticationPortal?: boolean } };
+    organisationClaim: { flags: TClaimFlags };
   } | null;
   team: {
     url: string;
     currentTeamRole: TeamMemberRole;
   } | null;
   hasManageableBillingOrgs: boolean;
+  menu?: SettingsMenu;
 };
 
 /**
@@ -93,6 +118,7 @@ export const getSettingsNavGroups = ({
   organisation,
   team,
   hasManageableBillingOrgs,
+  menu = 'full',
 }: GetSettingsNavGroupsArgs): SettingsNavGroups => {
   const isBillingEnabled = IS_BILLING_ENABLED();
   const isDocumensoCloud = IS_DOCUMENSO_CLOUD();
@@ -101,6 +127,65 @@ export const getSettingsNavGroups = ({
     organisation !== null && canExecuteOrganisationAction('MANAGE_ORGANISATION', organisation.currentOrganisationRole);
 
   const canManageTeam = team !== null && canExecuteTeamAction('MANAGE_TEAM', team.currentTeamRole);
+
+  // The team pages which have no equivalent in the organisation group.
+  const publicProfileItems: SettingsNavItem[] =
+    canManageTeam && team
+      ? [
+          {
+            key: 'public-profile',
+            path: `/t/${team.url}/settings/public-profile`,
+            label: msg`Public Profile`,
+            icon: Globe2Icon,
+          },
+        ]
+      : [];
+
+  const connectionItems: SettingsNavItem[] = [];
+
+  if (canManageTeam && team && menu === 'full') {
+    connectionItems.push(
+      {
+        key: 'tokens',
+        path: `/t/${team.url}/settings/tokens`,
+        label: msg`API Tokens`,
+        icon: BracesIcon,
+      },
+      {
+        key: 'webhooks',
+        path: `/t/${team.url}/settings/webhooks`,
+        label: msg`Webhooks`,
+        icon: WebhookIcon,
+      },
+    );
+  }
+
+  if (canManageTeam && team && menu !== 'full' && organisation?.organisationClaim.flags.allowApi) {
+    connectionItems.push(
+      {
+        key: 'connections',
+        path: `/t/${team.url}/settings/tokens`,
+        label: msg`Connect other software`,
+        icon: BracesIcon,
+        isSubNavParent: true,
+      },
+      {
+        key: 'tokens',
+        path: `/t/${team.url}/settings/tokens`,
+        label: msg`API Tokens`,
+        isSubNav: true,
+      },
+      {
+        key: 'webhooks',
+        path: `/t/${team.url}/settings/webhooks`,
+        label: msg`Webhooks`,
+        isSubNav: true,
+      },
+    );
+  }
+
+  // Someone who only manages the team has no other group to find its pages in.
+  const isTeamGroupHidden = menu === 'single-team' && canManageOrg;
 
   const orgGroup: SettingsNavGroup | null = canManageOrg
     ? {
@@ -112,6 +197,16 @@ export const getSettingsNavGroups = ({
             label: msg`General`,
             icon: Building2Icon,
           },
+          ...(ARE_PLANS_ENABLED()
+            ? [
+                {
+                  key: 'plan',
+                  path: `/o/${organisation.url}/settings/plan`,
+                  label: msg`Plan`,
+                  icon: CreditCardIcon,
+                },
+              ]
+            : []),
           {
             key: 'preferences',
             path: `/o/${organisation.url}/settings/document`,
@@ -177,6 +272,7 @@ export const getSettingsNavGroups = ({
             label: msg`Groups`,
             icon: GroupIcon,
           },
+          ...(isTeamGroupHidden ? [...publicProfileItems, ...connectionItems] : []),
           ...((isBillingEnabled && organisation.organisationClaim.flags.authenticationPortal) || isDocumensoCloud
             ? [
                 {
@@ -202,7 +298,7 @@ export const getSettingsNavGroups = ({
     : null;
 
   const teamGroup: SettingsNavGroup | null =
-    canManageTeam && team
+    canManageTeam && team && !isTeamGroupHidden
       ? {
           scope: 'team',
           items: [
@@ -261,24 +357,8 @@ export const getSettingsNavGroups = ({
               label: msg`Groups`,
               icon: GroupIcon,
             },
-            {
-              key: 'public-profile',
-              path: `/t/${team.url}/settings/public-profile`,
-              label: msg`Public Profile`,
-              icon: Globe2Icon,
-            },
-            {
-              key: 'tokens',
-              path: `/t/${team.url}/settings/tokens`,
-              label: msg`API Tokens`,
-              icon: BracesIcon,
-            },
-            {
-              key: 'webhooks',
-              path: `/t/${team.url}/settings/webhooks`,
-              label: msg`Webhooks`,
-              icon: WebhookIcon,
-            },
+            ...publicProfileItems,
+            ...connectionItems,
           ],
         }
       : null;

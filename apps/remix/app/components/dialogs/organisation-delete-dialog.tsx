@@ -1,6 +1,6 @@
 import { useCurrentOrganisation } from '@documenso/lib/client-only/providers/organisation';
 import { useSession } from '@documenso/lib/client-only/providers/session';
-import { AppError } from '@documenso/lib/errors/app-error';
+import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { trpc } from '@documenso/trpc/react';
 import { Button } from '@documenso/ui/primitives/button';
 import {
@@ -72,6 +72,16 @@ export const OrganisationDeleteDialog = ({ trigger }: OrganisationDeleteDialogPr
     } catch (err) {
       const error = AppError.parseError(err);
       console.error(error);
+
+      if (error.code === AppErrorCode.LIMIT_EXCEEDED) {
+        toast({
+          title: _(msg`This organisation cannot be deleted yet`),
+          description: _(msg`It created documents this month on the free plan. You can delete it next month.`),
+          variant: 'destructive',
+        });
+
+        return;
+      }
 
       toast({
         title: _(msg`An unknown error occurred`),

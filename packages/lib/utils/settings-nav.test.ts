@@ -1,13 +1,16 @@
 import { msg } from '@lingui/core/macro';
-import { OrganisationMemberRole } from '@prisma/client';
-import { describe, expect, it } from 'vitest';
+import { OrganisationMemberRole, TeamMemberRole } from '@prisma/client';
+import { describe, expect, it, vi } from 'vitest';
 
+import type { TClaimFlags } from '../types/subscription';
 import {
   findActiveSettingsNav,
   findActiveSettingsNavItem,
   getAdminNavGroups,
+  getSettingsMenu,
   getSettingsNavCrumbs,
   getSettingsNavGroups,
+  type SettingsMenu,
   type SettingsNavGroup,
   type SettingsNavItem,
 } from './settings-nav';
@@ -56,5 +59,67 @@ describe('getSettingsNavCrumbs', () => {
     ];
 
     expect(getCrumbMessages([{ scope: 'admin', items }], '/second')).toEqual(['Second', 'Second child']);
+  });
+});
+
+describe('short settings menu', () => {
+  const getKeys = (
+    menu: SettingsMenu,
+    flags: TClaimFlags,
+    role: OrganisationMemberRole = OrganisationMemberRole.ADMIN,
+  ) => {
+    const { organisation, team } = getSettingsNavGroups({
+      organisation: { url: 'acme', currentOrganisationRole: role, organisationClaim: { flags } },
+      team: { url: 'acme-team', currentTeamRole: TeamMemberRole.ADMIN },
+      hasManageableBillingOrgs: false,
+      menu,
+    });
+
+    return {
+      organisation: organisation?.items.map(({ key }) => key) ?? null,
+      team: team?.items.map(({ key }) => key) ?? null,
+    };
+  };
+
+  it('moves the pages of the only team which are not repeated to the organisation', () => {
+    const withoutApi = getKeys('single-team', {});
+
+    expect(withoutApi.team).toBeNull();
+    expect(withoutApi.organisation).toContain('public-profile');
+    expect(withoutApi.organisation).not.toContain('tokens');
+
+    expect(getKeys('single-team', { allowApi: true }).organisation).toEqual(
+      expect.arrayContaining(['public-profile', 'connections', 'tokens', 'webhooks']),
+    );
+  });
+
+  it('keeps the team group with several teams, or for someone who only manages the team', () => {
+    expect(getKeys('grouped', {}).team).not.toContain('tokens');
+    expect(getKeys('grouped', { allowApi: true }).team).toContain('connections');
+    expect(getKeys('grouped', {}).organisation).not.toContain('public-profile');
+
+    const teamManager = getKeys('single-team', {}, OrganisationMemberRole.MEMBER);
+
+    expect(teamManager.organisation).toBeNull();
+    expect(teamManager.team).toContain('members');
+  });
+
+  it('lists every page in the full menu, whatever the plan', () => {
+    expect(getKeys('full', {}).team).toEqual(expect.arrayContaining(['public-profile', 'tokens', 'webhooks']));
+  });
+
+  it('is only used with the plans, and not for an administrator or an organisation given the full menu', () => {
+    const options = { flags: {}, teamCount: 1, isAdmin: false };
+
+    expect(getSettingsMenu(options)).toBe('full');
+
+    vi.stubEnv('NEXT_PUBLIC_PLANS_ENABLED', 'true');
+
+    expect(getSettingsMenu(options)).toBe('single-team');
+    expect(getSettingsMenu({ ...options, teamCount: 2 })).toBe('grouped');
+    expect(getSettingsMenu({ ...options, isAdmin: true })).toBe('full');
+    expect(getSettingsMenu({ ...options, flags: { fullSettingsMenu: true } })).toBe('full');
+
+    vi.unstubAllEnvs();
   });
 });

@@ -15,6 +15,7 @@ import type { EnvelopeIdOptions } from '../../utils/envelope';
 import { buildEnvelopeContentCopyData } from '../../utils/envelope-content';
 import { getEnvelopeWhereInput } from '../envelope/get-envelope-by-id';
 import { incrementDocumentId, incrementTemplateId } from '../envelope/increment-id';
+import { assertTemplateSlot } from '../plans/assert-plan';
 import { assertOrganisationRatesAndLimits } from '../rate-limit/assert-organisation-rates-and-limits';
 import { resolveSignatureLevel } from '../signature-level/resolve-signature-level';
 import { triggerWebhook } from '../webhooks/trigger/trigger-webhook';
@@ -115,6 +116,8 @@ export const duplicateEnvelope = async ({
       type: 'document',
       count: 1,
     });
+  } else {
+    await assertTemplateSlot(team.organisationId);
   }
 
   const [{ legacyNumberId, secondaryId }, createdDocumentMeta] = await Promise.all([

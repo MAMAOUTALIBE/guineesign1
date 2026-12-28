@@ -1,7 +1,7 @@
 import { useUpdateSearchParams } from '@documenso/lib/client-only/hooks/use-update-search-params';
 import { useSession } from '@documenso/lib/client-only/providers/session';
 import { DOCUMENSO_CLOUD_ENTERPRISE_CTA_URL, IS_BILLING_ENABLED } from '@documenso/lib/constants/app';
-import { AppError } from '@documenso/lib/errors/app-error';
+import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import type { BillingPlans as BillingPlansData } from '@documenso/lib/types/billing';
 import { INTERNAL_CLAIM_ID } from '@documenso/lib/types/subscription';
 import { parseMessageDescriptorMacro } from '@documenso/lib/utils/i18n';
@@ -105,6 +105,16 @@ export const OrganisationCreateDialog = ({ trigger, ...props }: OrganisationCrea
       const error = AppError.parseError(err);
 
       console.error(error);
+
+      if (error.code === AppErrorCode.LIMIT_EXCEEDED) {
+        toast({
+          title: t`Plan limit reached`,
+          description: t`You already have a free organisation. Ask for a higher plan to create another one.`,
+          variant: 'destructive',
+        });
+
+        return;
+      }
 
       if (error.code === 'ADMIN_RULE_BLOCKED') {
         toast({

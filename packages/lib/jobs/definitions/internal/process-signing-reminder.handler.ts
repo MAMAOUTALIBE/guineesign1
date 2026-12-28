@@ -17,6 +17,7 @@ import { NEXT_PUBLIC_WEBAPP_URL } from '../../../constants/app';
 import { RECIPIENT_ROLES_DESCRIPTION } from '../../../constants/recipient-roles';
 import { buildEnvelopeEmailHeaders } from '../../../server-only/email/build-envelope-email-headers';
 import { getEmailContext } from '../../../server-only/email/get-email-context';
+import { teamHasPlanFeature } from '../../../server-only/plans/assert-plan';
 import { assertOrganisationRatesAndLimits } from '../../../server-only/rate-limit/assert-organisation-rates-and-limits';
 import { updateRecipientNextReminder } from '../../../server-only/recipient/update-recipient-next-reminder';
 import { triggerWebhook } from '../../../server-only/webhooks/trigger/trigger-webhook';
@@ -34,6 +35,19 @@ import type { TProcessSigningReminderJobDefinition } from './process-signing-rem
 export const run = async ({ payload, io }: { payload: TProcessSigningReminderJobDefinition; io: JobRunIO }) => {
   const { recipientId } = payload;
   const now = new Date();
+
+  const scheduled = await prisma.recipient.findFirst({
+    where: { id: recipientId },
+    select: { envelope: { select: { teamId: true } } },
+  });
+
+  // The organisation may have left a plan with reminders after this one was scheduled.
+  if (scheduled && !(await teamHasPlanFeature(scheduled.envelope.teamId, 'signingReminders'))) {
+    await prisma.recipient.update({ where: { id: recipientId }, data: { nextReminderAt: null } });
+
+    io.logger.info(`Reminders are not included in the plan of recipient ${recipientId}, skipping`);
+    return;
+  }
 
   // Atomically claim this reminder by setting lastReminderSentAt and clearing
   // nextReminderAt so no other sweep picks it up. The expiration filter

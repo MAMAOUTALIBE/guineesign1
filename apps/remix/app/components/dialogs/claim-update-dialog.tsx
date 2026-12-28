@@ -31,6 +31,8 @@ export const ClaimUpdateDialog = ({ claim, trigger, licenseFlags }: ClaimUpdateD
   const [open, setOpen] = useState(false);
   const [backportEmailTransport, setBackportEmailTransport] = useState(false);
 
+  const [backportLimits, setBackportLimits] = useState(false);
+
   const { mutateAsync: updateClaim, isPending } = trpc.admin.claims.update.useMutation({
     onSuccess: () => {
       toast({
@@ -70,6 +72,7 @@ export const ClaimUpdateDialog = ({ claim, trigger, licenseFlags }: ClaimUpdateD
               id: claim.id,
               data,
               backportEmailTransport,
+              backportLimits,
             })
           }
           licenseFlags={licenseFlags}
@@ -83,6 +86,17 @@ export const ClaimUpdateDialog = ({ claim, trigger, licenseFlags }: ClaimUpdateD
                 />
                 <label htmlFor="backport-email-transport" className="text-muted-foreground text-sm">
                   <Trans>Backport email transport</Trans>
+                </label>
+              </div>
+
+              <div className="flex items-center space-x-2">
+                <Checkbox
+                  id="backport-limits"
+                  checked={backportLimits}
+                  onCheckedChange={(checked) => setBackportLimits(checked === true)}
+                />
+                <label htmlFor="backport-limits" className="text-muted-foreground text-sm">
+                  <Trans>Apply the limits and features to the organisations already on this claim</Trans>
                 </label>
               </div>
 

@@ -2,6 +2,13 @@ import { prisma } from '@documenso/prisma';
 import { DocumentDistributionMethod, RecipientRole, SendStatus, SigningStatus } from '@prisma/client';
 
 import { resolveNextReminderAt, ZEnvelopeReminderSettings } from '../../constants/envelope-reminder';
+import { teamHasPlanFeature } from '../plans/assert-plan';
+
+const envelopeCanSendReminders = async (envelopeId: string) => {
+  const envelope = await prisma.envelope.findFirst({ where: { id: envelopeId }, select: { teamId: true } });
+
+  return envelope !== null && (await teamHasPlanFeature(envelope.teamId, 'signingReminders'));
+};
 
 /**
  * Compute and store `nextReminderAt` for a single recipient.
@@ -32,6 +39,10 @@ export const updateRecipientNextReminder = async (options: {
     settings = envelope?.documentMeta?.reminderSettings
       ? ZEnvelopeReminderSettings.parse(envelope.documentMeta.reminderSettings)
       : null;
+  }
+
+  if (settings && !(await envelopeCanSendReminders(envelopeId))) {
+    settings = null;
   }
 
   const nextReminderAt = resolveNextReminderAt({
@@ -68,7 +79,7 @@ export const recomputeNextReminderForEnvelope = async (envelopeId: string) => {
   const isEmailDistribution = envelope?.documentMeta?.distributionMethod !== DocumentDistributionMethod.NONE;
 
   const settings =
-    isEmailDistribution && envelope?.documentMeta?.reminderSettings
+    isEmailDistribution && envelope?.documentMeta?.reminderSettings && (await envelopeCanSendReminders(envelopeId))
       ? ZEnvelopeReminderSettings.parse(envelope.documentMeta.reminderSettings)
       : null;
 

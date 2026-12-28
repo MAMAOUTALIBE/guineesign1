@@ -1,3 +1,4 @@
+import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { formatDocumentsPath, formatTemplatesPath } from '@documenso/lib/utils/teams';
 import { trpc } from '@documenso/trpc/react';
 import { Button } from '@documenso/ui/primitives/button';
@@ -19,8 +20,12 @@ import { EnvelopeType } from '@prisma/client';
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
-
+import { match } from 'ts-pattern';
 import { useCurrentTeam } from '~/providers/team';
+import {
+  FAIR_USE_LIMIT_EXCEEDED_ERROR_MESSAGE,
+  TEMPLATE_LIMIT_EXCEEDED_ERROR_MESSAGE,
+} from '~/utils/toast-error-messages';
 
 type EnvelopeDuplicateDialogProps = {
   envelopeId: string;
@@ -77,7 +82,25 @@ export const EnvelopeDuplicateDialog = ({ envelopeId, envelopeType, trigger }: E
         includeFields: includeRecipients && includeFields,
         includeContents,
       });
-    } catch {
+    } catch (err) {
+      const { code } = AppError.parseError(err);
+
+      const limitMessage = match(code)
+        .with('TEMPLATE_LIMIT_EXCEEDED', () => TEMPLATE_LIMIT_EXCEEDED_ERROR_MESSAGE)
+        .with(AppErrorCode.TOO_MANY_REQUESTS, () => FAIR_USE_LIMIT_EXCEEDED_ERROR_MESSAGE)
+        .otherwise(() => null);
+
+      if (limitMessage) {
+        toast({
+          title: t(limitMessage.title),
+          description: t(limitMessage.description),
+          variant: 'destructive',
+          duration: 7500,
+        });
+
+        return;
+      }
+
       toast({
         title: t`Something went wrong`,
         description: isDocument

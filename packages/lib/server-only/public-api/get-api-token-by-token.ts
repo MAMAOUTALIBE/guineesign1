@@ -1,5 +1,6 @@
 import { prisma } from '@documenso/prisma';
 
+import { isPlanFeatureEnabled } from '../../constants/plans';
 import { AppError, AppErrorCode } from '../../errors/app-error';
 import { logger } from '../../utils/logger';
 import { hashString } from '../auth/hash';
@@ -72,6 +73,13 @@ export const getApiTokenByToken = async ({ token, bypassRateLimit = false }: Get
     throw new AppError(AppErrorCode.EXPIRED_CODE, {
       message: 'Expired token',
       statusCode: 401,
+    });
+  }
+
+  if (!isPlanFeatureEnabled(apiToken.team.organisation.organisationClaim.flags, 'allowApi')) {
+    throw new AppError(AppErrorCode.UNAUTHORIZED, {
+      message: 'Your plan does not include the API',
+      statusCode: 403,
     });
   }
 

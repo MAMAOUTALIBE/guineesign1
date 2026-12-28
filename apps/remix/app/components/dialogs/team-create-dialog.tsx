@@ -103,6 +103,16 @@ export const TeamCreateDialog = ({ trigger, onCreated, ...props }: TeamCreateDia
         return;
       }
 
+      if (error.code === AppErrorCode.LIMIT_EXCEEDED) {
+        toast({
+          title: _(msg`Plan limit reached`),
+          description: _(msg`Your plan does not allow more teams. Ask for a higher plan to create another one.`),
+          variant: 'destructive',
+        });
+
+        return;
+      }
+
       if (error.code === 'ADMIN_RULE_BLOCKED') {
         toast({
           title: _(msg`Team creation blocked`),

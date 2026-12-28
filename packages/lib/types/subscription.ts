@@ -78,6 +78,15 @@ export const ZClaimFlagsSchema = z.object({
 
   cscQesSigning: z.boolean().optional(),
 
+  /** GuinéeSign1 plans: more than one template. */
+  unlimitedTemplates: z.boolean().optional(),
+
+  /** GuinéeSign1 plans: API tokens and webhooks. */
+  allowApi: z.boolean().optional(),
+
+  /** GuinéeSign1 plans: show every settings menu, instead of the short list most companies need. */
+  fullSettingsMenu: z.boolean().optional(),
+
   /**
    * Controls whether an organisation is prevented from sending emails.
    *
@@ -87,6 +96,8 @@ export const ZClaimFlagsSchema = z.object({
 });
 
 export type TClaimFlags = z.infer<typeof ZClaimFlagsSchema>;
+
+export type ClaimFlagKey = keyof TClaimFlags;
 
 // When adding keys, update internal documentation with this.
 export const SUBSCRIPTION_CLAIM_FEATURE_FLAGS: Record<
@@ -159,6 +170,18 @@ export const SUBSCRIPTION_CLAIM_FEATURE_FLAGS: Record<
     key: 'cscQesSigning',
     label: 'QES signing',
     isEnterprise: true,
+  },
+  unlimitedTemplates: {
+    key: 'unlimitedTemplates',
+    label: 'Unlimited templates',
+  },
+  allowApi: {
+    key: 'allowApi',
+    label: 'API and webhooks',
+  },
+  fullSettingsMenu: {
+    key: 'fullSettingsMenu',
+    label: 'Full settings menu',
   },
   disableEmails: {
     key: 'disableEmails',

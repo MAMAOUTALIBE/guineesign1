@@ -704,6 +704,14 @@ msgstr "{totalVisibleCount, plural, one {# résultat} other {# résultats}}"
 msgid "{totalVisibleCount, plural, one {≥# result} other {≥# results}}"
 msgstr "{totalVisibleCount, plural, one {≥# résultat} other {≥# résultats}}"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "{used} of {limit}"
+msgstr "{used} sur {limit}"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "{used} used, unlimited"
+msgstr "{used} utilisés, sans limite"
+
 #: packages/lib/utils/document-audit-logs.ts
 msgid "{user} added a content"
 msgstr "{user} a ajouté un contenu"
@@ -1553,6 +1561,14 @@ msgstr "Cette action n'est pas disponible pour ce déclencheur"
 msgid "Actions"
 msgstr "Actions"
 
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Activate the plan"
+msgstr "Activer le forfait"
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Activating a plan replaces the limits and features of this organisation, including the ones changed by hand."
+msgstr "Activer un forfait remplace les limites et les fonctions de cette organisation, y compris celles modifiées à la main."
+
 #: apps/remix/app/components/general/webhook-external-2fa-card.tsx
 #: apps/remix/app/components/tables/organisation-email-domains-table.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains._index.tsx
@@ -2021,6 +2037,10 @@ msgstr "Toutes les signatures insérées seront annulées"
 #: apps/remix/app/components/dialogs/envelopes-bulk-move-dialog.tsx
 msgid "All items must be of the same type."
 msgstr "Tous les éléments doivent être du même type."
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "All menus are shown"
+msgstr "Tous les menus sont affichés"
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "All recipients have signed. The document is being processed and you will receive an email copy shortly."
@@ -2522,6 +2542,7 @@ msgstr "Les requêtes API ont été temporairement suspendues."
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
 #: packages/lib/utils/settings-nav.ts
+#: packages/lib/utils/settings-nav.ts
 msgid "API Tokens"
 msgstr "Tokens API"
 
@@ -2542,13 +2563,17 @@ msgstr "S'applique à"
 msgid "Apply"
 msgstr "Appliquer"
 
+#: apps/remix/app/components/dialogs/claim-update-dialog.tsx
+msgid "Apply the limits and features to the organisations already on this claim"
+msgstr "Appliquer les limites et les fonctions aux organisations qui ont déjà ce forfait"
+
 #: apps/remix/app/components/general/envelope-signing/envelope-signing-csc-status.tsx
 msgid "Applying your signature..."
 msgstr "Application de votre signature..."
 
 #: apps/remix/app/components/general/organisations/organisation-quota-banner.tsx
 msgid "Approaching fair use limit"
-msgstr "Limite d’utilisation équitable bientôt atteinte"
+msgstr "Limite de votre forfait bientôt atteinte"
 
 #: packages/email/templates/organisation-limit-alert.tsx
 #: packages/email/templates/organisation-limit-alert.tsx
@@ -2611,7 +2636,7 @@ msgstr "Êtes-vous sûr de vouloir finaliser le document ? Cette action ne peut 
 
 #: apps/remix/app/components/dialogs/claim-delete-dialog.tsx
 msgid "Are you sure you want to delete the following claim?"
-msgstr "Êtes-vous sûr de vouloir supprimer la réclamation suivante?"
+msgstr "Êtes-vous sûr de vouloir supprimer le forfait suivant ?"
 
 #: apps/remix/app/components/dialogs/email-transport-delete-dialog.tsx
 msgid "Are you sure you want to delete the following transport?"
@@ -2659,6 +2684,14 @@ msgstr "Êtes-vous sûr de vouloir supprimer cette équipe ?"
 #: apps/remix/app/routes/_authenticated+/settings+/security.linked-accounts.tsx
 msgid "Are you sure?"
 msgstr "Êtes-vous sûr ?"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Ask for another plan"
+msgstr "Demander un autre forfait"
+
+#: apps/remix/app/components/general/plan-feature-notice.tsx
+msgid "Ask the person who manages your organisation to choose a higher plan."
+msgstr "Demandez à la personne qui gère votre organisation de choisir un forfait supérieur."
 
 #: apps/remix/app/components/tables/organisation-groups-table.tsx
 msgid "Assigned Teams"
@@ -2784,6 +2817,10 @@ msgstr "Application d'authentification"
 #: apps/remix/app/components/general/envelope-signing/envelope-signing-csc-status.tsx
 msgid "Authorise your signature with your signing provider in the popup window"
 msgstr "Autorisez votre signature auprès de votre fournisseur de signature dans la fenêtre contextuelle"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Automatic reminders"
+msgstr "Rappels automatiques"
 
 #: apps/remix/app/components/general/document-signing/document-signing-auto-sign.tsx
 msgid "Automatically sign fields"
@@ -3043,6 +3080,10 @@ msgstr "En acceptant cette demande, vous accordez à {0} les autorisations suiva
 msgid "By accepting this request, you will be granting <0>{teamName}</0> access to:"
 msgstr "En acceptant cette demande, vous accorderez à <0>{teamName}</0> l'accès à :"
 
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "By default, a company sees a short menu: the team settings appear with its second team, and the connection to other software if its plan includes it."
+msgstr "Par défaut, une entreprise voit un menu court : les paramètres de l'équipe apparaissent avec sa deuxième équipe, et la connexion à d'autres logiciels si son forfait la comprend."
+
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
 msgid "By deleting this document, the following will occur:"
 msgstr "En supprimant ce document, les éléments suivants se produiront :"
@@ -3139,6 +3180,7 @@ msgstr "Vous ne trouvez pas quelqu’un ?"
 #: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
 #: apps/remix/app/components/dialogs/organisation-member-update-dialog.tsx
 #: apps/remix/app/components/dialogs/passkey-create-dialog.tsx
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
 #: apps/remix/app/components/dialogs/public-profile-template-manage-dialog.tsx
 #: apps/remix/app/components/dialogs/session-logout-all-dialog.tsx
 #: apps/remix/app/components/dialogs/sign-field-email-dialog.tsx
@@ -3293,6 +3335,11 @@ msgstr "Modifier le type de champ"
 msgid "Change language"
 msgstr "Changer de langue"
 
+#. placeholder {0}: organisation.name
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Change of plan for {0}"
+msgstr "Changement de forfait pour {0}"
+
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-field-action-buttons.tsx
 msgid "Change Recipient"
 msgstr "Modifier le destinataire"
@@ -3367,6 +3414,14 @@ msgstr "Passer à la caisse"
 msgid "Chinese"
 msgstr "Chinois"
 
+#: apps/remix/app/components/general/plan-feature-notice.tsx
+msgid "Choose a higher plan to use this feature."
+msgstr "Choisissez un forfait supérieur pour utiliser cette fonction."
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Choose a plan"
+msgstr "Choisir un forfait"
+
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 msgid "Choose an existing recipient from below to continue"
 msgstr "Choisissez un destinataire existant ci-dessous pour continuer"
@@ -3413,7 +3468,7 @@ msgstr "Revendiquer le compte"
 
 #: packages/lib/utils/settings-nav.ts
 msgid "Claims"
-msgstr "Réclamations"
+msgstr "Forfaits"
 
 #: apps/remix/app/components/general/filter-pill.tsx
 msgid "Clear"
@@ -3757,9 +3812,17 @@ msgstr "Confirmer l'email"
 msgid "Confirmation email sent"
 msgstr "Email de confirmation envoyé"
 
+#: packages/lib/utils/settings-nav.ts
+msgid "Connect other software"
+msgstr "Connexion à d'autres logiciels"
+
 #: apps/remix/app/routes/embed+/auth+/popup.tsx
 msgid "Connecting to the embed..."
 msgstr "Connexion à l'intégration..."
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Connection to other software (API and webhooks)"
+msgstr "Connexion à d’autres logiciels (API et webhooks)"
 
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "Consent to Electronic Transactions"
@@ -4110,11 +4173,11 @@ msgstr "Créer comme en attente"
 
 #: apps/remix/app/components/dialogs/claim-create-dialog.tsx
 msgid "Create claim"
-msgstr "Créer une réclamation"
+msgstr "Créer un forfait"
 
 #: apps/remix/app/components/dialogs/claim-create-dialog.tsx
 msgid "Create Claim"
-msgstr "Créer une réclamation"
+msgstr "Créer un forfait"
 
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 msgid "Create Direct Link"
@@ -4210,7 +4273,7 @@ msgstr "Créer un abonnement"
 
 #: apps/remix/app/components/dialogs/claim-create-dialog.tsx
 msgid "Create Subscription Claim"
-msgstr "Créer une réclamation d'abonnement"
+msgstr "Créer un forfait"
 
 #: apps/remix/app/components/dialogs/team-create-dialog.tsx
 #: apps/remix/app/components/dialogs/team-create-dialog.tsx
@@ -4334,6 +4397,10 @@ msgstr "Mot de passe actuel"
 msgid "Current password is incorrect."
 msgstr "Le mot de passe actuel est incorrect."
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Current plan"
+msgstr "Forfait actuel"
+
 #: apps/remix/app/components/dialogs/template-bulk-send-dialog.tsx
 msgid "Current recipients:"
 msgstr "Destinataires actuels :"
@@ -4354,6 +4421,10 @@ msgstr "Actuellement, la personnalisation de la marque ne peut être configurée
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.email-domains._index.tsx
 msgid "Currently email domains can only be configured for Platform and above plans."
 msgstr "Actuellement, les domaines de messagerie ne peuvent être configurés que pour les abonnements Platform et supérieurs."
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Custom"
+msgstr "Personnalisé"
 
 #. placeholder {0}: (field.value.size / (1024 * 1024)).toFixed(2)
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
@@ -4733,7 +4804,7 @@ msgstr "Supprimer la clé d'accès"
 
 #: apps/remix/app/components/dialogs/claim-delete-dialog.tsx
 msgid "Delete Subscription Claim"
-msgstr "Supprimer la réclamation d'abonnement"
+msgstr "Supprimer le forfait"
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.general.tsx
 msgid "Delete team"
@@ -5172,7 +5243,7 @@ msgstr "Création de document"
 
 #: apps/remix/app/components/general/organisations/organisation-quota-banner.tsx
 msgid "Document creation has been temporarily paused"
-msgstr "La création de documents a été temporairement suspendue."
+msgstr "Vous ne pouvez plus créer de document ce mois-ci. Les documents déjà envoyés peuvent toujours être signés."
 
 #: apps/remix/app/components/dialogs/admin-document-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
@@ -5427,7 +5498,7 @@ msgstr "Document importé"
 
 #: apps/remix/app/components/general/organisations/organisation-quota-banner.tsx
 msgid "Document usage is approaching fair use limits"
-msgstr "L’utilisation des documents approche des limites d’utilisation équitable."
+msgstr "Vous approchez du nombre de documents prévu ce mois-ci."
 
 #: packages/lib/utils/document-audit-logs.ts
 msgctxt "Audit log format"
@@ -5522,6 +5593,10 @@ msgstr "Documents créés à partir de modèles"
 #: apps/remix/app/components/general/analytics/analytics-status-breakdown-card.tsx
 msgid "Documents created in this period"
 msgstr "Documents créés sur cette période"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Documents created this month"
+msgstr "Documents créés ce mois-ci"
 
 #: apps/remix/app/components/dialogs/envelopes-bulk-delete-dialog.tsx
 msgid "Documents deleted"
@@ -6355,7 +6430,7 @@ msgstr "Saisissez une fenêtre, ex. : 5m"
 
 #: apps/remix/app/components/forms/subscription-claim-form.tsx
 msgid "Enter claim name"
-msgstr "Entrez le nom de la réclamation"
+msgstr "Entrez le nom du forfait"
 
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Enter custom document name"
@@ -6786,7 +6861,7 @@ msgstr "Échec de la création du dossier"
 
 #: apps/remix/app/components/dialogs/claim-create-dialog.tsx
 msgid "Failed to create subscription claim."
-msgstr "Échec de la création de la réclamation d'abonnement."
+msgstr "Le forfait n'a pas pu être créé."
 
 #: apps/remix/app/components/forms/support-ticket-form.tsx
 msgid "Failed to create support ticket"
@@ -6802,7 +6877,7 @@ msgstr "Échec de la suppression du dossier"
 
 #: apps/remix/app/components/dialogs/claim-delete-dialog.tsx
 msgid "Failed to delete subscription claim."
-msgstr "Échec de la suppression de la réclamation d'abonnement."
+msgstr "Le forfait n'a pas pu être supprimé."
 
 #: apps/remix/app/components/dialogs/email-transport-delete-dialog.tsx
 msgid "Failed to delete transport."
@@ -6894,7 +6969,7 @@ msgstr "Échec de la mise à jour du destinataire"
 
 #: apps/remix/app/components/dialogs/claim-update-dialog.tsx
 msgid "Failed to update subscription claim."
-msgstr "Échec de la mise à jour de la réclamation d'abonnement."
+msgstr "Le forfait n'a pas pu être modifié."
 
 #: apps/remix/app/routes/embed+/v1+/authoring+/template.edit.$id.tsx
 msgid "Failed to update template"
@@ -6915,7 +6990,7 @@ msgstr "Échoués : {failedCount}"
 #: apps/remix/app/components/general/organisations/organisation-quota-banner.tsx
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "Fair use limit exceeded"
-msgstr "Limite d'utilisation équitable dépassée"
+msgstr "Limite de votre forfait atteinte"
 
 #: apps/remix/app/components/forms/subscription-claim-form.tsx
 #: apps/remix/app/components/tables/admin-claims-table.tsx
@@ -6924,6 +6999,7 @@ msgid "Feature Flags"
 msgstr "Drapeaux de fonctionnalités"
 
 #: apps/remix/app/components/general/admin-license-card.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
 msgid "Features"
 msgstr "Fonctionnalités"
 
@@ -7039,7 +7115,7 @@ msgstr "Renseignez les détails pour créer un nouveau transport d’email."
 
 #: apps/remix/app/components/dialogs/claim-create-dialog.tsx
 msgid "Fill in the details to create a new subscription claim."
-msgstr "Remplissez les détails pour créer une nouvelle réclamation d'abonnement."
+msgstr "Remplissez les détails du nouveau forfait."
 
 #: apps/remix/app/components/forms/editor/editor-content-shape-form.tsx
 msgid "Fill Opacity"
@@ -7150,7 +7226,7 @@ msgstr "Pour chaque destinataire, fournissez son e-mail (obligatoire) et son nom
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "For example, if the claim has a new flag \"FLAG_1\" set to true, then this organisation will get that flag added."
-msgstr "Par exemple, si la réclamation a un nouveau drapeau \"FLAG_1\" réglé sur vrai, alors cette organisation obtiendra ce drapeau ajouté."
+msgstr "Par exemple, si une fonction « FLAG_1 » est ajoutée au forfait, cette organisation la reçoit aussi."
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Foreground"
@@ -7802,6 +7878,10 @@ msgstr "Inclure les journaux d'audit dans le document"
 msgid "Include the Signing Certificate in the Document"
 msgstr "Includez le certificat de signature dans le document"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Included"
+msgstr "Inclus"
+
 #: apps/remix/app/components/general/billing-plans.tsx
 msgid "Includes:"
 msgstr "Comprend a0:"
@@ -7846,7 +7926,7 @@ msgstr "Hérité"
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "Inherited subscription claim"
-msgstr "Réclamation d'abonnement héritée"
+msgstr "Forfait d'origine"
 
 #: apps/remix/app/components/dialogs/ai-field-detection-dialog.tsx
 #: apps/remix/app/components/dialogs/sign-field-initials-dialog.tsx
@@ -7874,6 +7954,12 @@ msgstr "Inséré"
 #: packages/lib/utils/settings-nav.ts
 msgid "Insights"
 msgstr "Analyses"
+
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+msgid "Install the plans"
+msgstr "Installer les forfaits"
 
 #: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
 msgid "Instance Stats"
@@ -8064,6 +8150,10 @@ msgstr "est vrai"
 msgid "Issuer URL"
 msgstr "URL de l'émetteur"
 
+#: apps/remix/app/components/dialogs/organisation-delete-dialog.tsx
+msgid "It created documents this month on the free plan. You can delete it next month."
+msgstr "Elle a créé des documents ce mois-ci avec le forfait gratuit. Vous pourrez la supprimer le mois prochain."
+
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "It is crucial to keep your contact information, especially your email address, up to date with us. Please notify us immediately of any changes to ensure that you continue to receive all necessary communications."
 msgstr "Il est crucial de maintenir vos coordonnées, en particulier votre adresse e-mail, à jour avec nous. Veuillez nous informer immédiatement de tout changement pour vous assurer que vous continuez à recevoir toutes les communications nécessaires."
@@ -8108,6 +8198,10 @@ msgstr "Ce n'est pas encore votre tour de signer"
 #: packages/lib/constants/i18n.ts
 msgid "Italian"
 msgstr "Italien"
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Its limits and features now apply to this organisation."
+msgstr "Ses limites et ses fonctions s’appliquent maintenant à cette organisation."
 
 #: packages/lib/constants/i18n.ts
 msgid "Japanese"
@@ -8500,7 +8594,7 @@ msgstr "Gérez toutes les organisations avec lesquelles vous êtes actuellement 
 
 #: apps/remix/app/routes/_authenticated+/admin+/claims.tsx
 msgid "Manage all subscription claims"
-msgstr "Gérer toutes les réclamations d'abonnement"
+msgstr "Gérer tous les forfaits"
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates.$id._index.tsx
 msgid "Manage and view template"
@@ -8768,6 +8862,7 @@ msgstr "Membre depuis"
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.groups.$id.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/analytics._index.tsx
 #: packages/lib/utils/settings-nav.ts
 #: packages/lib/utils/settings-nav.ts
@@ -8840,7 +8935,7 @@ msgstr "Modifiez les détails du transport d’email."
 
 #: apps/remix/app/components/dialogs/claim-update-dialog.tsx
 msgid "Modify the details of the subscription claim."
-msgstr "Modifier les détails de la réclamation d'abonnement."
+msgstr "Modifier les détails du forfait."
 
 #: packages/lib/constants/admin-rules-translations.ts
 msgid "Monitor"
@@ -9422,6 +9517,14 @@ msgstr "Non trouvé"
 #: apps/remix/app/routes/embed+/_v0+/_layout.tsx
 msgid "Not Found"
 msgstr "Introuvable"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Not included"
+msgstr "Non inclus"
+
+#: apps/remix/app/components/general/plan-feature-notice.tsx
+msgid "Not included in your plan"
+msgstr "Non inclus dans votre forfait"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Not set"
@@ -10218,6 +10321,29 @@ msgstr "Placez et configurez les champs de formulaire dans le document"
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/text-field.tsx
 msgid "Placeholder"
 msgstr "Espace réservé"
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+#: packages/lib/utils/settings-nav.ts
+msgid "Plan"
+msgstr "Forfait"
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Plan activated"
+msgstr "Forfait activé"
+
+#: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
+#: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
+#: apps/remix/app/components/dialogs/team-create-dialog.tsx
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "Plan limit reached"
+msgstr "Limite de votre forfait atteinte"
+
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+msgid "Plans installed"
+msgstr "Forfaits installés"
 
 #: apps/remix/app/components/forms/subscription-claim-form.tsx
 msgid "Plans without a transport use the system default mailer."
@@ -11704,6 +11830,10 @@ msgstr "Sauvegarder le modèle"
 msgid "Seal job triggered"
 msgstr "Tâche de scellage déclenchée"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Sealed document and proof of signature"
+msgstr "Document scellé et preuve de signature"
+
 #: apps/remix/app/routes/_authenticated+/admin+/documents.$id.tsx
 msgid "Sealing job started"
 msgstr "Le travail d'étanchéité a commencé"
@@ -11735,7 +11865,7 @@ msgstr "Rechercher et gérer tous les utilisateurs"
 
 #: apps/remix/app/routes/_authenticated+/admin+/claims.tsx
 msgid "Search by claim ID or name"
-msgstr "Recherche par ID de réclamation ou nom"
+msgstr "Rechercher un forfait par nom ou identifiant"
 
 #: apps/remix/app/components/tables/admin-tags-table.tsx
 msgid "Search by description, user or organisation"
@@ -11876,6 +12006,10 @@ msgstr "Activité de sécurité"
 #: apps/remix/app/components/general/admin-license-status-banner.tsx
 msgid "See Documentation"
 msgstr "Voir la documentation"
+
+#: apps/remix/app/components/general/plan-feature-notice.tsx
+msgid "See my plan"
+msgstr "Voir mon forfait"
 
 #: apps/remix/app/routes/_authenticated+/admin+/documents.$id.tsx
 msgid "See the background jobs tab for the status"
@@ -12234,6 +12368,10 @@ msgstr "Expéditeur signalé"
 msgid "Sending blocked"
 msgstr "Envoi bloqué"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Sending by email and WhatsApp"
+msgstr "Envoi par e-mail et WhatsApp"
+
 #: apps/remix/app/components/general/settings-upsell/email-domains-upsell.tsx
 msgid "Sending from app.documenso.com"
 msgstr "Envoi depuis app.documenso.com"
@@ -12358,6 +12496,10 @@ msgstr "Partager le lien"
 msgid "Share your signing experience!"
 msgstr "Partagez votre expérience de signature !"
 
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Short menu restored"
+msgstr "Menu court rétabli"
+
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.public-profile.tsx
 msgid "Show"
@@ -12372,6 +12514,10 @@ msgstr "Afficher les paramètres avancés"
 #: apps/remix/app/components/general/analytics/analytics-activity-table-card.tsx
 msgid "Show all"
 msgstr "Tout afficher"
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Show all settings menus"
+msgstr "Afficher tous les menus de paramètres"
 
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer-toolbar.tsx
 msgid "Show contents"
@@ -13130,19 +13276,19 @@ msgstr "Abonnement"
 
 #: apps/remix/app/components/dialogs/claim-create-dialog.tsx
 msgid "Subscription claim created successfully."
-msgstr "La réclamation d'abonnement a été créée avec succès."
+msgstr "Le forfait a été créé."
 
 #: apps/remix/app/components/dialogs/claim-delete-dialog.tsx
 msgid "Subscription claim deleted successfully."
-msgstr "La réclamation d'abonnement a été supprimée avec succès."
+msgstr "Le forfait a été supprimé."
 
 #: apps/remix/app/components/dialogs/claim-update-dialog.tsx
 msgid "Subscription claim updated successfully."
-msgstr "La réclamation d'abonnement a été mise à jour avec succès."
+msgstr "Le forfait a été modifié."
 
 #: apps/remix/app/routes/_authenticated+/admin+/claims.tsx
 msgid "Subscription Claims"
-msgstr "Réclamations d'abonnement"
+msgstr "Forfaits"
 
 #: apps/remix/app/components/general/organisations/organisation-billing-banner.tsx
 msgid "Subscription invalid"
@@ -13506,6 +13652,7 @@ msgstr "URL de l'équipe"
 #: apps/remix/app/components/tables/organisation-insights-table.tsx
 #: apps/remix/app/routes/_authenticated+/dashboard.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.analytics._index.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.teams.tsx
 #: packages/lib/utils/settings-nav.ts
 msgid "Teams"
@@ -13628,6 +13775,7 @@ msgstr "Utilisation des modèles"
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/app-nav-desktop.tsx
 #: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.public-profile.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates._index.tsx
@@ -13803,6 +13951,10 @@ msgstr "Les méthodes d'authentification requises pour que les destinataires sig
 msgid "The authentication methods required for recipients to view the document."
 msgstr "Les méthodes d'authentification requises pour que les destinataires consultent le document."
 
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "The company sees the change when it reloads the page."
+msgstr "L'entreprise voit le changement quand elle recharge la page."
+
 #: apps/remix/app/components/general/admin-site-banner-section.tsx
 msgid "The content to show in the banner, HTML is allowed"
 msgstr "Le contenu à afficher dans la bannière, le HTML est autorisé"
@@ -13955,6 +14107,10 @@ msgstr "Le document que vous recherchez a peut-être été supprimé, renommé o
 msgid "The document's name"
 msgstr "Le nom du document"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "The documents already sent can always be signed and downloaded, even when the limit is reached. A deleted document still counts for the month."
+msgstr "Les documents déjà envoyés peuvent toujours être signés et téléchargés, même quand la limite est atteinte. Un document supprimé compte quand même pour le mois."
+
 #: apps/remix/app/components/dialogs/envelopes-bulk-cancel-dialog.tsx
 msgid "The documents will remain in your dashboard marked as Cancelled"
 msgstr "Les documents resteront dans votre tableau de bord avec le statut Annulé"
@@ -14050,6 +14206,10 @@ msgstr "L'image doit faire moins de 5 Mo."
 msgid "The license key has been copied to your clipboard"
 msgstr "La clé de licence a été copiée dans votre presse-papiers"
 
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "The menu could not be changed"
+msgstr "Le menu n'a pas pu être modifié"
+
 #. placeholder {0}: form.watch('name')
 #. placeholder {1}: form.watch('email')
 #: apps/remix/app/components/dialogs/assistant-confirmation-dialog.tsx
@@ -14097,6 +14257,18 @@ msgstr "La page que vous recherchez a été déplacée, supprimée, renommée ou
 #: apps/remix/app/components/dialogs/organisation-email-create-dialog.tsx
 msgid "The part before the @ symbol (e.g., \"support\" for support@{0})"
 msgstr "La partie avant le symbole @ (par exemple, \"support\" pour support@{0})"
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "The plan could not be activated"
+msgstr "Le forfait n’a pas pu être activé"
+
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+msgid "The plans could not be installed"
+msgstr "Les forfaits n’ont pas pu être installés"
+
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+msgid "The plans Gratuit, Pro, Entreprise and Institution replace four existing claims. The organisations on the free claim get the limits of Gratuit straight away. The ones owned by an administrator get Institution, which has no limits."
+msgstr "Les forfaits Gratuit, Pro, Entreprise et Institution remplacent quatre offres existantes. Les organisations gratuites reçoivent tout de suite les limites du forfait Gratuit. Celles d’un administrateur reçoivent le forfait Institution, sans limites."
 
 #: apps/remix/app/components/forms/editor/editor-field-checkbox-form.tsx
 msgid "The preselected values will be ignored unless they meet the validation criteria."
@@ -14465,7 +14637,7 @@ msgstr "Cette modification est bloquée. Contactez le support si vous pensez qu'
 
 #: apps/remix/app/components/dialogs/claim-delete-dialog.tsx
 msgid "This claim is locked and cannot be deleted."
-msgstr "Cette réclamation est verrouillée et ne peut pas être supprimée."
+msgstr "Ce forfait est verrouillé et ne peut pas être supprimé."
 
 #: apps/remix/app/components/general/analytics/analytics-query-error.tsx
 msgid "This data could not be loaded."
@@ -14718,7 +14890,7 @@ msgstr "Voici comment le document atteindra les destinataires une fois qu'il ser
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "This is the claim that this organisation was initially created with. Any feature flag changes to this claim will be backported into this organisation."
-msgstr "Il s'agit de la réclamation avec laquelle cette organisation a initialement été créée. Tout changement de drapeau de fonctionnalité à cette revendication sera rétroporté dans cette organisation."
+msgstr "C'est le forfait dont cette organisation a reçu les droits. Les fonctions ajoutées à ce forfait sont aussi ajoutées à cette organisation."
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "This is the required scopes you must set in your provider's settings"
@@ -14751,6 +14923,10 @@ msgstr "Ce membre est hérité d’un groupe et ne peut pas être retiré direct
 #: apps/remix/app/components/dialogs/sign-field-number-dialog.tsx
 msgid "This number could be read in more than one way. Please write it without a thousands separator."
 msgstr "Ce nombre peut être lu de plusieurs façons. Écrivez-le sans séparateur de milliers."
+
+#: apps/remix/app/components/dialogs/organisation-delete-dialog.tsx
+msgid "This organisation cannot be deleted yet"
+msgstr "Cette organisation ne peut pas encore être supprimée"
 
 #: apps/remix/app/components/general/admin-tags-section.tsx
 msgid "This organisation has no tags."
@@ -14876,7 +15052,7 @@ msgstr "Cela déplacera l’abonnement de \"{sourceOrganisationName}\" vers \"{0
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "This will ONLY backport feature flags which are set to true, anything disabled in the initial claim will not be backported"
-msgstr "Cela ne fera que rétroporter les drapeaux de fonctionnalité qui sont activés, tout ce qui est désactivé dans la réclamation initiale ne sera pas rétroporté"
+msgstr "Seules les fonctions activées sont ajoutées. Une fonction désactivée dans le forfait n'est pas retirée à l'organisation."
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.email-domains.$id.tsx
 msgid "This will remove all emails associated with this email domain"
@@ -15217,6 +15393,12 @@ msgstr "Essayez une période plus longue."
 msgid "Try again"
 msgstr "Réessayer"
 
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Try again in a moment."
+msgstr "Réessayez dans un instant."
+
 #: apps/remix/app/components/dialogs/ai-features-enable-dialog.tsx
 msgid "Turn on AI detection to automatically find recipients and fields in your documents. AI providers do not retain your data for training."
 msgstr "Activez la détection par IA pour trouver automatiquement les destinataires et les champs dans vos documents. Les fournisseurs d’IA ne conservent pas vos données pour l’apprentissage."
@@ -15523,7 +15705,7 @@ msgstr "Mettre à jour la liste de blocage"
 
 #: apps/remix/app/components/dialogs/claim-update-dialog.tsx
 msgid "Update Claim"
-msgstr "Mettre à jour la réclamation"
+msgstr "Modifier le forfait"
 
 #: apps/remix/app/components/general/billing-plans.tsx
 msgid "Update current organisation"
@@ -15575,7 +15757,7 @@ msgstr "Mettre à jour le rôle"
 
 #: apps/remix/app/components/dialogs/claim-update-dialog.tsx
 msgid "Update Subscription Claim"
-msgstr "Mettre à jour la réclamation d'abonnement"
+msgstr "Modifier le forfait"
 
 #: apps/remix/app/components/dialogs/team-email-update-dialog.tsx
 #: apps/remix/app/components/dialogs/team-email-update-dialog.tsx
@@ -15783,6 +15965,10 @@ msgstr "Importation de l'image"
 msgid "URL"
 msgstr "URL"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Usage"
+msgstr "Utilisation"
+
 #: apps/remix/app/components/general/analytics/analytics-page-header.tsx
 msgid "Usage overview for {name} · {rangeLabel}"
 msgstr "Aperçu de l'utilisation pour {name} · {rangeLabel}"
@@ -15847,7 +16033,7 @@ msgstr "Utilisez votre clé d'accès pour l'authentification"
 
 #: apps/remix/app/components/tables/admin-email-transports-table.tsx
 msgid "Used by claims"
-msgstr "Utilisé par les réclamations"
+msgstr "Utilisé par les forfaits"
 
 #: apps/remix/app/components/tables/admin-document-logs-table.tsx
 #: apps/remix/app/components/tables/admin-rule-matches-table.tsx
@@ -16795,6 +16981,7 @@ msgstr "URL du webhook"
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
 #: packages/lib/utils/settings-nav.ts
+#: packages/lib/utils/settings-nav.ts
 msgid "Webhooks"
 msgstr "Webhooks"
 
@@ -16843,6 +17030,10 @@ msgstr "Ce contre quoi cette règle protège"
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 msgid "What you can do with teams:"
 msgstr "Ce que vous pouvez faire avec les équipes :"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "What your plan includes and what you used this month."
+msgstr "Ce que votre forfait comprend et ce que vous avez utilisé ce mois-ci."
 
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 #: apps/remix/app/components/general/document/document-whatsapp-button.tsx
@@ -16970,6 +17161,10 @@ msgstr "Vous avez ajouté un champ"
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You added a recipient"
 msgstr "Vous avez ajouté un destinataire"
+
+#: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
+msgid "You already have a free organisation. Ask for a higher plan to create another one."
+msgstr "Vous avez déjà une organisation gratuite. Demandez un forfait supérieur pour en créer une autre."
 
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You approved the document"
@@ -17791,7 +17986,7 @@ msgstr "Vous serez redirigé pour vous connecter, puis ramené ici."
 
 #: apps/remix/app/components/dialogs/admin-organisation-create-dialog.tsx
 msgid "You will need to configure any claims or subscription after creating this organisation"
-msgstr "Vous devrez configurer toutes les réclamations ou abonnements après avoir créé cette organisation"
+msgstr "Vous devrez choisir le forfait de cette organisation après l'avoir créée"
 
 #: apps/remix/app/components/forms/2fa/enable-authenticator-app-dialog.tsx
 msgid "You will now be required to enter a code from your authenticator app when signing in."
@@ -18056,6 +18251,10 @@ msgstr "Votre enveloppe a été renvoyée avec succès."
 msgid "Your GuinéeSign1 account has been disabled"
 msgstr "Votre compte GuinéeSign1 a été désactivé"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Your logo"
+msgstr "Votre logo"
+
 #: apps/remix/app/components/general/settings-upsell/branding-upsell.tsx
 msgid "Your logo on signing pages and emails"
 msgstr "Votre logo sur les pages de signature et les e-mails"
@@ -18092,23 +18291,23 @@ msgstr "Votre organisation a été mise à jour avec succès."
 
 #: apps/remix/app/components/general/organisations/organisation-quota-banner.tsx
 msgid "Your organisation has exceeded a fair use limit"
-msgstr "Votre organisation a dépassé une limite d’utilisation équitable."
+msgstr "Votre organisation a atteint une limite de son forfait"
 
 #: apps/remix/app/components/general/organisations/organisation-quota-banner.tsx
 msgid "Your organisation has exceeded a fair use limit. Please contact <0>support</0> to review your plan's limits."
-msgstr "Votre organisation a dépassé une limite d’utilisation équitable. Veuillez contacter l’<0>assistance</0> pour revoir les limites de votre abonnement."
+msgstr "Votre organisation a atteint une limite de son forfait. Contactez l’<0>assistance</0> pour choisir un forfait supérieur."
 
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "Your organisation has reached its plan's fair use limit. Please contact your organisation administrator or support to continue."
-msgstr "Votre organisation a atteint la limite d’utilisation équitable de son abonnement. Veuillez contacter l’administrateur de votre organisation ou l’assistance pour continuer."
+msgstr "Votre organisation a atteint la limite de son forfait. Contactez l’administrateur de votre organisation ou l’assistance pour continuer."
 
 #: apps/remix/app/components/general/organisations/organisation-quota-banner.tsx
 msgid "Your organisation is approaching a fair use limit"
-msgstr "Votre organisation approche de sa limite d’utilisation équitable."
+msgstr "Votre organisation approche d’une limite de son forfait"
 
 #: apps/remix/app/components/general/organisations/organisation-quota-banner.tsx
 msgid "Your organisation is approaching a fair use limit. If you expect to need higher limits, please contact <0>support</0> to review your plan's limits."
-msgstr "Votre organisation approche de sa limite d’utilisation équitable. Si vous pensez avoir besoin de limites plus élevées, veuillez contacter le <0>support</0> pour revoir les limites de votre offre."
+msgstr "Votre organisation approche d’une limite de son forfait. Si vous avez besoin de plus, contactez l’<0>assistance</0> pour choisir un forfait supérieur."
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "Your organisation is generating API requests faster than normal, so some requests are being temporarily throttled."
@@ -18159,6 +18358,18 @@ msgstr "Votre mot de passe vient d'être modifié depuis les paramètres de séc
 #: apps/remix/app/components/general/organisations/organisation-billing-banner.tsx
 msgid "Your payment is overdue. Please settle the payment to avoid any service disruptions."
 msgstr "Votre paiement est en retard. Veuillez régler le paiement pour éviter toute interruption de service."
+
+#: apps/remix/app/components/dialogs/team-create-dialog.tsx
+msgid "Your plan does not allow more teams. Ask for a higher plan to create another one."
+msgstr "Votre forfait ne permet pas d’autres équipes. Demandez un forfait supérieur pour en créer une."
+
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "Your plan does not allow more templates. Delete one, or ask for a higher plan."
+msgstr "Votre forfait ne permet pas d’autres modèles. Supprimez-en un ou demandez un forfait supérieur."
+
+#: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
+msgid "Your plan does not allow this many members. Pending invitations count too."
+msgstr "Votre forfait ne permet pas autant de membres. Les invitations en attente comptent aussi."
 
 #: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
 msgid "Your plan does not support inviting members. Please upgrade or your plan or contact sales at <0>{SUPPORT_EMAIL}</0> if you would like to discuss your options."

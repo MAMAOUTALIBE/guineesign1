@@ -3,6 +3,7 @@ import { ORGANISATION_MEMBER_ROLE_PERMISSIONS_MAP } from '@documenso/lib/constan
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { buildBrandingLogoData } from '@documenso/lib/server-only/branding/store-branding-logo';
 import { getOrganisationClaim } from '@documenso/lib/server-only/organisation/get-organisation-claims';
+import { assertOrganisationPlanFeature } from '@documenso/lib/server-only/plans/assert-plan';
 import { buildOrganisationWhereQuery } from '@documenso/lib/utils/organisations';
 import { prisma } from '@documenso/prisma';
 
@@ -50,6 +51,10 @@ export const updateOrganisationBrandingLogoRoute = authenticatedProcedure
           message: 'Your plan does not allow custom branding.',
         });
       }
+    }
+
+    if (brandingLogo) {
+      await assertOrganisationPlanFeature(organisationId, 'allowCustomBranding');
     }
 
     const brandingLogoValue = brandingLogo ? await buildBrandingLogoData(brandingLogo) : '';

@@ -21,6 +21,9 @@ const BACKPORT_SUBSCRIPTION_CLAIM_JOB_DEFINITION_SCHEMA = z.object({
     hipaa: z.literal(true).optional(),
     signingReminders: z.literal(true).optional(),
     cscQesSigning: z.literal(true).optional(),
+    unlimitedTemplates: z.literal(true).optional(),
+    allowApi: z.literal(true).optional(),
+    fullSettingsMenu: z.literal(true).optional(),
     // Do NOT backport disableEmails.
     // Todo: Envelopes - Do we need to check?
     // authenticationPortal & emailDomains missing here.

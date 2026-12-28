@@ -1,7 +1,8 @@
 import { useSession } from '@documenso/lib/client-only/providers/session';
 import { EXTENDED_TEAM_MEMBER_ROLE_MAP } from '@documenso/lib/constants/teams-translations';
 import { formatAvatarUrl } from '@documenso/lib/utils/avatars';
-import { getSettingsNavGroups } from '@documenso/lib/utils/settings-nav';
+import { isAdmin } from '@documenso/lib/utils/is-admin';
+import { getSettingsMenu, getSettingsNavGroups } from '@documenso/lib/utils/settings-nav';
 import { computeSwitcherContinuityPath } from '@documenso/lib/utils/settings-switcher';
 import { canExecuteTeamAction } from '@documenso/lib/utils/teams';
 import { cn } from '@documenso/ui/lib/utils';
@@ -23,7 +24,7 @@ export type SettingsTeamSwitcherProps = {
 
 export const SettingsTeamSwitcher = ({ currentOrgUrl, currentTeamUrl }: SettingsTeamSwitcherProps) => {
   const { t } = useLingui();
-  const { organisations } = useSession();
+  const { user, organisations } = useSession();
   const { pathname } = useLocation();
 
   const navigate = useNavigate();
@@ -66,6 +67,11 @@ export const SettingsTeamSwitcher = ({ currentOrgUrl, currentTeamUrl }: Settings
       },
       team: { url: destinationTeam.url, currentTeamRole: destinationTeam.currentTeamRole },
       hasManageableBillingOrgs: false,
+      menu: getSettingsMenu({
+        flags: currentOrg.organisationClaim.flags,
+        teamCount: currentOrg.teams.length,
+        isAdmin: isAdmin(user),
+      }),
     }).team;
 
     if (!destinationGroup) {

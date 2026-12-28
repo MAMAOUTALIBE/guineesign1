@@ -11,11 +11,11 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Loader } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
-
 import {
   BrandingPreferencesForm,
   type TBrandingPreferencesFormSchema,
 } from '~/components/forms/branding-preferences-form';
+import { PlanFeatureNotice, useHasPlanFeature } from '~/components/general/plan-feature-notice';
 import { SettingsHeader } from '~/components/general/settings-header';
 import { BrandingUpsell } from '~/components/general/settings-upsell/branding-upsell';
 import { useOptionalCurrentTeam } from '~/providers/team';
@@ -28,6 +28,7 @@ export function meta() {
 export default function OrganisationSettingsBrandingPage() {
   const organisation = useCurrentOrganisation();
   const team = useOptionalCurrentTeam();
+  const hasBranding = useHasPlanFeature('allowCustomBranding');
 
   const { t } = useLingui();
   const { toast } = useToast();
@@ -133,7 +134,9 @@ export default function OrganisationSettingsBrandingPage() {
         hideDivider={!brandingPreferencesFormEnabled}
       />
 
-      {brandingPreferencesFormEnabled ? (
+      {!hasBranding ? (
+        <PlanFeatureNotice flag="allowCustomBranding" className="mt-8" />
+      ) : brandingPreferencesFormEnabled ? (
         <section>
           <BrandingPreferencesForm
             context="Organisation"

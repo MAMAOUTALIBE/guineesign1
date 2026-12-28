@@ -1,6 +1,7 @@
 import { IS_BILLING_ENABLED } from '@documenso/lib/constants/app';
 import { featureNotIncludedError } from '@documenso/lib/errors/feature-not-included';
 import { createOrganisation } from '@documenso/lib/server-only/organisation/create-organisation';
+import { assertCanCreateFreeOrganisation } from '@documenso/lib/server-only/plans/assert-plan';
 import { getSubscriptionClaim } from '@documenso/lib/server-only/subscription/get-subscription-claim';
 import { INTERNAL_CLAIM_ID } from '@documenso/lib/types/subscription';
 import { OrganisationType } from '@prisma/client';
@@ -24,6 +25,8 @@ export const createOrganisationRoute = authenticatedProcedure
     if (IS_BILLING_ENABLED()) {
       throw featureNotIncludedError('Billing');
     }
+
+    await assertCanCreateFreeOrganisation(user.id);
 
     const freeSubscriptionClaim = await getSubscriptionClaim(INTERNAL_CLAIM_ID.FREE);
 

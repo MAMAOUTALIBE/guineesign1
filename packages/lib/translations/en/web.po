@@ -699,6 +699,14 @@ msgstr "{totalVisibleCount, plural, one {# result} other {# results}}"
 msgid "{totalVisibleCount, plural, one {≥# result} other {≥# results}}"
 msgstr "{totalVisibleCount, plural, one {≥# result} other {≥# results}}"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "{used} of {limit}"
+msgstr "{used} of {limit}"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "{used} used, unlimited"
+msgstr "{used} used, unlimited"
+
 #: packages/lib/utils/document-audit-logs.ts
 msgid "{user} added a content"
 msgstr "{user} added a content"
@@ -1548,6 +1556,14 @@ msgstr "Action is not available for this trigger"
 msgid "Actions"
 msgstr "Actions"
 
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Activate the plan"
+msgstr "Activate the plan"
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Activating a plan replaces the limits and features of this organisation, including the ones changed by hand."
+msgstr "Activating a plan replaces the limits and features of this organisation, including the ones changed by hand."
+
 #: apps/remix/app/components/general/webhook-external-2fa-card.tsx
 #: apps/remix/app/components/tables/organisation-email-domains-table.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains._index.tsx
@@ -2016,6 +2032,10 @@ msgstr "All inserted signatures will be voided"
 #: apps/remix/app/components/dialogs/envelopes-bulk-move-dialog.tsx
 msgid "All items must be of the same type."
 msgstr "All items must be of the same type."
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "All menus are shown"
+msgstr "All menus are shown"
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "All recipients have signed. The document is being processed and you will receive an email copy shortly."
@@ -2517,6 +2537,7 @@ msgstr "API requests have been temporarily paused"
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
 #: packages/lib/utils/settings-nav.ts
+#: packages/lib/utils/settings-nav.ts
 msgid "API Tokens"
 msgstr "API Tokens"
 
@@ -2536,6 +2557,10 @@ msgstr "Applies to"
 #: apps/remix/app/components/general/analytics/analytics-range-picker.tsx
 msgid "Apply"
 msgstr "Apply"
+
+#: apps/remix/app/components/dialogs/claim-update-dialog.tsx
+msgid "Apply the limits and features to the organisations already on this claim"
+msgstr "Apply the limits and features to the organisations already on this claim"
 
 #: apps/remix/app/components/general/envelope-signing/envelope-signing-csc-status.tsx
 msgid "Applying your signature..."
@@ -2654,6 +2679,14 @@ msgstr "Are you sure you wish to delete this team?"
 #: apps/remix/app/routes/_authenticated+/settings+/security.linked-accounts.tsx
 msgid "Are you sure?"
 msgstr "Are you sure?"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Ask for another plan"
+msgstr "Ask for another plan"
+
+#: apps/remix/app/components/general/plan-feature-notice.tsx
+msgid "Ask the person who manages your organisation to choose a higher plan."
+msgstr "Ask the person who manages your organisation to choose a higher plan."
 
 #: apps/remix/app/components/tables/organisation-groups-table.tsx
 msgid "Assigned Teams"
@@ -2779,6 +2812,10 @@ msgstr "Authenticator app"
 #: apps/remix/app/components/general/envelope-signing/envelope-signing-csc-status.tsx
 msgid "Authorise your signature with your signing provider in the popup window"
 msgstr "Authorise your signature with your signing provider in the popup window"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Automatic reminders"
+msgstr "Automatic reminders"
 
 #: apps/remix/app/components/general/document-signing/document-signing-auto-sign.tsx
 msgid "Automatically sign fields"
@@ -3038,6 +3075,10 @@ msgstr "By accepting this request, you grant {0} the following permissions:"
 msgid "By accepting this request, you will be granting <0>{teamName}</0> access to:"
 msgstr "By accepting this request, you will be granting <0>{teamName}</0> access to:"
 
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "By default, a company sees a short menu: the team settings appear with its second team, and the connection to other software if its plan includes it."
+msgstr "By default, a company sees a short menu: the team settings appear with its second team, and the connection to other software if its plan includes it."
+
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
 msgid "By deleting this document, the following will occur:"
 msgstr "By deleting this document, the following will occur:"
@@ -3134,6 +3175,7 @@ msgstr "Can't find someone?"
 #: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
 #: apps/remix/app/components/dialogs/organisation-member-update-dialog.tsx
 #: apps/remix/app/components/dialogs/passkey-create-dialog.tsx
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
 #: apps/remix/app/components/dialogs/public-profile-template-manage-dialog.tsx
 #: apps/remix/app/components/dialogs/session-logout-all-dialog.tsx
 #: apps/remix/app/components/dialogs/sign-field-email-dialog.tsx
@@ -3288,6 +3330,11 @@ msgstr "Change Field Type"
 msgid "Change language"
 msgstr "Change language"
 
+#. placeholder {0}: organisation.name
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Change of plan for {0}"
+msgstr "Change of plan for {0}"
+
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-field-action-buttons.tsx
 msgid "Change Recipient"
 msgstr "Change Recipient"
@@ -3361,6 +3408,14 @@ msgstr "Checkout"
 #: packages/lib/constants/i18n.ts
 msgid "Chinese"
 msgstr "Chinese"
+
+#: apps/remix/app/components/general/plan-feature-notice.tsx
+msgid "Choose a higher plan to use this feature."
+msgstr "Choose a higher plan to use this feature."
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Choose a plan"
+msgstr "Choose a plan"
 
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 msgid "Choose an existing recipient from below to continue"
@@ -3752,9 +3807,17 @@ msgstr "Confirm email"
 msgid "Confirmation email sent"
 msgstr "Confirmation email sent"
 
+#: packages/lib/utils/settings-nav.ts
+msgid "Connect other software"
+msgstr "Connect other software"
+
 #: apps/remix/app/routes/embed+/auth+/popup.tsx
 msgid "Connecting to the embed..."
 msgstr "Connecting to the embed..."
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Connection to other software (API and webhooks)"
+msgstr "Connection to other software (API and webhooks)"
 
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "Consent to Electronic Transactions"
@@ -4329,6 +4392,10 @@ msgstr "Current Password"
 msgid "Current password is incorrect."
 msgstr "Current password is incorrect."
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Current plan"
+msgstr "Current plan"
+
 #: apps/remix/app/components/dialogs/template-bulk-send-dialog.tsx
 msgid "Current recipients:"
 msgstr "Current recipients:"
@@ -4349,6 +4416,10 @@ msgstr "Currently branding can only be configured for Teams and above plans."
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.email-domains._index.tsx
 msgid "Currently email domains can only be configured for Platform and above plans."
 msgstr "Currently email domains can only be configured for Platform and above plans."
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Custom"
+msgstr "Custom"
 
 #. placeholder {0}: (field.value.size / (1024 * 1024)).toFixed(2)
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
@@ -5517,6 +5588,10 @@ msgstr "Documents created from templates"
 #: apps/remix/app/components/general/analytics/analytics-status-breakdown-card.tsx
 msgid "Documents created in this period"
 msgstr "Documents created in this period"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Documents created this month"
+msgstr "Documents created this month"
 
 #: apps/remix/app/components/dialogs/envelopes-bulk-delete-dialog.tsx
 msgid "Documents deleted"
@@ -6919,6 +6994,7 @@ msgid "Feature Flags"
 msgstr "Feature Flags"
 
 #: apps/remix/app/components/general/admin-license-card.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
 msgid "Features"
 msgstr "Features"
 
@@ -7797,6 +7873,10 @@ msgstr "Include the Audit Logs in the Document"
 msgid "Include the Signing Certificate in the Document"
 msgstr "Include the Signing Certificate in the Document"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Included"
+msgstr "Included"
+
 #: apps/remix/app/components/general/billing-plans.tsx
 msgid "Includes:"
 msgstr "Includes:"
@@ -7869,6 +7949,12 @@ msgstr "Inserted"
 #: packages/lib/utils/settings-nav.ts
 msgid "Insights"
 msgstr "Insights"
+
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+msgid "Install the plans"
+msgstr "Install the plans"
 
 #: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
 msgid "Instance Stats"
@@ -8059,6 +8145,10 @@ msgstr "is true"
 msgid "Issuer URL"
 msgstr "Issuer URL"
 
+#: apps/remix/app/components/dialogs/organisation-delete-dialog.tsx
+msgid "It created documents this month on the free plan. You can delete it next month."
+msgstr "It created documents this month on the free plan. You can delete it next month."
+
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "It is crucial to keep your contact information, especially your email address, up to date with us. Please notify us immediately of any changes to ensure that you continue to receive all necessary communications."
 msgstr "It is crucial to keep your contact information, especially your email address, up to date with us. Please notify us immediately of any changes to ensure that you continue to receive all necessary communications."
@@ -8103,6 +8193,10 @@ msgstr "It's not your turn to sign yet"
 #: packages/lib/constants/i18n.ts
 msgid "Italian"
 msgstr "Italian"
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Its limits and features now apply to this organisation."
+msgstr "Its limits and features now apply to this organisation."
 
 #: packages/lib/constants/i18n.ts
 msgid "Japanese"
@@ -8763,6 +8857,7 @@ msgstr "Member Since"
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.groups.$id.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/analytics._index.tsx
 #: packages/lib/utils/settings-nav.ts
 #: packages/lib/utils/settings-nav.ts
@@ -9417,6 +9512,14 @@ msgstr "Not found"
 #: apps/remix/app/routes/embed+/_v0+/_layout.tsx
 msgid "Not Found"
 msgstr "Not Found"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Not included"
+msgstr "Not included"
+
+#: apps/remix/app/components/general/plan-feature-notice.tsx
+msgid "Not included in your plan"
+msgstr "Not included in your plan"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Not set"
@@ -10213,6 +10316,29 @@ msgstr "Place and configure form fields in the document"
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/text-field.tsx
 msgid "Placeholder"
 msgstr "Placeholder"
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+#: packages/lib/utils/settings-nav.ts
+msgid "Plan"
+msgstr "Plan"
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Plan activated"
+msgstr "Plan activated"
+
+#: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
+#: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
+#: apps/remix/app/components/dialogs/team-create-dialog.tsx
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "Plan limit reached"
+msgstr "Plan limit reached"
+
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+msgid "Plans installed"
+msgstr "Plans installed"
 
 #: apps/remix/app/components/forms/subscription-claim-form.tsx
 msgid "Plans without a transport use the system default mailer."
@@ -11699,6 +11825,10 @@ msgstr "Save Template"
 msgid "Seal job triggered"
 msgstr "Seal job triggered"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Sealed document and proof of signature"
+msgstr "Sealed document and proof of signature"
+
 #: apps/remix/app/routes/_authenticated+/admin+/documents.$id.tsx
 msgid "Sealing job started"
 msgstr "Sealing job started"
@@ -11871,6 +12001,10 @@ msgstr "Security activity"
 #: apps/remix/app/components/general/admin-license-status-banner.tsx
 msgid "See Documentation"
 msgstr "See Documentation"
+
+#: apps/remix/app/components/general/plan-feature-notice.tsx
+msgid "See my plan"
+msgstr "See my plan"
 
 #: apps/remix/app/routes/_authenticated+/admin+/documents.$id.tsx
 msgid "See the background jobs tab for the status"
@@ -12229,6 +12363,10 @@ msgstr "Sender reported"
 msgid "Sending blocked"
 msgstr "Sending blocked"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Sending by email and WhatsApp"
+msgstr "Sending by email and WhatsApp"
+
 #: apps/remix/app/components/general/settings-upsell/email-domains-upsell.tsx
 msgid "Sending from app.documenso.com"
 msgstr "Sending from app.documenso.com"
@@ -12353,6 +12491,10 @@ msgstr "Share the Link"
 msgid "Share your signing experience!"
 msgstr "Share your signing experience!"
 
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Short menu restored"
+msgstr "Short menu restored"
+
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.public-profile.tsx
 msgid "Show"
@@ -12367,6 +12509,10 @@ msgstr "Show advanced settings"
 #: apps/remix/app/components/general/analytics/analytics-activity-table-card.tsx
 msgid "Show all"
 msgstr "Show all"
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Show all settings menus"
+msgstr "Show all settings menus"
 
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer-toolbar.tsx
 msgid "Show contents"
@@ -13501,6 +13647,7 @@ msgstr "Team URL"
 #: apps/remix/app/components/tables/organisation-insights-table.tsx
 #: apps/remix/app/routes/_authenticated+/dashboard.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.analytics._index.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.teams.tsx
 #: packages/lib/utils/settings-nav.ts
 msgid "Teams"
@@ -13623,6 +13770,7 @@ msgstr "Template usage"
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/app-nav-desktop.tsx
 #: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.public-profile.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates._index.tsx
@@ -13798,6 +13946,10 @@ msgstr "The authentication methods required for recipients to sign the signature
 msgid "The authentication methods required for recipients to view the document."
 msgstr "The authentication methods required for recipients to view the document."
 
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "The company sees the change when it reloads the page."
+msgstr "The company sees the change when it reloads the page."
+
 #: apps/remix/app/components/general/admin-site-banner-section.tsx
 msgid "The content to show in the banner, HTML is allowed"
 msgstr "The content to show in the banner, HTML is allowed"
@@ -13950,6 +14102,10 @@ msgstr "The document you are looking for may have been removed, renamed or may h
 msgid "The document's name"
 msgstr "The document's name"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "The documents already sent can always be signed and downloaded, even when the limit is reached. A deleted document still counts for the month."
+msgstr "The documents already sent can always be signed and downloaded, even when the limit is reached. A deleted document still counts for the month."
+
 #: apps/remix/app/components/dialogs/envelopes-bulk-cancel-dialog.tsx
 msgid "The documents will remain in your dashboard marked as Cancelled"
 msgstr "The documents will remain in your dashboard marked as Canceled"
@@ -14045,6 +14201,10 @@ msgstr "The image must be smaller than 5MB."
 msgid "The license key has been copied to your clipboard"
 msgstr "The license key has been copied to your clipboard"
 
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "The menu could not be changed"
+msgstr "The menu could not be changed"
+
 #. placeholder {0}: form.watch('name')
 #. placeholder {1}: form.watch('email')
 #: apps/remix/app/components/dialogs/assistant-confirmation-dialog.tsx
@@ -14092,6 +14252,18 @@ msgstr "The page you are looking for was moved, removed, renamed or might never 
 #: apps/remix/app/components/dialogs/organisation-email-create-dialog.tsx
 msgid "The part before the @ symbol (e.g., \"support\" for support@{0})"
 msgstr "The part before the @ symbol (e.g., \"support\" for support@{0})"
+
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "The plan could not be activated"
+msgstr "The plan could not be activated"
+
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+msgid "The plans could not be installed"
+msgstr "The plans could not be installed"
+
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+msgid "The plans Gratuit, Pro, Entreprise and Institution replace four existing claims. The organisations on the free claim get the limits of Gratuit straight away. The ones owned by an administrator get Institution, which has no limits."
+msgstr "The plans Gratuit, Pro, Entreprise and Institution replace four existing claims. The organisations on the free claim get the limits of Gratuit straight away. The ones owned by an administrator get Institution, which has no limits."
 
 #: apps/remix/app/components/forms/editor/editor-field-checkbox-form.tsx
 msgid "The preselected values will be ignored unless they meet the validation criteria."
@@ -14747,6 +14919,10 @@ msgstr "This member is inherited from a group and cannot be removed from the tea
 msgid "This number could be read in more than one way. Please write it without a thousands separator."
 msgstr "This number could be read in more than one way. Please write it without a thousands separator."
 
+#: apps/remix/app/components/dialogs/organisation-delete-dialog.tsx
+msgid "This organisation cannot be deleted yet"
+msgstr "This organisation cannot be deleted yet"
+
 #: apps/remix/app/components/general/admin-tags-section.tsx
 msgid "This organisation has no tags."
 msgstr "This organisation has no tags."
@@ -15211,6 +15387,12 @@ msgstr "Try a longer range."
 #: apps/remix/app/components/general/envelope-signing/envelope-signing-csc-status.tsx
 msgid "Try again"
 msgstr "Try again"
+
+#: apps/remix/app/components/dialogs/plans-install-dialog.tsx
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+#: apps/remix/app/components/general/admin-organisation-plan-section.tsx
+msgid "Try again in a moment."
+msgstr "Try again in a moment."
 
 #: apps/remix/app/components/dialogs/ai-features-enable-dialog.tsx
 msgid "Turn on AI detection to automatically find recipients and fields in your documents. AI providers do not retain your data for training."
@@ -15777,6 +15959,10 @@ msgstr "Uploading Image"
 #: apps/remix/app/components/general/document/embedded-editor-attachment-popover.tsx
 msgid "URL"
 msgstr "URL"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Usage"
+msgstr "Usage"
 
 #: apps/remix/app/components/general/analytics/analytics-page-header.tsx
 msgid "Usage overview for {name} · {rangeLabel}"
@@ -16790,6 +16976,7 @@ msgstr "Webhook URL"
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
 #: packages/lib/utils/settings-nav.ts
+#: packages/lib/utils/settings-nav.ts
 msgid "Webhooks"
 msgstr "Webhooks"
 
@@ -16838,6 +17025,10 @@ msgstr "What this rule protects against"
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 msgid "What you can do with teams:"
 msgstr "What you can do with teams:"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "What your plan includes and what you used this month."
+msgstr "What your plan includes and what you used this month."
 
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 #: apps/remix/app/components/general/document/document-whatsapp-button.tsx
@@ -16965,6 +17156,10 @@ msgstr "You added a field"
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You added a recipient"
 msgstr "You added a recipient"
+
+#: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
+msgid "You already have a free organisation. Ask for a higher plan to create another one."
+msgstr "You already have a free organisation. Ask for a higher plan to create another one."
 
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You approved the document"
@@ -18051,6 +18246,10 @@ msgstr "Your envelope has been resent successfully."
 msgid "Your GuinéeSign1 account has been disabled"
 msgstr "Your GuinéeSign1 account has been disabled"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.plan.tsx
+msgid "Your logo"
+msgstr "Your logo"
+
 #: apps/remix/app/components/general/settings-upsell/branding-upsell.tsx
 msgid "Your logo on signing pages and emails"
 msgstr "Your logo on signing pages and emails"
@@ -18154,6 +18353,18 @@ msgstr "Your password was just changed from your account security settings."
 #: apps/remix/app/components/general/organisations/organisation-billing-banner.tsx
 msgid "Your payment is overdue. Please settle the payment to avoid any service disruptions."
 msgstr "Your payment is overdue. Please settle the payment to avoid any service disruptions."
+
+#: apps/remix/app/components/dialogs/team-create-dialog.tsx
+msgid "Your plan does not allow more teams. Ask for a higher plan to create another one."
+msgstr "Your plan does not allow more teams. Ask for a higher plan to create another one."
+
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "Your plan does not allow more templates. Delete one, or ask for a higher plan."
+msgstr "Your plan does not allow more templates. Delete one, or ask for a higher plan."
+
+#: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
+msgid "Your plan does not allow this many members. Pending invitations count too."
+msgstr "Your plan does not allow this many members. Pending invitations count too."
 
 #: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
 msgid "Your plan does not support inviting members. Please upgrade or your plan or contact sales at <0>{SUPPORT_EMAIL}</0> if you would like to discuss your options."

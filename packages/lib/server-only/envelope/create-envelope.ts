@@ -42,6 +42,7 @@ import { assertEnvelopeContentSaveWithinLimits } from '../../utils/envelope-cont
 import { assertFieldGroupAllowedForType, assertFieldGroupsValid } from '../../utils/field-groups';
 import { buildTeamWhereQuery } from '../../utils/teams';
 import { incrementDocumentId, incrementTemplateId } from '../envelope/increment-id';
+import { assertTemplateSlot } from '../plans/assert-plan';
 import { assertOrganisationRatesAndLimits } from '../rate-limit/assert-organisation-rates-and-limits';
 import { assignOmittedRecipientSigningOrders } from '../recipient/assign-omitted-recipient-signing-orders';
 import { assertCompatibleRecipientGrouping } from '../signature-level/assert-compatible-recipient-grouping';
@@ -197,6 +198,8 @@ export const createEnvelope = async ({
       type: 'document',
       count: 1,
     });
+  } else {
+    await assertTemplateSlot(team.organisationId);
   }
 
   // Verify that the folder exists and is associated with the team.

@@ -1,5 +1,6 @@
 import { prisma } from '@documenso/prisma';
 
+import { isPlanFeatureEnabled } from '../../constants/plans';
 import { AppError, AppErrorCode } from '../../errors/app-error';
 import { buildTeamWhereQuery, extractDerivedTeamSettings } from '../../utils/teams';
 
@@ -18,6 +19,7 @@ export const getTeamSettings = async ({ userId, teamId }: GetTeamSettingsOptions
       organisation: {
         include: {
           organisationGlobalSettings: true,
+          organisationClaim: { select: { flags: true } },
         },
       },
       teamGlobalSettings: true,
@@ -41,6 +43,11 @@ export const getTeamSettings = async ({ userId, teamId }: GetTeamSettingsOptions
     teamSettings.brandingCompanyDetails = organisationSettings.brandingCompanyDetails;
     teamSettings.brandingColors = organisationSettings.brandingColors;
     teamSettings.brandingCss = organisationSettings.brandingCss;
+  }
+
+  // The branding is kept, and shown again if the organisation returns to a plan which includes it.
+  if (!isPlanFeatureEnabled(team.organisation.organisationClaim.flags, 'allowCustomBranding')) {
+    teamSettings.brandingEnabled = false;
   }
 
   return extractDerivedTeamSettings(organisationSettings, teamSettings);

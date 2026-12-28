@@ -1,5 +1,6 @@
 import { IS_DOCUMENSO_CLOUD, NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
 import { SUBSCRIPTION_STATUS_MAP } from '@documenso/lib/constants/billing';
+import { ARE_PLANS_ENABLED } from '@documenso/lib/constants/plans';
 import { AppError } from '@documenso/lib/errors/app-error';
 import { LicenseClient } from '@documenso/lib/server-only/license/license-client';
 import type { TLicenseClaim } from '@documenso/lib/types/license';
@@ -33,7 +34,7 @@ import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { OrganisationMemberRole, SubscriptionStatus } from '@prisma/client';
 import { ExternalLinkIcon, InfoIcon, Loader } from 'lucide-react';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router';
 import { match } from 'ts-pattern';
@@ -44,6 +45,7 @@ import { AdminOrganisationMemberDeleteDialog } from '~/components/dialogs/admin-
 import { AdminOrganisationMemberUpdateDialog } from '~/components/dialogs/admin-organisation-member-update-dialog';
 import { AdminOrganisationSyncSubscriptionDialog } from '~/components/dialogs/admin-organisation-sync-subscription-dialog';
 import { AdminGlobalSettingsSection } from '~/components/general/admin-global-settings-section';
+import { AdminOrganisationPlanSection } from '~/components/general/admin-organisation-plan-section';
 import { AdminTagsSection } from '~/components/general/admin-tags-section';
 import { ClaimLimitFields } from '~/components/general/claim-limit-fields';
 import { GenericErrorLayout } from '~/components/general/generic-error-layout';
@@ -69,6 +71,9 @@ export default function OrganisationGroupSettingsPage({ params, loaderData }: Ro
   const navigate = useNavigate();
 
   const organisationId = params.id;
+
+  // The limits form keeps the values it was opened with, so it is opened again when the plan changes them.
+  const [limitsFormKey, setLimitsFormKey] = useState(0);
 
   const { data: organisation, isLoading: isLoadingOrganisation } = trpc.admin.organisation.get.useQuery(
     {
@@ -316,6 +321,15 @@ export default function OrganisationGroupSettingsPage({ params, loaderData }: Ro
         </Accordion>
       </div>
 
+      {ARE_PLANS_ENABLED() && (
+        <AdminOrganisationPlanSection
+          organisationId={organisation.id}
+          currentClaimId={organisation.organisationClaim.originalSubscriptionClaimId}
+          hasFullSettingsMenu={organisation.organisationClaim.flags.fullSettingsMenu === true}
+          onChange={() => setLimitsFormKey((key) => key + 1)}
+        />
+      )}
+
       <SettingsHeader
         hideDivider
         title={t`Manage subscription`}
@@ -404,7 +418,7 @@ export default function OrganisationGroupSettingsPage({ params, loaderData }: Ro
         )}
       </Alert>
 
-      <OrganisationAdminForm organisation={organisation} licenseFlags={licenseFlags} />
+      <OrganisationAdminForm key={limitsFormKey} organisation={organisation} licenseFlags={licenseFlags} />
 
       <div className="mt-16 space-y-10">
         <div>

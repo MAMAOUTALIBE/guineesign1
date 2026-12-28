@@ -11,6 +11,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import type { TeamGlobalSettings } from '@prisma/client';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
+import { PlanFeatureNotice, useHasPlanFeature } from '~/components/general/plan-feature-notice';
 
 import { FormStickySaveBar } from './form-sticky-save-bar';
 import { InheritableField } from './inheritable-field';
@@ -34,6 +35,8 @@ export type ReminderPreferencesFormProps = {
 };
 
 export const ReminderPreferencesForm = ({ settings, canInherit, onFormSubmit }: ReminderPreferencesFormProps) => {
+  const hasReminders = useHasPlanFeature('signingReminders');
+
   const { t } = useLingui();
 
   const form = useForm<TReminderPreferencesFormSchema>({
@@ -91,36 +94,40 @@ export const ReminderPreferencesForm = ({ settings, canInherit, onFormSubmit }: 
             )}
           />
 
-          <FormField
-            control={form.control}
-            name="reminderSettings"
-            render={({ field }) => (
-              <InheritableField
-                className="flex-1"
-                canInherit={canInherit}
-                isInherited={field.value === null}
-                label={<Trans>Default Signing Reminders</Trans>}
-                testId="reminder-settings"
-              >
-                <FormControl>
-                  <ReminderSettingsPicker
-                    value={field.value}
-                    onChange={field.onChange}
-                    inheritLabel={canInherit ? t`Inherit from organisation` : undefined}
-                  />
-                </FormControl>
+          <PlanFeatureNotice flag="signingReminders" />
 
-                <FormDescription>
-                  <Trans>
-                    Controls when and how often reminder emails are sent to recipients who have not yet completed
-                    signing.
-                  </Trans>
-                </FormDescription>
+          {hasReminders && (
+            <FormField
+              control={form.control}
+              name="reminderSettings"
+              render={({ field }) => (
+                <InheritableField
+                  className="flex-1"
+                  canInherit={canInherit}
+                  isInherited={field.value === null}
+                  label={<Trans>Default Signing Reminders</Trans>}
+                  testId="reminder-settings"
+                >
+                  <FormControl>
+                    <ReminderSettingsPicker
+                      value={field.value}
+                      onChange={field.onChange}
+                      inheritLabel={canInherit ? t`Inherit from organisation` : undefined}
+                    />
+                  </FormControl>
 
-                <FormMessage />
-              </InheritableField>
-            )}
-          />
+                  <FormDescription>
+                    <Trans>
+                      Controls when and how often reminder emails are sent to recipients who have not yet completed
+                      signing.
+                    </Trans>
+                  </FormDescription>
+
+                  <FormMessage />
+                </InheritableField>
+              )}
+            />
+          )}
 
           <FormStickySaveBar
             isDirty={form.formState.isDirty}

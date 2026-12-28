@@ -1,5 +1,6 @@
 import { useOptionalCurrentOrganisation } from '@documenso/lib/client-only/providers/organisation';
 import { SUPPORT_EMAIL } from '@documenso/lib/constants/app';
+import { ARE_PLANS_ENABLED } from '@documenso/lib/constants/plans';
 import { DO_NOT_INVALIDATE_QUERY_ON_MUTATION, SKIP_QUERY_BATCH_META } from '@documenso/lib/constants/trpc';
 import { INTERNAL_CLAIM_ID } from '@documenso/lib/types/subscription';
 import { trpc } from '@documenso/trpc/react';
@@ -51,7 +52,7 @@ export const OrganisationQuotaBanner = () => {
     !organisation ||
     !quotaFlags ||
     (!isAnyQuotaExceeded && !isAnyQuotaNearing) ||
-    organisation.organisationClaim.originalSubscriptionClaimId === INTERNAL_CLAIM_ID.FREE
+    (organisation.organisationClaim.originalSubscriptionClaimId === INTERNAL_CLAIM_ID.FREE && !ARE_PLANS_ENABLED())
   ) {
     return null;
   }

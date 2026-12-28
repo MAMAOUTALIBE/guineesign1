@@ -5,6 +5,7 @@ import { match } from 'ts-pattern';
 
 import { IS_BILLING_ENABLED } from '../../constants/app';
 import { LOWEST_ORGANISATION_ROLE, ORGANISATION_MEMBER_ROLE_PERMISSIONS_MAP } from '../../constants/organisations';
+import { ARE_PLANS_ENABLED } from '../../constants/plans';
 import { TEAM_INTERNAL_GROUPS } from '../../constants/teams';
 import type { ApiRequestMetadata } from '../../universal/extract-request-metadata';
 import { generateDatabaseId } from '../../universal/id';
@@ -78,7 +79,7 @@ export const createTeam = async ({ userId, teamName, teamUrl, organisationId, in
   }
 
   // Validate they have enough team slots. 0 means they can create unlimited teams.
-  if (organisation.organisationClaim.teamCount !== 0 && IS_BILLING_ENABLED()) {
+  if (organisation.organisationClaim.teamCount !== 0 && (IS_BILLING_ENABLED() || ARE_PLANS_ENABLED())) {
     const teamCount = await prisma.team.count({
       where: {
         organisationId,

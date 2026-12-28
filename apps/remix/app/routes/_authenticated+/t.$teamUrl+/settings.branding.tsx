@@ -16,6 +16,7 @@ import {
   BrandingPreferencesForm,
   type TBrandingPreferencesFormSchema,
 } from '~/components/forms/branding-preferences-form';
+import { PlanFeatureNotice, useHasPlanFeature } from '~/components/general/plan-feature-notice';
 import { SettingsHeader } from '~/components/general/settings-header';
 import { BrandingUpsell } from '~/components/general/settings-upsell/branding-upsell';
 import { useCurrentTeam } from '~/providers/team';
@@ -23,6 +24,7 @@ import { useCurrentTeam } from '~/providers/team';
 export default function TeamsSettingsPage() {
   const team = useCurrentTeam();
   const organisation = useCurrentOrganisation();
+  const hasBranding = useHasPlanFeature('allowCustomBranding');
 
   const { t } = useLingui();
   const { toast } = useToast();
@@ -122,7 +124,9 @@ export default function TeamsSettingsPage() {
         subtitle={t`Here you can set preferences and defaults for branding.`}
       />
 
-      {canConfigureBranding ? (
+      {!hasBranding ? (
+        <PlanFeatureNotice flag="allowCustomBranding" className="mt-8" />
+      ) : canConfigureBranding ? (
         <section>
           <BrandingPreferencesForm
             canInherit={true}

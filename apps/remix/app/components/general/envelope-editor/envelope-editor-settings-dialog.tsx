@@ -88,6 +88,7 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { match } from 'ts-pattern';
 import { z } from 'zod';
+import { useHasPlanFeature } from '~/components/general/plan-feature-notice';
 
 import { useCurrentTeam } from '~/providers/team';
 
@@ -185,6 +186,7 @@ export const EnvelopeEditorSettingsDialog = ({ trigger, ...props }: EnvelopeEdit
 
   const team = useCurrentTeam();
   const organisation = useCurrentOrganisation();
+  const hasReminders = useHasPlanFeature('signingReminders');
 
   const [open, setOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<EnvelopeEditorSettingsTabType>('general');
@@ -366,7 +368,7 @@ export const EnvelopeEditorSettingsDialog = ({ trigger, ...props }: EnvelopeEdit
                 return null;
               }
 
-              if (tab.id === 'reminders' && !settings.allowConfigureReminders) {
+              if (tab.id === 'reminders' && (!settings.allowConfigureReminders || !hasReminders)) {
                 return null;
               }
 

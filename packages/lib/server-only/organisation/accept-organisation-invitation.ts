@@ -5,6 +5,7 @@ import { OrganisationGroupType, OrganisationMemberInviteStatus } from '@prisma/c
 import { AppError, AppErrorCode } from '../../errors/app-error';
 import { jobs } from '../../jobs/client';
 import { generateDatabaseId } from '../../universal/id';
+import { assertMemberSlots } from '../plans/assert-plan';
 import { findUserByProvidedEmail } from '../user/find-user-by-provided-email';
 
 export type AcceptOrganisationInvitationOptions = {
@@ -63,6 +64,8 @@ export const acceptOrganisationInvitation = async ({ token }: AcceptOrganisation
   if (isUserPartOfOrganisation) {
     return;
   }
+
+  await assertMemberSlots({ organisationId: organisation.id, count: 1, includePendingInvites: false });
 
   // Todo: Logging
   await addUserToOrganisation({

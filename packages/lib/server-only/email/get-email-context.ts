@@ -14,6 +14,7 @@ import { match, P } from 'ts-pattern';
 
 import { IS_BILLING_ENABLED } from '../../constants/app';
 import { DOCUMENSO_INTERNAL_EMAIL } from '../../constants/email';
+import { isPlanFeatureEnabled } from '../../constants/plans';
 import { AppError, AppErrorCode } from '../../errors/app-error';
 import { logger } from '../../utils/logger';
 import {
@@ -224,6 +225,11 @@ const handleOrganisationEmailContext = async (organisationId: string) => {
     claims.flags.hidePoweredBy ?? false,
   );
 
+  if (!isPlanFeatureEnabled(claims.flags, 'allowCustomBranding')) {
+    branding.brandingEnabled = false;
+    branding.brandingLogo = '';
+  }
+
   const allowBrandedEmailColors = !IS_BILLING_ENABLED() || claims.flags.embedSigningWhiteLabel === true;
 
   if (!allowBrandedEmailColors) {
@@ -284,6 +290,11 @@ const handleTeamEmailContext = async (teamId: number) => {
   const teamSettings = extractDerivedTeamSettings(organisation.organisationGlobalSettings, team.teamGlobalSettings);
 
   const branding = teamGlobalSettingsToBranding(teamSettings, teamId, claims.flags.hidePoweredBy ?? false);
+
+  if (!isPlanFeatureEnabled(claims.flags, 'allowCustomBranding')) {
+    branding.brandingEnabled = false;
+    branding.brandingLogo = '';
+  }
 
   const allowBrandedEmailColors = !IS_BILLING_ENABLED() || claims.flags.embedSigningWhiteLabel === true;
 

@@ -3,6 +3,7 @@ import { TEAM_MEMBER_ROLE_PERMISSIONS_MAP } from '@documenso/lib/constants/teams
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { buildBrandingLogoData } from '@documenso/lib/server-only/branding/store-branding-logo';
 import { getOrganisationClaimByTeamId } from '@documenso/lib/server-only/organisation/get-organisation-claims';
+import { assertTeamPlanFeature } from '@documenso/lib/server-only/plans/assert-plan';
 import { buildTeamWhereQuery } from '@documenso/lib/utils/teams';
 import { prisma } from '@documenso/prisma';
 
@@ -50,6 +51,10 @@ export const updateTeamBrandingLogoRoute = authenticatedProcedure
           message: 'Your plan does not allow custom branding.',
         });
       }
+    }
+
+    if (brandingLogo) {
+      await assertTeamPlanFeature(teamId, 'allowCustomBranding');
     }
 
     const brandingLogoValue = brandingLogo ? await buildBrandingLogoData(brandingLogo) : '';

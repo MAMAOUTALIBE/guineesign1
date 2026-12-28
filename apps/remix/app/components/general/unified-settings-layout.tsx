@@ -1,10 +1,14 @@
 import { useOptionalCurrentOrganisation } from '@documenso/lib/client-only/providers/organisation';
 import { useSession } from '@documenso/lib/client-only/providers/session';
+import { isAdmin } from '@documenso/lib/utils/is-admin';
 import { canExecuteOrganisationAction } from '@documenso/lib/utils/organisations';
 import {
   findActiveSettingsNav,
+  getSettingsMenu,
   getSettingsNavCrumbs,
   getSettingsNavGroups,
+  type SettingsMenu,
+  type SettingsNavGroups,
   type UnifiedSettingsScope,
 } from '@documenso/lib/utils/settings-nav';
 import { canExecuteTeamAction } from '@documenso/lib/utils/teams';
@@ -35,7 +39,7 @@ export type UnifiedSettingsLayoutProps = {
 
 export const UnifiedSettingsLayout = ({ activeScope, preferredTeamUrl = null }: UnifiedSettingsLayoutProps) => {
   const { _ } = useLingui();
-  const { organisations } = useSession();
+  const { user, organisations } = useSession();
   const { pathname } = useLocation();
 
   const currentOrganisation = useOptionalCurrentOrganisation();
@@ -73,7 +77,15 @@ export const UnifiedSettingsLayout = ({ activeScope, preferredTeamUrl = null }: 
     void fetch('/api/preferred-team', { method: 'POST', body });
   }, [sidebarTeamUrl]);
 
-  const groups = getSettingsNavGroups({
+  const menu: SettingsMenu = organisation
+    ? getSettingsMenu({
+        flags: organisation.organisationClaim.flags,
+        teamCount: organisation.teams.length,
+        isAdmin: isAdmin(user),
+      })
+    : 'full';
+
+  const navArgs = {
     organisation: organisation
       ? {
           url: organisation.url,
@@ -85,7 +97,26 @@ export const UnifiedSettingsLayout = ({ activeScope, preferredTeamUrl = null }: 
     hasManageableBillingOrgs: organisations.some((org) =>
       canExecuteOrganisationAction('MANAGE_BILLING', org.currentOrganisationRole),
     ),
-  });
+  };
+
+  const findActiveNav = (navGroups: SettingsNavGroups) =>
+    findActiveSettingsNav(
+      [navGroups.organisation, navGroups.team, navGroups.account].filter((group) => group !== null),
+      pathname,
+    );
+
+  let groups = getSettingsNavGroups({ ...navArgs, menu });
+  let activeNav = findActiveNav(groups);
+
+  // The page was opened from a link and is not in the short menu: show the group it is in.
+  if (!activeNav && menu !== 'full') {
+    groups = getSettingsNavGroups({ ...navArgs, menu: 'grouped' });
+    activeNav = findActiveNav(groups);
+  }
+
+  // The short menu lists some team pages with those of the organisation.
+  const displayedScope: UnifiedSettingsScope =
+    activeNav && activeNav.group.scope !== 'admin' ? activeNav.group.scope : activeScope;
 
   const canManageOrg =
     organisation !== null && canExecuteOrganisationAction('MANAGE_ORGANISATION', organisation.currentOrganisationRole);
@@ -127,16 +158,11 @@ export const UnifiedSettingsLayout = ({ activeScope, preferredTeamUrl = null }: 
     );
   }
 
-  const scopeName = match(activeScope)
+  const scopeName = match(displayedScope)
     .with('account', () => _(msg`Account`))
     .with('organisation', () => organisation?.name ?? '')
     .with('team', () => team?.name ?? organisation?.name ?? '')
     .exhaustive();
-
-  const activeNav = findActiveSettingsNav(
-    [groups.organisation, groups.team, groups.account].filter((group) => group !== null),
-    pathname,
-  );
 
   const activeItem = activeNav?.item ?? null;
 
@@ -156,13 +182,13 @@ export const UnifiedSettingsLayout = ({ activeScope, preferredTeamUrl = null }: 
         <UnifiedSettingsSidebarMobile
           groups={groups}
           activeItem={activeItem}
-          activeScope={activeScope}
+          activeScope={displayedScope}
           currentOrgUrl={organisation?.url ?? null}
           currentTeamUrl={teamForSidebar?.url ?? null}
         />
       }
     >
-      <SettingsScopeBreadcrumb scope={activeScope} scopeName={scopeName} crumbs={crumbs} />
+      <SettingsScopeBreadcrumb scope={displayedScope} scopeName={scopeName} crumbs={crumbs} />
       <Outlet />
     </SettingsLayoutShell>
   );

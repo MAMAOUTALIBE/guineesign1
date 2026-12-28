@@ -1,3 +1,4 @@
+import { ARE_PLANS_ENABLED, UNLISTED_CLAIM_IDS } from '@documenso/lib/constants/plans';
 import type { FindResultResponse } from '@documenso/lib/types/search-params';
 import { prisma } from '@documenso/prisma';
 import type SubscriptionClaimSchema from '@documenso/prisma/generated/zod/modelSchema/SubscriptionClaimSchema';
@@ -26,25 +27,27 @@ type FindSubscriptionClaimsOptions = {
 };
 
 export const findSubscriptionClaims = async ({ query, page = 1, perPage = 50 }: FindSubscriptionClaimsOptions) => {
-  let whereClause: Prisma.SubscriptionClaimWhereInput = {};
+  const whereClause: Prisma.SubscriptionClaimWhereInput = {};
+
+  if (ARE_PLANS_ENABLED()) {
+    whereClause.id = { notIn: UNLISTED_CLAIM_IDS };
+  }
 
   if (query) {
-    whereClause = {
-      OR: [
-        {
-          id: {
-            contains: query,
-            mode: 'insensitive',
-          },
+    whereClause.OR = [
+      {
+        id: {
+          contains: query,
+          mode: 'insensitive',
         },
-        {
-          name: {
-            contains: query,
-            mode: 'insensitive',
-          },
+      },
+      {
+        name: {
+          contains: query,
+          mode: 'insensitive',
         },
-      ],
-    };
+      },
+    ];
   }
 
   const [data, count] = await Promise.all([

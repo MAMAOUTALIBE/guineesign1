@@ -4,6 +4,7 @@ import type { WebhookTriggerEvents } from '@prisma/client';
 import { TEAM_MEMBER_ROLE_PERMISSIONS_MAP } from '../../constants/teams';
 import { AppError, AppErrorCode } from '../../errors/app-error';
 import { buildTeamWhereQuery } from '../../utils/teams';
+import { assertTeamPlanFeature } from '../plans/assert-plan';
 
 export interface CreateWebhookOptions {
   webhookUrl: string;
@@ -35,6 +36,8 @@ export const createWebhook = async ({
       message: 'Team not found',
     });
   }
+
+  await assertTeamPlanFeature(teamId, 'allowApi');
 
   return await prisma.webhook.create({
     data: {

@@ -9,6 +9,7 @@ import { AppError, AppErrorCode } from '../../errors/app-error';
 import { alphaid } from '../../universal/id';
 import { buildTeamWhereQuery } from '../../utils/teams';
 import { hashString } from '../auth/hash';
+import { assertTeamPlanFeature } from '../plans/assert-plan';
 
 type TimeConstants = typeof timeConstants & {
   [key: string]: number | Duration;
@@ -41,6 +42,8 @@ export const createApiToken = async ({ userId, teamId, tokenName, expiresIn }: C
       message: 'You do not have permission to create a token for this team',
     });
   }
+
+  await assertTeamPlanFeature(teamId, 'allowApi');
 
   const storedToken = await prisma.apiToken.create({
     data: {

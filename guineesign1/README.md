@@ -19,6 +19,7 @@ GuinéeSign1 est une version modifiée de [Documenso](https://github.com/documen
 | E-mails | Marque et couleurs, mention et adresse postale de Documenso retirées (l'attribution reste sur la page `/source-code`) |
 | Conformité | Page « Licence et code source », ouverte par le lien « À propos » |
 | Assistant (en essai) | Lit un brouillon et propose les destinataires, les champs et le message. Caché sans `GROQ_API_KEY` |
+| Forfaits | Gratuit, Pro, Entreprise, Institution, activés par un administrateur. Éteints sans `NEXT_PUBLIC_PLANS_ENABLED=true` |
 
 Le détail complet : `git diff v2.23.1`.
 
@@ -66,6 +67,22 @@ NEXT_PUBLIC_DEFAULT_LANGUAGE=en CI=true npm run test:dev -w @documenso/app-tests
 # Tests avec un faux Groq : l'application et les tests reçoivent les mêmes variables
 export GROQ_API_KEY=test GROQ_BASE_URL=http://localhost:3999
 NEXT_PUBLIC_DEFAULT_LANGUAGE=en CI=true npm run test:dev -w @documenso/app-tests -- e2e/envelope-editor-v2/envelope-assistant.spec.ts
+```
+
+### Forfaits
+
+Les limites et les fonctions de départ sont dans `packages/lib/constants/plans.ts`. Avec `NEXT_PUBLIC_PLANS_ENABLED=true`, un administrateur installe les forfaits une seule fois depuis la liste des forfaits de l'administration, puis active celui de chaque client depuis la page de son organisation.
+
+- L'installation donne le forfait Gratuit aux organisations existantes, et Institution à celles des administrateurs.
+- Une limite atteinte bloque la création de documents. Les documents déjà envoyés peuvent toujours être signés et téléchargés.
+- Une entreprise voit un menu de paramètres court. L'interrupteur « Afficher tous les menus de paramètres », sur la page de son organisation dans l'administration, lui rend le menu complet. Les pages cachées restent accessibles par leur adresse.
+- Un forfait n'a pas de date de fin : l'administrateur le change à la main.
+- `NEXT_PUBLIC_FEATURE_BILLING_ENABLED` est la facturation de Documenso, soumise à sa licence commerciale. Elle reste éteinte.
+
+```bash
+# Ces tests changent le forfait gratuit de tout le monde : utiliser une copie de la base
+export NEXT_PUBLIC_PLANS_ENABLED=true
+NEXT_PUBLIC_DEFAULT_LANGUAGE=en CI=true npm run test:dev -w @documenso/app-tests -- e2e/organisations/organisation-plans.spec.ts
 ```
 
 ## Déploiement sur un VPS

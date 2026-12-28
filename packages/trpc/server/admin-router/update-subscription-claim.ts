@@ -13,7 +13,7 @@ export const updateSubscriptionClaimRoute = adminProcedure
   .input(ZUpdateSubscriptionClaimRequestSchema)
   .output(ZUpdateSubscriptionClaimResponseSchema)
   .mutation(async ({ input, ctx }) => {
-    const { id, data, backportEmailTransport } = input;
+    const { id, data, backportEmailTransport, backportLimits } = input;
 
     ctx.logger.info({
       input,
@@ -41,6 +41,29 @@ export const updateSubscriptionClaimRoute = adminProcedure
         where: { originalSubscriptionClaimId: id },
         data: { emailTransportId: data.emailTransportId ?? null },
       });
+    }
+
+    if (backportLimits) {
+      const { name: _name, emailTransportId: _emailTransportId, ...limits } = data;
+
+      // The full settings menu is given to an organisation, not to a plan, so it is kept.
+      const claimsWithFullMenu = await prisma.organisationClaim.findMany({
+        where: { originalSubscriptionClaimId: id, flags: { path: ['fullSettingsMenu'], equals: true } },
+        select: { id: true },
+      });
+
+      const fullMenuIds = claimsWithFullMenu.map((claim) => claim.id);
+
+      await prisma.$transaction([
+        prisma.organisationClaim.updateMany({
+          where: { originalSubscriptionClaimId: id, id: { notIn: fullMenuIds } },
+          data: limits,
+        }),
+        prisma.organisationClaim.updateMany({
+          where: { id: { in: fullMenuIds } },
+          data: { ...limits, flags: { ...limits.flags, fullSettingsMenu: true } },
+        }),
+      ]);
     }
 
     if (Object.keys(newlyEnabledFlags).length > 0) {

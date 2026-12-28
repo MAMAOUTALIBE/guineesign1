@@ -1,6 +1,7 @@
 import type { WebhookTriggerEvents } from '@prisma/client';
 
 import { jobs } from '../../../jobs/client';
+import { teamHasPlanFeature } from '../../plans/assert-plan';
 import { getAllWebhooksByEventTrigger } from '../get-all-webhooks-by-event-trigger';
 
 export type TriggerWebhookOptions = {
@@ -15,6 +16,11 @@ export const triggerWebhook = async ({ event, data, userId, teamId }: TriggerWeb
     const registeredWebhooks = await getAllWebhooksByEventTrigger({ event, userId, teamId });
 
     if (registeredWebhooks.length === 0) {
+      return;
+    }
+
+    // The webhooks are kept, and work again if the organisation returns to a plan which includes them.
+    if (!(await teamHasPlanFeature(teamId, 'allowApi'))) {
       return;
     }
 

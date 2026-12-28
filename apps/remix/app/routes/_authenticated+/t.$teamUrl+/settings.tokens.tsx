@@ -10,9 +10,9 @@ import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { TeamMemberRole } from '@prisma/client';
 import { useMemo } from 'react';
-
 import { TokenCreateDialog } from '~/components/dialogs/token-create-dialog';
 import TokenDeleteDialog from '~/components/dialogs/token-delete-dialog';
+import { PlanFeatureNotice, useHasPlanFeature } from '~/components/general/plan-feature-notice';
 import { SettingsHeader } from '~/components/general/settings-header';
 import { useOptionalCurrentTeam } from '~/providers/team';
 import { appMetaTags } from '~/utils/meta';
@@ -25,6 +25,7 @@ export default function ApiTokensPage() {
   const { t, i18n } = useLingui();
 
   const team = useOptionalCurrentTeam();
+  const hasApi = useHasPlanFeature('allowApi');
 
   const isUnauthorized = !!team && team.currentTeamRole !== TeamMemberRole.ADMIN;
 
@@ -115,8 +116,10 @@ export default function ApiTokensPage() {
           </Trans>
         }
       >
-        {!isUnauthorized && <TokenCreateDialog />}
+        {!isUnauthorized && hasApi && <TokenCreateDialog />}
       </SettingsHeader>
+
+      <PlanFeatureNotice flag="allowApi" className="mb-4" />
 
       {isUnauthorized ? (
         <Alert className="flex flex-col items-center justify-between gap-4 p-6 md:flex-row" variant="warning">
