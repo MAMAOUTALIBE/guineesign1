@@ -4,7 +4,7 @@ import { IS_AI_ASSISTANT_CONFIGURED } from '../../../constants/app';
 import { AppError } from '../../../errors/app-error';
 import type { THelpAnswer } from '../../../types/help-answer';
 import { askAssistantModel } from '../ask-assistant-model';
-import { formatSheetForModel, isAnswerBackedBySheets } from './check-answer';
+import { findSheetBehindAnswer, formatSheetForModel, isAnswerBackedBySheets } from './check-answer';
 import { searchHelpSheets } from './search-help-sheets';
 
 const MAX_OUTPUT_TOKENS = 1500;
@@ -20,6 +20,9 @@ const HELP_SYSTEM_PROMPT = `You answer the questions of the users of GuinéeSign
 Answer only from the help sheets given with the question.
 - If the sheets do not contain the answer, set isAnswered to false and leave the answer empty. A sheet on a similar subject is not an answer.
 - Never add a price, a delay, a feature, a law, a contact or a button which is not written in the sheets.
+- Give only the steps written in the sheets and stop at the last one. Do not add a step to confirm, send, save or check something, nor a piece of advice of your own.
+- After the steps, give the notes of the sheets the user must know before acting: what can't be undone, what it causes for the others, a limit or a condition which applies to the question.
+- When isAnswered is true, always list in sheetIds the sheets you used.
 - Never say whether a document or a signature is legally valid.
 - If the question assumes something the sheets contradict, say so.
 
@@ -63,7 +66,10 @@ export const answerHelpQuestion = async (question: string): Promise<AnswerHelpQu
     const details = { inputTokens: usage.inputTokens, outputTokens: usage.outputTokens };
     // The model sometimes escapes the line breaks twice.
     const answer = modelAnswer.answer.replaceAll('\\n', '\n').trim();
-    const usedSheets = sheets.filter((sheet) => modelAnswer.sheetIds.includes(sheet.id));
+    const sheetBehindAnswer = modelAnswer.sheetIds.length === 0 ? findSheetBehindAnswer(answer, sheets) : null;
+    const usedSheets = sheets.filter(
+      (sheet) => modelAnswer.sheetIds.includes(sheet.id) || sheet.id === sheetBehindAnswer?.id,
+    );
 
     const isUsable =
       modelAnswer.isAnswered &&

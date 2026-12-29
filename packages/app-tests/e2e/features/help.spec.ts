@@ -112,6 +112,26 @@ test('[HELP]: answers from the sheets and links to the one it used', async ({ pa
   ).toBeVisible();
 });
 
+test('[HELP]: finds the sheet when the model does not name it', async ({ page }) => {
+  await openHelp(page);
+
+  nextAnswer = {
+    status: 200,
+    answer: {
+      isAnswered: true,
+      answer: '1. Cliquez sur « Créer un dossier ».\n2. Répétez l’étape 1 pour chaque client.',
+      sheetIds: [],
+    },
+  };
+
+  await ask(page, 'Ranger mes documents par client');
+
+  const result = page.getByTestId('help-result');
+
+  await expect(result).toContainText('Répétez l’étape 1');
+  await expect(result.getByRole('link', { name: 'Classer ses documents dans des dossiers' })).toBeVisible();
+});
+
 test('[HELP]: does not display an invented or missing answer', async ({ page }) => {
   await openHelp(page);
 
@@ -122,6 +142,7 @@ test('[HELP]: does not display an invented or missing answer', async ({ page }) 
     { isAnswered: true, answer: 'Le prix est de 250000 GNF.', sheetIds: ['envoyer-un-document'] },
     { isAnswered: true, answer: 'Cliquez sur « Payer ».', sheetIds: ['envoyer-un-document'] },
     { isAnswered: true, answer: 'Oui, sans problème.', sheetIds: ['fiche-inventee'] },
+    { isAnswered: true, answer: 'Oui, sans aucun problème.', sheetIds: [] },
   ];
 
   for (const answer of unusableAnswers) {

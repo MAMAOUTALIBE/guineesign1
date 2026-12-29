@@ -391,6 +391,7 @@ const HELP_SHEETS: HelpSheetDefinition[] = [
       'Ouvrez « Paramètres », puis « Profil ».',
       'Changez votre nom ou votre signature, puis cliquez sur « Mettre à jour le profil ».',
       'Pour la langue, ouvrez le menu en haut à droite et cliquez sur « Langue ».',
+      'Choisissez la langue, par exemple « Anglais » ou « Français » : l’affichage change tout de suite.',
     ],
     notes: ['Les documents déjà signés gardent l’ancienne signature.'],
   },
