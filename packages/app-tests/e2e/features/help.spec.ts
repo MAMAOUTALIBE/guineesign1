@@ -86,7 +86,7 @@ test('[HELP]: answers from the sheets and links to the one it used', async ({ pa
     status: 200,
     answer: {
       isAnswered: true,
-      answer: 'Oui.\\nAu moment de l’envoi, choisissez « WhatsApp ou lien ».',
+      answer: 'Oui.\\nAu moment de l’envoi, choisissez « WhatsApp ou lien ».\\n- La plateforme n’envoie pas de SMS.',
       sheetIds: ['envoyer-par-whatsapp', 'fiche-inventee'],
     },
   };
@@ -97,7 +97,11 @@ test('[HELP]: answers from the sheets and links to the one it used', async ({ pa
 
   await expect(result).toContainText('choisissez « WhatsApp ou lien »');
   await expect(result).not.toContainText('\\n');
-  await expect(result.getByRole('listitem')).toHaveCount(1);
+  await expect(result.locator('a[href^="/help/"]')).toHaveCount(1);
+
+  // The notes come from the sheet, without the one already in the answer.
+  await expect(page.getByTestId('help-notes')).toContainText('Chaque lien est personnel.');
+  await expect(result.getByText('La plateforme n’envoie pas de SMS.')).toHaveCount(1);
 
   // Only the question and the sheets leave the platform.
   expect(prompts).toHaveLength(1);
@@ -153,6 +157,7 @@ test('[HELP]: does not display an invented or missing answer', async ({ page }) 
     await response;
 
     await expect(result).toContainText('Our help does not answer this question.');
+    await expect(page.getByTestId('help-notes')).toBeHidden();
     await expect(result).not.toContainText(answer.answer || 'GNF');
   }
 });

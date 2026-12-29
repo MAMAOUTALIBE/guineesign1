@@ -103,8 +103,18 @@ export const HelpQuestion = () => {
   );
 };
 
+/** The model writes other spaces, hyphens and apostrophes than the sheets. */
+const toComparable = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ');
+
 const HelpResult = ({ result }: { result: THelpAnswer }) => {
   const sheets = getHelpSheets().filter((sheet) => result.sheetIds.includes(sheet.id));
+  const answer = toComparable(result.answer ?? '');
+
+  // The model sometimes copies a note in its answer.
+  const notes =
+    result.status === 'ANSWERED'
+      ? sheets.flatMap((sheet) => sheet.notes ?? []).filter((note) => !answer.includes(toComparable(note)))
+      : [];
 
   return (
     <div className="mt-6 rounded-lg border p-4 md:p-6" data-testid="help-result">
@@ -112,6 +122,19 @@ const HelpResult = ({ result }: { result: THelpAnswer }) => {
         <p lang="fr" className="whitespace-pre-line leading-relaxed">
           {withFrenchSpacing(result.answer)}
         </p>
+      )}
+
+      {/* Copied from the sheets, as the model can forget a warning or make one up. */}
+      {notes.length > 0 && (
+        <div lang="fr" className="mt-4 rounded-md bg-muted p-4" data-testid="help-notes">
+          <p className="font-medium text-sm">Bon à savoir</p>
+
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed">
+            {notes.map((note) => (
+              <li key={note}>{withFrenchSpacing(note)}</li>
+            ))}
+          </ul>
+        </div>
       )}
 
       {result.status === 'NOT_FOUND' && (
